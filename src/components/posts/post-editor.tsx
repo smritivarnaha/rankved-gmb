@@ -1,12 +1,16 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import useSWR, { useSWRConfig } from "swr";
 import { Save, Clock, Loader2, ImagePlus, X, Send, MapPin, Link as LinkIcon, Copy, Check, Lock, Phone, Sparkles, Download, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { embedGPSInImage, CAMERA_TEMPLATES } from "@/lib/geo-exif";
 import { checkProhibitedContent } from "@/lib/content-validation";
+import { getInstantPreview, toThumbnailUrl, primePostImageCache } from "@/lib/instant-preview-cache";
+
+const editorFetcher = (url: string) => fetch(url).then(r => (r.ok ? r.json() : null));
 function SmoothAnimation({ type, className }: { type: string; className?: string }) {
   if (type === "SUCCESS") {
     return (
@@ -69,6 +73,7 @@ import { PostTimeline } from "./post-timeline";
 
 export function PostEditor({ 
   initialData = null, 
+  initialProfile = null,
   timelineDate, 
   onDateChange, 
   lockedProfileId, 
@@ -77,14 +82,16 @@ export function PostEditor({
   onSaveSuccess
 }: { 
   initialData?: any; 
+  initialProfile?: any;
   timelineDate?: string; 
   onDateChange?: (d: string) => void; 
   lockedProfileId?: string; 
   returnUrl?: string;
   showTimelineTop?: boolean;
-  onSaveSuccess?: () => void;
+  onSaveSuccess?: (savedPost?: any) => void;
 }) {
   const router = useRouter();
+  const { cache: swrCache, mutate: globalMutate } = useSWRConfig();
   const { data: session } = useSession();
   const user = (session as any)?.user;
   const role = user?.role;
@@ -98,26 +105,10 @@ export function PostEditor({
   const [successMessage, setSuccessMessage] = useState("");
   const [imagePreview, setImagePreview] = useState<string | null>(initialData?.imageUrl || null);
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [locations, setLocations] = useState<{id:string;name:string;client:string}[]>(fallbackLocations);
-  
-  const [activeProfile, setActiveProfile] = useState<any>(null);
   const [showUrlDropdown, setShowUrlDropdown] = useState(false);
 
-  // Fetch real profiles from API
-  useEffect(() => {
-    fetch("/api/profiles")
-      .then(r => r.ok ? r.json() : null)
-      .then(d => {
-        if (d?.data?.length > 0) {
-          const visible = d.data.filter((p: any) => !p.isHidden);
-          setLocations(visible.map((p: any) => ({ id: p.id, name: p.name, client: p.accountName })));
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   const [form, setForm] = useState({
-    locationId: initialData?.locationId || initialData?.profileId || "",
+    locationId: lockedProfileId || initialData?.locationId || initialData?.profileId || "",
     summary: initialData?.summary || "",
     focusKeyword: initialData?.focusKeyword || "",
     topicType: initialData?.topicType || "STANDARD",
@@ -128,29 +119,45 @@ export function PostEditor({
     eventEnd: initialData?.eventEnd || "",
   });
 
-  // Fetch active profile details (with sitemap URLs) when locationId changes
-  useEffect(() => {
-    const locId = form.locationId || lockedProfileId;
-    if (locId) {
-      fetch(`/api/profiles/${locId}`)
-        .then(r => r.ok ? r.json() : null)
-        .then(d => {
-          if (d?.data) {
-            setActiveProfile(d.data);
-          } else {
-            setActiveProfile(null);
-          }
-        })
-        .catch(() => setActiveProfile(null));
-    } else {
-      setActiveProfile(null);
+  // Reuse warm SWR /api/profiles cache (skip network call if profile is already locked & provided)
+  const shouldFetchProfilesList = !(lockedProfileId && initialProfile);
+  const { data: profilesListRes } = useSWR(
+    shouldFetchProfilesList ? "/api/profiles" : null,
+    editorFetcher,
+    { revalidateOnFocus: false, revalidateIfStale: false, dedupingInterval: 60000 }
+  );
+
+  const locations = useMemo(() => {
+    if (profilesListRes?.data?.length > 0) {
+      return profilesListRes.data
+        .filter((p: any) => !p.isHidden)
+        .map((p: any) => ({ id: p.id, name: p.name, client: p.accountName || "" }));
     }
-  }, [form.locationId, lockedProfileId]);
+    if (initialProfile) {
+      return [{ id: initialProfile.id, name: initialProfile.name, client: initialProfile.accountName || "" }];
+    }
+    return fallbackLocations;
+  }, [profilesListRes, initialProfile]);
+
+  const activeLocId = form.locationId || lockedProfileId || "";
+  const { data: activeProfileRes } = useSWR(
+    activeLocId && (!initialProfile || initialProfile.id !== activeLocId)
+      ? `/api/profiles/${activeLocId}`
+      : null,
+    editorFetcher,
+    { revalidateOnFocus: false, revalidateIfStale: false, dedupingInterval: 60000 }
+  );
+
+  const activeProfile = useMemo(() => {
+    if (initialProfile && initialProfile.id === activeLocId) return initialProfile;
+    if (activeProfileRes?.data) return activeProfileRes.data;
+    return profilesListRes?.data?.find((p: any) => p.id === activeLocId) || null;
+  }, [initialProfile, activeLocId, activeProfileRes, profilesListRes]);
 
   // Lock profile if provided
   useEffect(() => {
     if (lockedProfileId) {
-      setForm(f => ({ ...f, locationId: lockedProfileId }));
+      setForm(f => (f.locationId === lockedProfileId ? f : { ...f, locationId: lockedProfileId }));
     }
   }, [lockedProfileId]);
   const [geoEnabled, setGeoEnabled] = useState(false);
@@ -226,7 +233,8 @@ export function PostEditor({
       const objectUrl = URL.createObjectURL(file);
       img.onload = () => {
         URL.revokeObjectURL(objectUrl);
-        const MAX_DIM = 1600;
+        // 1280px JPEG is crisp HD for Google Business Profile and ~20x smaller than lossless PNG
+        const MAX_DIM = 1280;
         let { width, height } = img;
         if (width > MAX_DIM || height > MAX_DIM) {
           if (width > height) {
@@ -241,25 +249,32 @@ export function PostEditor({
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext("2d");
+        const ctx = canvas.getContext("2d", { alpha: false });
         if (!ctx) return reject(new Error("Canvas context failed"));
 
-        const isPng = file.type === "image/png";
-        if (!isPng) {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, width, height);
-        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
 
-        const mimeType = isPng ? "image/png" : "image/jpeg";
-        const quality = isPng ? undefined : 0.90;
-        const dataUrl = canvas.toDataURL(mimeType, quality);
+        const mimeType = "image/jpeg";
+        const quality = 0.88;
 
+        // Encode once via toBlob, then read dataUrl from the resulting Blob (2x faster CPU)
         canvas.toBlob(
           (blob) => {
-            if (!blob) return resolve({ dataUrl, file });
-            const optimizedFile = new File([blob], file.name.replace(/\.[^.]+$/, isPng ? ".png" : ".jpg"), { type: mimeType });
-            resolve({ dataUrl, file: optimizedFile });
+            if (!blob) {
+              const fallbackDataUrl = canvas.toDataURL(mimeType, quality);
+              return resolve({ dataUrl: fallbackDataUrl, file });
+            }
+            const optimizedFile = new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: mimeType });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              resolve({ dataUrl: reader.result as string, file: optimizedFile });
+            };
+            reader.onerror = () => {
+              resolve({ dataUrl: canvas.toDataURL(mimeType, quality), file: optimizedFile });
+            };
+            reader.readAsDataURL(blob);
           },
           mimeType,
           quality
@@ -411,16 +426,30 @@ export function PostEditor({
       }
     }
 
-    // 0. Duplicate Content Check
+    // 0. Duplicate Content Check (instant from SWR cache when warm, fallback to API)
     if (type === "PUBLISH" || type === "SCHEDULED") {
       try {
-        const checkRes = await fetch("/api/posts/check-duplicate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ locationId: form.locationId, summary: form.summary }),
-        });
-        const checkData = await checkRes.json();
-        if (checkData.isDuplicate) {
+        const cachedPostsEntry: any = swrCache.get(`/api/posts?profileId=${form.locationId}`);
+        let isDuplicate = false;
+        if (cachedPostsEntry?.data?.data) {
+          const fortyEightHoursAgo = Date.now() - 48 * 60 * 60 * 1000;
+          isDuplicate = cachedPostsEntry.data.data.some(
+            (p: any) =>
+              p.status === "PUBLISHED" &&
+              p.summary === form.summary &&
+              p.publishedAt &&
+              new Date(p.publishedAt).getTime() >= fortyEightHoursAgo
+          );
+        } else {
+          const checkRes = await fetch("/api/posts/check-duplicate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ locationId: form.locationId, summary: form.summary }),
+          });
+          const checkData = await checkRes.json();
+          isDuplicate = !!checkData.isDuplicate;
+        }
+        if (isDuplicate) {
           const confirmed = confirm(
             "⚠️ DUPLICATE CONTENT DETECTED\n\nAn identical post was already published to this profile in the last 48 hours.\n\nDo you still want to publish this?"
           );
@@ -439,7 +468,6 @@ export function PostEditor({
       // Apply Geo-Tagging if enabled and coordinates exist
       if (geoEnabled && imagePreview && geoLat && geoLng) {
         try {
-          const { embedGPSInImage } = await import("@/lib/geo-exif");
           finalImageUrl = await embedGPSInImage(
             imagePreview,
             parseFloat(geoLat),
@@ -464,7 +492,7 @@ export function PostEditor({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           profileId: form.locationId,
-          profileName: profile?.name || "",
+          profileName: activeProfile?.name || profile?.name || "",
           clientName: profile?.client || "",
           summary: form.summary,
           focusKeyword: form.focusKeyword,
@@ -483,12 +511,53 @@ export function PostEditor({
       });
       const responseData = await res.json();
       if (res.status === 201 || res.status === 200) {
+        const savedPost = responseData?.data;
+        const targetLocId = form.locationId || lockedProfileId;
+
+        if (savedPost?.id) {
+          // Cache in-memory image preview so draft/scheduled cards render at 0ms without network wait
+          if (!finalImageUrl) {
+            primePostImageCache(savedPost.id, null, null);
+          } else if (finalImageUrl.startsWith("data:")) {
+            primePostImageCache(savedPost.id, finalImageUrl, savedPost.imageUrl);
+          } else {
+            primePostImageCache(savedPost.id, getInstantPreview(savedPost.id), savedPost.imageUrl);
+          }
+
+          // Optimistically update profile posts SWR cache in-place so returning/closing modal is instant
+          if (targetLocId) {
+            globalMutate(
+              `/api/posts?profileId=${targetLocId}`,
+              (curr: any) => {
+                if (!curr?.data) return { data: [savedPost] };
+                const exists = curr.data.some((p: any) => p.id === savedPost.id);
+                return {
+                  ...curr,
+                  data: exists
+                    ? curr.data.map((p: any) => (p.id === savedPost.id ? { ...p, ...savedPost } : p))
+                    : [savedPost, ...curr.data],
+                };
+              },
+              { revalidate: false }
+            );
+          }
+          // Silently refresh profile counts in background
+          globalMutate("/api/profiles");
+        }
+
         setSaving(false);
         setSavingType("");
         if (onSaveSuccess) {
-          onSaveSuccess();
+          onSaveSuccess(savedPost);
         } else {
-          router.push(returnUrl || (form.locationId ? `/profiles/${form.locationId}` : "/profiles"));
+          const baseDest = returnUrl || (targetLocId ? `/profiles/${targetLocId}` : "/profiles");
+          const filterParam =
+            type === "DRAFT" && baseDest.startsWith("/profiles/") && !baseDest.includes("?")
+              ? `${baseDest}?filter=DRAFT`
+              : type === "SCHEDULED" && baseDest.startsWith("/profiles/") && !baseDest.includes("?")
+              ? `${baseDest}?filter=SCHEDULED`
+              : baseDest;
+          router.push(filterParam);
         }
         return;
       } else if (res.status === 207) {
@@ -519,8 +588,8 @@ export function PostEditor({
 
   return (
     <div className="space-y-8">
-      {(saving || successMessage) && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0f172a]/40 backdrop-blur-sm transition-opacity duration-500">
+      {((saving && (savingType === "PUBLISH" || savingType === "DOWNLOADING")) || successMessage) && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0f172a]/40 backdrop-blur-sm transition-opacity duration-200">
           <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] p-10 flex flex-col items-center justify-center max-w-sm w-full mx-4 transform transition-transform duration-300 scale-100 border border-[#f1f5f9]">
             {successMessage ? (
               <div className="flex flex-col items-center">
@@ -580,7 +649,7 @@ export function PostEditor({
               {lockedProfileId ? (
                 <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 12, padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 }}>
                   <MapPin size={16} className="text-[#2563eb]" />
-                  <span style={{ fontSize: 15, fontWeight: 700, color: "#0f172a" }}>{locations.find(l => l.id === lockedProfileId)?.name || "Selected Profile"}</span>
+                  <span style={{ fontSize: 15, fontWeight: 700, color: "#0f172a" }}>{activeProfile?.name || locations.find((l: any) => l.id === lockedProfileId)?.name || "Selected Profile"}</span>
                   <div style={{ marginLeft: "auto", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 20, padding: "4px 12px", fontSize: 10, fontWeight: 800, color: "#2563eb", textTransform: "uppercase" }}>Selected</div>
                 </div>
               ) : (
@@ -607,8 +676,15 @@ export function PostEditor({
                 <div className="space-y-6">
                   <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", border: "1px solid #f1f5f9", background: "#f8fafc" }}>
                     <img 
-                      src={imagePreview} 
+                      src={
+                        imagePreview.startsWith("data:")
+                          ? imagePreview
+                          : (initialData?.id && getInstantPreview(initialData.id)) ||
+                            toThumbnailUrl(imagePreview) ||
+                            imagePreview
+                      }
                       alt="Preview" 
+                      decoding="async"
                       style={{ width: "100%", maxHeight: 400, objectFit: "contain", display: "block" }} 
                       onError={(e) => {
                         // If image is broken, still allow removal
@@ -729,7 +805,7 @@ export function PostEditor({
               {converting && (
                 <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "#f0f9ff", borderRadius: 10, border: "1px solid #bae6fd" }}>
                   <Loader2 size={14} className="animate-spin" style={{ color: "#2563eb" }} />
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "#0369a1" }}>Converting to JPEG (100% quality)...</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: "#0369a1" }}>Optimizing image for fast upload...</span>
                 </div>
               )}
               {imagePreview && !converting && imageFile && (

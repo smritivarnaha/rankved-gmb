@@ -1,13 +1,13 @@
 import { NextResponse, NextRequest } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { getAllPosts, getPostsByProfile, createPost, deletePost } from "@/lib/post-store";
+import { getAllPosts, getPostsByProfile, getPostTimelineSlots, createPost, deletePost } from "@/lib/post-store";
 import { publishToGBP } from "@/lib/gbp-publisher";
 import prisma from "@/lib/prisma";
 import { getGoogleAccessTokenForLocation } from "@/lib/google-token";
 import { notifyAdmin, getTemplate } from "@/lib/notifications";
 
-// GET /api/posts — list all posts
+// GET /api/posts — list all posts (or lightweight ?mode=timeline slots)
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -18,6 +18,12 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const profileId = searchParams.get("profileId");
+  const mode = searchParams.get("mode");
+
+  if (mode === "timeline") {
+    const slots = await getPostTimelineSlots(profileId, userId, role, ownerId);
+    return NextResponse.json({ data: slots });
+  }
 
   let posts = [];
   if (profileId) {

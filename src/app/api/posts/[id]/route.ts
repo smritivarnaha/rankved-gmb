@@ -5,6 +5,7 @@ import { getPostById, updatePost, deletePost } from "@/lib/post-store";
 import { publishToGBP } from "@/lib/gbp-publisher";
 import { getGoogleAccessTokenForLocation } from "@/lib/google-token";
 import { notifyAdmin, getTemplate } from "@/lib/notifications";
+import prisma from "@/lib/prisma";
 
 // GET /api/posts/[id] — get a single post
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -27,8 +28,11 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   try {
     const body = await req.json();
 
-    // Guard: block re-publishing already-published or currently-publishing posts
-    const existing = await getPostById(id);
+    // Guard: block re-publishing already-published or currently-publishing posts (lightweight select)
+    const existing = await prisma.post.findUnique({
+      where: { id },
+      select: { id: true, status: true, locationId: true, focusKeyword: true, mediaUrl: true },
+    });
     if (!existing) return NextResponse.json({ error: "Post not found" }, { status: 404 });
     
     if (existing.status === "PUBLISHED" && body.status === "PUBLISHED") {
@@ -43,27 +47,31 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     // If publishing now, we use "PUBLISHING" as an intermediate locking status
     const initialStatus = requestedStatus === "PUBLISHED" ? "PUBLISHING" : requestedStatus;
 
-    const profileId = body.profileId || body.locationId || (existing as any)?.profileId;
-    const imageUrl = body.imageUrl || body.mediaUrl;
+    const profileId = body.profileId || body.locationId || existing.locationId;
+    const imageUrl = body.imageUrl !== undefined ? body.imageUrl : body.mediaUrl;
 
-    const post = await updatePost(id, {
-      profileId,
-      profileName: body.profileName,
-      clientName: body.clientName,
-      summary: body.summary,
-      focusKeyword: body.focusKeyword,
-      topicType: body.topicType,
-      ctaType: body.ctaType,
-      ctaUrl: body.ctaUrl,
-      imageUrl: imageUrl,
-      geoLat: body.geoLat,
-      geoLng: body.geoLng,
-      eventTitle: body.eventTitle,
-      eventStart: body.eventStart,
-      eventEnd: body.eventEnd,
-      status: initialStatus,
-      scheduledAt: body.scheduledAt,
-    });
+    const post = await updatePost(
+      id,
+      {
+        profileId,
+        profileName: body.profileName,
+        clientName: body.clientName,
+        summary: body.summary,
+        focusKeyword: body.focusKeyword,
+        topicType: body.topicType,
+        ctaType: body.ctaType,
+        ctaUrl: body.ctaUrl,
+        imageUrl: imageUrl,
+        geoLat: body.geoLat,
+        geoLng: body.geoLng,
+        eventTitle: body.eventTitle,
+        eventStart: body.eventStart,
+        eventEnd: body.eventEnd,
+        status: initialStatus,
+        scheduledAt: body.scheduledAt,
+      },
+      existing.focusKeyword
+    );
 
     if (!post) return NextResponse.json({ error: "Post not found" }, { status: 404 });
 
@@ -75,10 +83,14 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         return NextResponse.json({ data: updatedPost, message: "Publish failed: No Google access token" }, { status: 400 });
       } else {
         try {
+          const rawOrResolvedImage =
+            post.imageUrl && post.imageUrl.startsWith("/api/posts/")
+              ? existing.mediaUrl || null
+              : post.imageUrl || null;
           const result = await publishToGBP({
             post,
             accessToken,
-            imageDataUri: post.imageUrl || null,
+            imageDataUri: rawOrResolvedImage,
           });
 
           if (result.success) {

@@ -2,12 +2,16 @@
 
 import { useState, Suspense } from "react";
 import Link from "next/link";
-import { ArrowLeft, MapPin, Wand2, Sparkles } from "lucide-react";
-import { PostTimeline } from "@/components/posts/post-timeline";
+import dynamic from "next/dynamic";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { PostEditor } from "@/components/posts/post-editor";
 import { useSearchParams, useRouter } from "next/navigation";
-import { AiGenerationModal } from "@/components/ai/ai-components";
 import { Skeleton } from "@/components/ui/Skeleton";
+
+const AiGenerationModal = dynamic(
+  () => import("@/components/ai/ai-components").then(m => m.AiGenerationModal),
+  { ssr: false }
+);
 
 function NewPostContent() {
   const searchParams = useSearchParams();
@@ -60,14 +64,14 @@ function NewPostContent() {
         showTimelineTop={true} // We'll move timeline support into PostEditor or keep it here
       />
 
-      {profileId && (
+      {profileId && isAiModalOpen && (
         <AiGenerationModal 
           locationId={profileId}
           isOpen={isAiModalOpen}
           onClose={() => setIsAiModalOpen(false)}
           onGenerated={() => {
             setIsAiModalOpen(false);
-            if (from === "profile") router.push(`/profiles/${profileId}`);
+            if (from === "profile") router.push(`/profiles/${profileId}?filter=DRAFT`);
             else router.push("/profiles");
           }}
         />

@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, CheckCircle2, Clock, FileText, AlertTriangle } from "lucide-react";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import useSWR from "swr";
+
+const timelineFetcher = (url: string) => fetch(url).then(r => (r.ok ? r.json() : { data: [] }));
 
 const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -25,28 +28,41 @@ const statusConfig = {
 };
 
 export function PostTimeline({ onDateSelect, selectedDate, profileId }: Props) {
-  const [slots, setSlots] = useState<PostSlot[]>([]);
   const [activeFilter, setActiveFilter] = useState<string>("ALL");
   const scrollRef = useRef<HTMLDivElement>(null);
   const now = new Date();
 
-  useEffect(() => {
-    const url = profileId ? `/api/posts?profileId=${profileId}` : "/api/posts";
-    fetch(url)
-      .then(r => r.ok ? r.json() : { data: [] })
-      .then(d => {
-        const toLocalDateStr = (iso: string) => {
-          const d = new Date(iso);
-          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        };
-        const mapped: PostSlot[] = (d.data || []).map((p: any) => ({
-          date: p.scheduledAt ? toLocalDateStr(p.scheduledAt) : toLocalDateStr(p.createdAt),
-          status: p.status,
-        }));
-        setSlots(mapped);
-      })
-      .catch(() => {});
-  }, [profileId]);
+  // Reuse full profile posts cache if already warm in SWR (0ms when navigating from Profile page)
+  const fullPostsKey = profileId ? `/api/posts?profileId=${profileId}` : null;
+  const { data: warmFullPosts } = useSWR(fullPostsKey, null, {
+    revalidateOnMount: false,
+    revalidateOnFocus: false,
+    revalidateIfStale: false,
+  });
+
+  // Otherwise fetch ultra-lightweight timeline slots (~2 KB instead of full post objects)
+  const timelineKey = warmFullPosts?.data
+    ? null
+    : profileId
+    ? `/api/posts?profileId=${profileId}&mode=timeline`
+    : "/api/posts?mode=timeline";
+
+  const { data: timelineData } = useSWR(timelineKey, timelineFetcher, {
+    revalidateOnFocus: false,
+    dedupingInterval: 20000,
+  });
+
+  const slots: PostSlot[] = useMemo(() => {
+    const rawList = warmFullPosts?.data || timelineData?.data || [];
+    const toLocalDateStr = (iso: string) => {
+      const d = new Date(iso);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    return rawList.map((p: any) => ({
+      date: p.scheduledAt ? toLocalDateStr(p.scheduledAt) : toLocalDateStr(p.createdAt),
+      status: p.status,
+    }));
+  }, [warmFullPosts, timelineData]);
 
   // Generate 52 days: 7 past + today + 44 future
   const days = [];

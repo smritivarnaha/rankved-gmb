@@ -1,27 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, isSameMonth, isToday } from "date-fns";
-import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
+import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, isToday } from "date-fns";
+import { useState, useEffect, useRef, useMemo } from "react";
 import {
   ArrowLeft, MapPin, Plus, FileText, Clock, Send, Loader2, Lock,
-  ThumbsUp, Edit3, ExternalLink, AlertTriangle, ChevronLeft, ChevronRight, Trash2, Wand2, Brain, Layers, CheckSquare, Square, CalendarDays, FileDown, X,
-  Phone, Link2
+  ThumbsUp, Edit3, ExternalLink, AlertTriangle, ChevronLeft, ChevronRight, Trash2, Layers, CheckSquare, CalendarDays, FileDown, X,
+  Phone, Link2, MessageSquare
 } from "lucide-react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { useSession } from "next-auth/react";
-import { AiSettingsTab, AiGenerationModal, AiBulkGenerationModal } from "@/components/ai/ai-components";
-import { ProfileEditor } from "@/components/profiles/ProfileEditor";
 import { PostEditor } from "@/components/posts/post-editor";
-import { ReviewManager } from "@/components/profiles/ReviewManager";
-import { useSearchParams } from "next/navigation";
 import { checkProhibitedContent } from "@/lib/content-validation";
-import { MonthlyReportModal } from "@/components/profiles/MonthlyReportModal";
-import { BulkImportModal } from "@/components/posts/BulkImportModal";
-import RankTracker from "@/components/profiles/RankTracker";
-import { WhatsAppAgentTab } from "@/components/profiles/WhatsAppAgentTab";
-import { MessageSquare } from "lucide-react";
+import { getCardImageSrc } from "@/lib/instant-preview-cache";
+
+const AiSettingsTab = dynamic(() => import("@/components/ai/ai-components").then(m => m.AiSettingsTab), { ssr: false });
+const AiGenerationModal = dynamic(() => import("@/components/ai/ai-components").then(m => m.AiGenerationModal), { ssr: false });
+const AiBulkGenerationModal = dynamic(() => import("@/components/ai/ai-components").then(m => m.AiBulkGenerationModal), { ssr: false });
+const ProfileEditor = dynamic(() => import("@/components/profiles/ProfileEditor").then(m => m.ProfileEditor), { ssr: false });
+const ReviewManager = dynamic(() => import("@/components/profiles/ReviewManager").then(m => m.ReviewManager), { ssr: false });
+const MonthlyReportModal = dynamic(() => import("@/components/profiles/MonthlyReportModal").then(m => m.MonthlyReportModal), { ssr: false });
+const BulkImportModal = dynamic(() => import("@/components/posts/BulkImportModal").then(m => m.BulkImportModal), { ssr: false });
+const WhatsAppAgentTab = dynamic(() => import("@/components/profiles/WhatsAppAgentTab").then(m => m.WhatsAppAgentTab), { ssr: false });
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());
 
@@ -97,9 +99,9 @@ const tabStyles: Record<string, { activeBg: string; activeColor: string; activeB
 
 /* ─── Post Card ──────────────────────────────────────────────── */
 function PostCard({
-  post, canApprove, onApprove, onDelete, selected, onToggleSelect, selectMode, onEdit,
+  post, profileId, priority = false, canApprove, onApprove, onDelete, selected, onToggleSelect, selectMode, onEdit,
 }: {
-  post: Post; canApprove: boolean;
+  post: Post; profileId: string; priority?: boolean; canApprove: boolean;
   onApprove: (p: Post) => void;
   onDelete: (p: Post) => void;
   selected: boolean;
@@ -113,6 +115,13 @@ function PostCard({
   const isPending = post.status === "PENDING_APPROVAL";
 
   const dot = DOT[post.status] || "#94a3b8";
+  const thumbSrc = getCardImageSrc(post);
+
+  const cacheForInstantDetail = () => {
+    try {
+      localStorage.setItem("temp_edit_post", JSON.stringify({ ...post, profileId }));
+    } catch {}
+  };
 
   const prohibitedIssues = checkProhibitedContent(post.summary);
   const hasProhibited = prohibitedIssues.length > 0;
@@ -149,9 +158,17 @@ function PostCard({
       )}
       {/* Image */}
       <Link href={`/posts/${post.id}`}
+        onClick={cacheForInstantDetail}
         style={{ display: "block", height: 108, background: "#f1f5f9", overflow: "hidden", position: "relative" }}>
-        {post.imageUrl
-          ? <img src={post.imageUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", filter: isPublished ? "none" : "none" }} />
+        {thumbSrc
+          ? <img
+              src={thumbSrc}
+              alt=""
+              loading={priority ? "eager" : "lazy"}
+              decoding="async"
+              fetchPriority={priority ? "high" : "auto"}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
           : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <FileText style={{ width: 26, height: 26, color: "#cbd5e1" }} />
             </div>
@@ -234,6 +251,7 @@ function PostCard({
                 <Edit3 style={{ width: 9, height: 9 }} /> Edit
               </button>
               <Link href={`/posts/${post.id}`}
+                onClick={cacheForInstantDetail}
                 style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: "5px 0", fontSize: 11, fontWeight: 600, color: "#fff", background: "#16a34a", border: "none", borderRadius: 6 }}>
                 <Send style={{ width: 9, height: 9 }} /> Publish
               </Link>
@@ -397,8 +415,18 @@ export default function ProfileDetailPage() {
                      userEmail === "rankved.business@gmail.com" || 
                      userEmail === "praveen261119@gmail.com";
 
-  const [statusFilter, setStatusFilter] = useState("ALL");
   const searchParamsHook = useSearchParams();
+  const filterParam = searchParamsHook.get("filter");
+  const [statusFilter, setStatusFilter] = useState(
+    filterParam && ["ALL", "PUBLISHED", "SCHEDULED", "DRAFT", "PENDING_APPROVAL"].includes(filterParam)
+      ? filterParam
+      : "ALL"
+  );
+  useEffect(() => {
+    if (filterParam && ["ALL", "PUBLISHED", "SCHEDULED", "DRAFT", "PENDING_APPROVAL"].includes(filterParam)) {
+      setStatusFilter(filterParam);
+    }
+  }, [filterParam]);
   const initialTab = searchParamsHook.get("tab") === "ai" ? "AI_SETTINGS" : "POSTS";
   const [activeTab, setActiveTab] = useState<"POSTS" | "AI_SETTINGS" | "EDIT_PROFILE" | "REVIEWS" | "RANK_TRACKER" | "WHATSAPP">(initialTab as any);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
@@ -417,19 +445,99 @@ export default function ProfileDetailPage() {
   const [isBulkImportModalOpen, setIsBulkImportModalOpen] = useState(false);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<Post | null>(null);
+  const [visibleCount, setVisibleCount] = useState(24);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  // Instant fallback from warm /api/profiles SWR cache so header & layout render in 0ms
+  const { data: cachedProfilesList } = useSWR("/api/profiles", null, {
+    revalidateOnMount: false,
+    revalidateOnFocus: false,
+    revalidateIfStale: false,
+  });
+  const cachedProfileFromList = useMemo(
+    () => cachedProfilesList?.data?.find((p: any) => p.id === params.id) || null,
+    [cachedProfilesList, params.id]
+  );
 
   const { data: profileRes, isLoading: profileLoading, mutate: mutateProfile } = useSWR(
     params.id ? `/api/profiles/${params.id}` : null,
-    fetcher, { revalidateOnFocus: false }
+    fetcher,
+    { revalidateOnFocus: false, dedupingInterval: 15000 }
   );
-  const profile: Profile | null = profileRes?.data || null;
+  const profile: Profile | null = profileRes?.data || cachedProfileFromList;
 
   const { data: postsData, isLoading: postsLoading, mutate: mutatePosts } = useSWR(
     params.id ? `/api/posts?profileId=${params.id}` : null,
-    fetcher, { revalidateOnFocus: false }
+    fetcher,
+    { revalidateOnFocus: false, dedupingInterval: 10000 }
   );
 
   const posts: Post[] = postsData?.data || [];
+
+  // Reset pagination slice when filter/sort changes
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [statusFilter, sortBy, params.id]);
+
+  const sortedPosts = useMemo(() => {
+    const filtered = statusFilter === "ALL" ? posts : posts.filter(p => p.status === statusFilter);
+    const getSortingDate = (p: Post) => {
+      if (p.status === "PUBLISHED" && p.publishedAt) return new Date(p.publishedAt).getTime();
+      if (p.status === "SCHEDULED" && p.scheduledAt) return new Date(p.scheduledAt).getTime();
+      return new Date(p.createdAt).getTime();
+    };
+    return [...filtered].sort((a, b) => {
+      const dateA = getSortingDate(a);
+      const dateB = getSortingDate(b);
+
+      if (sortBy === "NEWEST") return dateB - dateA;
+      if (sortBy === "OLDEST") return dateA - dateB;
+      if (sortBy === "WITH_IMAGES") {
+        const aHasImage = !!a.imageUrl;
+        const bHasImage = !!b.imageUrl;
+        if (aHasImage && !bHasImage) return -1;
+        if (!aHasImage && bHasImage) return 1;
+        return dateB - dateA;
+      }
+      if (sortBy === "WITHOUT_IMAGES") {
+        const aHasImage = !!a.imageUrl;
+        const bHasImage = !!b.imageUrl;
+        if (!aHasImage && bHasImage) return -1;
+        if (aHasImage && !bHasImage) return 1;
+        return dateB - dateA;
+      }
+
+      // DEFAULT sort
+      if (a.status === "PUBLISHED" && b.status !== "PUBLISHED") return -1;
+      if (a.status !== "PUBLISHED" && b.status === "PUBLISHED") return 1;
+
+      const aHasImage = !!a.imageUrl;
+      const bHasImage = !!b.imageUrl;
+      if (aHasImage && !bHasImage) return -1;
+      if (!aHasImage && bHasImage) return 1;
+
+      return dateB - dateA;
+    });
+  }, [posts, statusFilter, sortBy]);
+
+  const visiblePosts = sortedPosts.slice(0, visibleCount);
+  const hasMorePosts = visibleCount < sortedPosts.length;
+
+  useEffect(() => {
+    if (!hasMorePosts) return;
+    const node = loadMoreRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(prev + 24, sortedPosts.length));
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMorePosts, sortedPosts.length]);
 
   const handleApprove = async (post: Post) => {
     const newStatus = (post as any).scheduledAt ? "SCHEDULED" : "PUBLISHED";
@@ -530,7 +638,7 @@ export default function ProfileDetailPage() {
     setBulkActionLoading(false);
   };
 
-  if (profileLoading) return (
+  if (!profile && profileLoading) return (
     <div style={{ padding: "80px 0", display: "flex", justifyContent: "center" }}>
       <Loader2 style={{ width: 20, height: 20, color: "#94a3b8" }} className="anim-spin" />
     </div>
@@ -560,55 +668,6 @@ export default function ProfileDetailPage() {
     { key: "DRAFT", label: "Draft", count: drafts },
     ...(pending > 0 ? [{ key: "PENDING_APPROVAL", label: "Needs Approval", count: pending }] : []),
   ];
-
-  const filteredPosts = statusFilter === "ALL" ? posts : posts.filter(p => p.status === statusFilter);
-  
-  const getSortingDate = (p: Post) => {
-    if (p.status === "PUBLISHED" && p.publishedAt) {
-      return new Date(p.publishedAt).getTime();
-    }
-    if (p.status === "SCHEDULED" && p.scheduledAt) {
-      return new Date(p.scheduledAt).getTime();
-    }
-    return new Date(p.createdAt).getTime();
-  };
-
-  const sortedPosts = [...filteredPosts].sort((a, b) => {
-    const dateA = getSortingDate(a);
-    const dateB = getSortingDate(b);
-
-    if (sortBy === "NEWEST") {
-      return dateB - dateA;
-    } else if (sortBy === "OLDEST") {
-      return dateA - dateB;
-    } else if (sortBy === "WITH_IMAGES") {
-      const aHasImage = !!a.imageUrl;
-      const bHasImage = !!b.imageUrl;
-      if (aHasImage && !bHasImage) return -1;
-      if (!aHasImage && bHasImage) return 1;
-      return dateB - dateA;
-    } else if (sortBy === "WITHOUT_IMAGES") {
-      const aHasImage = !!a.imageUrl;
-      const bHasImage = !!b.imageUrl;
-      if (!aHasImage && bHasImage) return -1;
-      if (aHasImage && !bHasImage) return 1;
-      return dateB - dateA;
-    }
-    
-    // DEFAULT sort
-    // 1. Published posts always first
-    if (a.status === "PUBLISHED" && b.status !== "PUBLISHED") return -1;
-    if (a.status !== "PUBLISHED" && b.status === "PUBLISHED") return 1;
-
-    // 2. Images first (within status groups)
-    const aHasImage = !!a.imageUrl;
-    const bHasImage = !!b.imageUrl;
-    if (aHasImage && !bHasImage) return -1;
-    if (!aHasImage && bHasImage) return 1;
-
-    // 3. Status-specific newest first
-    return dateB - dateA;
-  });
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto" }}>
@@ -1025,7 +1084,7 @@ export default function ProfileDetailPage() {
 
           {/* Cards Grid Card */}
           <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 12, padding: "20px 24px", minHeight: 300 }}>
-            {postsLoading ? (
+            {postsLoading && posts.length === 0 ? (
               <div style={{ padding: "60px 0", display: "flex", justifyContent: "center" }}>
                 <Loader2 style={{ width: 18, height: 18, color: "#94a3b8" }} className="anim-spin" />
               </div>
@@ -1039,61 +1098,96 @@ export default function ProfileDetailPage() {
                 </Link>
               </div>
             ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
-                {sortedPosts.map(post => (
-                  <PostCard
-                    key={post.id}
-                    post={post}
-                    canApprove={canApprove}
-                    onApprove={handleApprove}
-                    onDelete={handleDelete}
-                    selected={selectedPosts.has(post.id)}
-                    onToggleSelect={togglePostSelect}
-                    selectMode={selectMode}
-                    onEdit={(p) => setEditingPost(p)}
-                  />
-                ))}
-              </div>
+              <>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
+                  {visiblePosts.map((post, idx) => (
+                    <PostCard
+                      key={post.id}
+                      post={post}
+                      profileId={profile.id}
+                      priority={idx < 8}
+                      canApprove={canApprove}
+                      onApprove={handleApprove}
+                      onDelete={handleDelete}
+                      selected={selectedPosts.has(post.id)}
+                      onToggleSelect={togglePostSelect}
+                      selectMode={selectMode}
+                      onEdit={(p) => setEditingPost(p)}
+                    />
+                  ))}
+                </div>
+                {hasMorePosts && (
+                  <div ref={loadMoreRef} style={{ paddingTop: 18, textAlign: "center" }}>
+                    <button
+                      onClick={() => setVisibleCount(sortedPosts.length)}
+                      style={{
+                        padding: "7px 16px",
+                        borderRadius: 8,
+                        border: "1px solid #e2e8f0",
+                        background: "#f8fafc",
+                        color: "#475569",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      Showing {visiblePosts.length} of {sortedPosts.length} posts · Show all
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
         </div>
       )}
 
-      <AiGenerationModal 
-        locationId={profile.id}
-        isOpen={isAiModalOpen}
-        onClose={() => setIsAiModalOpen(false)}
-        onGenerated={() => {
-          mutatePosts();
-          setActiveTab("POSTS");
-          setStatusFilter("DRAFT");
-        }}
-      />
-      <AiBulkGenerationModal 
-        locationId={profile.id}
-        isOpen={isBulkAiModalOpen}
-        onClose={() => setIsBulkAiModalOpen(false)}
-        onGenerated={() => {
-          mutatePosts();
-          setActiveTab("POSTS");
-          setStatusFilter("ALL"); // or DRAFT/SCHEDULED
-        }}
-      />
-      <MonthlyReportModal 
-        profileId={profile.id}
-        profileName={profile.name}
-        logoUrl={profile.logoUrl}
-        address={profile.address}
-        isOpen={isReportModalOpen}
-        onClose={() => setIsReportModalOpen(false)}
-      />
-      <BulkImportModal
-        locationId={profile.id}
-        isOpen={isBulkImportModalOpen}
-        onClose={() => setIsBulkImportModalOpen(false)}
-        onSuccess={() => { mutatePosts(); setIsBulkImportModalOpen(false); }}
-      />
+      {isAiModalOpen && (
+        <AiGenerationModal 
+          locationId={profile.id}
+          isOpen={isAiModalOpen}
+          onClose={() => setIsAiModalOpen(false)}
+          onGenerated={() => {
+            mutatePosts();
+            setActiveTab("POSTS");
+            setStatusFilter("DRAFT");
+          }}
+        />
+      )}
+      {isBulkAiModalOpen && (
+        <AiBulkGenerationModal 
+          locationId={profile.id}
+          isOpen={isBulkAiModalOpen}
+          onClose={() => setIsBulkAiModalOpen(false)}
+          onGenerated={() => {
+            mutatePosts();
+            setActiveTab("POSTS");
+            setStatusFilter("ALL");
+          }}
+        />
+      )}
+      {isReportModalOpen && (
+        <MonthlyReportModal 
+          profileId={profile.id}
+          profileName={profile.name}
+          logoUrl={profile.logoUrl}
+          address={profile.address}
+          isOpen={isReportModalOpen}
+          onClose={() => setIsReportModalOpen(false)}
+        />
+      )}
+      {isBulkImportModalOpen && (
+        <BulkImportModal
+          locationId={profile.id}
+          isOpen={isBulkImportModalOpen}
+          onClose={() => setIsBulkImportModalOpen(false)}
+          onSuccess={() => {
+            mutatePosts();
+            setStatusFilter("DRAFT");
+            setIsBulkImportModalOpen(false);
+          }}
+        />
+      )}
 
       {/* Edit Profile Modal */}
       {isEditProfileOpen && (
@@ -1142,13 +1236,30 @@ export default function ProfileDetailPage() {
                 <X style={{ width: 20, height: 20 }} />
               </button>
             </div>
-            <div style={{ flex: 1, overflowY: "auto" }}>
+            <div style={{ flex: 1, overflowY: "auto", padding: 20, background: "#f8fafc" }}>
               <PostEditor 
                 key={editingPost.id}
-                initialData={editingPost} 
+                initialData={editingPost}
+                initialProfile={profile}
                 lockedProfileId={profile.id}
-                onSaveSuccess={() => {
-                  mutatePosts();
+                onSaveSuccess={(savedPost) => {
+                  if (savedPost?.id) {
+                    mutatePosts(
+                      (curr: any) => {
+                        const existingList = curr?.data || posts;
+                        const exists = existingList.some((p: any) => p.id === savedPost.id);
+                        return {
+                          ...(curr || {}),
+                          data: exists
+                            ? existingList.map((p: any) => (p.id === savedPost.id ? { ...p, ...savedPost } : p))
+                            : [savedPost, ...existingList],
+                        };
+                      },
+                      false
+                    );
+                  } else {
+                    mutatePosts();
+                  }
                   setEditingPost(null);
                 }} 
               />

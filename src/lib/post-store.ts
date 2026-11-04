@@ -34,7 +34,12 @@ export interface PostData {
   updatedAt: string;
 }
 
-function mapPost(p: any): PostData {
+function mapPost(p: any, stripInlineData = true): PostData {
+  let imageUrl: string | null = p.mediaUrl || null;
+  if (stripInlineData && imageUrl && imageUrl.startsWith("data:")) {
+    imageUrl = `/api/posts/${p.id}/image?v=${p.updatedAt?.getTime?.() || 1}`;
+  }
+
   return {
     id: p.id,
     profileId: p.locationId,
@@ -45,7 +50,7 @@ function mapPost(p: any): PostData {
     topicType: p.topicType || "STANDARD",
     ctaType: p.ctaType || "",
     ctaUrl: p.ctaUrl || "",
-    imageUrl: p.mediaUrl || null,
+    imageUrl,
     geoLat: "",
     geoLng: "",
     eventTitle: p.eventTitle || "",
@@ -76,32 +81,22 @@ const POST_INCLUDE = {
   },
 } as const;
 
-export async function getAllPosts(userId: string, role: string, ownerId?: string): Promise<PostData[]> {
+function buildAccessFilter(userId: string, role: string, ownerId?: string) {
   const targetUserId = ownerId || userId;
-
-  if (role === "SUPER_ADMIN") {
-    const posts = await prisma.post.findMany({
-      orderBy: { createdAt: "desc" },
-      include: POST_INCLUDE,
-    });
-    return posts.map(mapPost);
-  } else if (role === "AGENCY_OWNER" || (role === "TEAM_MEMBER" && ownerId)) {
-    // If it's a team member, they should see all posts for the agency owner's client(s)
-    const posts = await prisma.post.findMany({
-      where: { location: { client: { userId: targetUserId } } },
-      orderBy: { createdAt: "desc" },
-      include: POST_INCLUDE,
-    });
-    return posts.map(mapPost);
-  } else {
-    // Fallback for standalone team members or others
-    const posts = await prisma.post.findMany({
-      where: { location: { assignedUsers: { some: { id: userId } } } },
-      orderBy: { createdAt: "desc" },
-      include: POST_INCLUDE,
-    });
-    return posts.map(mapPost);
+  if (role === "SUPER_ADMIN") return {};
+  if (role === "AGENCY_OWNER" || (role === "TEAM_MEMBER" && ownerId)) {
+    return { location: { client: { userId: targetUserId } } };
   }
+  return { location: { assignedUsers: { some: { id: userId } } } };
+}
+
+export async function getAllPosts(userId: string, role: string, ownerId?: string): Promise<PostData[]> {
+  const posts = await prisma.post.findMany({
+    where: buildAccessFilter(userId, role, ownerId),
+    orderBy: { createdAt: "desc" },
+    include: POST_INCLUDE,
+  });
+  return posts.map(p => mapPost(p, true));
 }
 
 export async function getPostById(id: string): Promise<PostData | undefined> {
@@ -109,39 +104,52 @@ export async function getPostById(id: string): Promise<PostData | undefined> {
     where: { id },
     include: POST_INCLUDE,
   });
-  return post ? mapPost(post) : undefined;
+  return post ? mapPost(post, false) : undefined;
 }
 
 export async function getPostsByProfile(profileId: string, userId: string, role: string, ownerId?: string): Promise<PostData[]> {
-  // Use the ownerId context
-  const targetUserId = ownerId || userId;
-
-  // Single fast check for access to this profile
-  let hasAccess = false;
-  if (role === "SUPER_ADMIN") {
-    hasAccess = true;
-  } else if (role === "AGENCY_OWNER" || (role === "TEAM_MEMBER" && ownerId)) {
-    const loc = await prisma.location.findFirst({
-      where: { id: profileId, client: { userId: targetUserId } },
-      select: { id: true },
-    });
-    if (loc) hasAccess = true;
-  } else {
-    const loc = await prisma.location.findFirst({
-      where: { id: profileId, assignedUsers: { some: { id: userId } } },
-      select: { id: true },
-    });
-    if (loc) hasAccess = true;
-  }
-
-  if (!hasAccess) return [];
-
+  // Single database round-trip combining profile filter + access control
   const posts = await prisma.post.findMany({
-    where: { locationId: profileId },
+    where: {
+      locationId: profileId,
+      ...buildAccessFilter(userId, role, ownerId),
+    },
     orderBy: { createdAt: "desc" },
     include: POST_INCLUDE,
   });
-  return posts.map(mapPost);
+  return posts.map(p => mapPost(p, true));
+}
+
+export async function getPostTimelineSlots(
+  profileId: string | null,
+  userId: string,
+  role: string,
+  ownerId?: string
+) {
+  const posts = await prisma.post.findMany({
+    where: {
+      ...(profileId ? { locationId: profileId } : {}),
+      ...buildAccessFilter(userId, role, ownerId),
+    },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      status: true,
+      scheduledAt: true,
+      publishedAt: true,
+      createdAt: true,
+      locationId: true,
+    },
+  });
+
+  return posts.map(p => ({
+    id: p.id,
+    profileId: p.locationId,
+    status: p.status,
+    scheduledAt: p.scheduledAt?.toISOString() || null,
+    publishedAt: p.publishedAt?.toISOString() || null,
+    createdAt: p.createdAt.toISOString(),
+  }));
 }
 
 export async function createPost(
@@ -179,26 +187,46 @@ export async function createPost(
     },
     include: POST_INCLUDE,
   });
-  return mapPost(post);
+  return mapPost(post, true);
 }
 
-export async function updatePost(id: string, data: Partial<PostData>): Promise<PostData | null> {
+export async function updatePost(
+  id: string,
+  data: Partial<PostData>,
+  existingFocusKeyword?: string | null
+): Promise<PostData | null> {
   try {
-    let focusKeyword = data.focusKeyword;
-    if (focusKeyword === undefined && data.imageUrl && !data.imageUrl.startsWith("http")) {
-      const existing = await prisma.post.findUnique({ where: { id }, select: { focusKeyword: true } });
-      focusKeyword = existing?.focusKeyword || null;
+    let mediaUrl = data.imageUrl;
+
+    // If caller sent back our internal legacy binary proxy path, keep DB mediaUrl untouched
+    if (mediaUrl && mediaUrl.startsWith("/api/posts/")) {
+      mediaUrl = undefined;
     }
 
-    let mediaUrl = data.imageUrl;
     if (mediaUrl) {
-      const upload = await resolveImageUrl(mediaUrl, focusKeyword || undefined);
-      if (upload.success) {
-        mediaUrl = upload.url || null;
-      } else {
-        console.error(`[PostStore] resolveImageUrl failed for post ${id}:`, upload.error);
-        if (mediaUrl.startsWith("data:")) {
-          throw new Error(upload.error || "Image upload failed");
+      const needsUpload =
+        !mediaUrl.startsWith("http") ||
+        (!mediaUrl.includes("supabase.co") && !mediaUrl.includes("supabase.in"));
+
+      if (needsUpload) {
+        let focusKeyword = data.focusKeyword;
+        if (focusKeyword === undefined) {
+          if (existingFocusKeyword !== undefined) {
+            focusKeyword = existingFocusKeyword;
+          } else {
+            const existing = await prisma.post.findUnique({ where: { id }, select: { focusKeyword: true } });
+            focusKeyword = existing?.focusKeyword || null;
+          }
+        }
+
+        const upload = await resolveImageUrl(mediaUrl, focusKeyword || undefined);
+        if (upload.success) {
+          mediaUrl = upload.url || null;
+        } else {
+          console.error(`[PostStore] resolveImageUrl failed for post ${id}:`, upload.error);
+          if (mediaUrl.startsWith("data:")) {
+            throw new Error(upload.error || "Image upload failed");
+          }
         }
       }
     }
@@ -224,7 +252,7 @@ export async function updatePost(id: string, data: Partial<PostData>): Promise<P
       },
       include: POST_INCLUDE,
     });
-    return mapPost(post);
+    return mapPost(post, true);
   } catch (err: any) {
     console.error(`[PostStore] updatePost failed for post ${id}:`, err);
     throw err;
@@ -242,16 +270,16 @@ export async function deletePost(id: string): Promise<boolean> {
 
 export async function checkDuplicateContent(locationId: string, summary: string): Promise<PostData | null> {
   const fortyEightHoursAgo = new Date(Date.now() - 48 * 60 * 60 * 1000);
-  
+
   const duplicate = await prisma.post.findFirst({
     where: {
       locationId,
       summary: summary, // Exact match
       status: "PUBLISHED",
-      publishedAt: { gte: fortyEightHoursAgo }
+      publishedAt: { gte: fortyEightHoursAgo },
     },
     include: POST_INCLUDE,
   });
 
-  return duplicate ? mapPost(duplicate) : null;
+  return duplicate ? mapPost(duplicate, true) : null;
 }

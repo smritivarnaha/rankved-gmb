@@ -187,7 +187,27 @@ export async function getProfileById(id: string, userId: string, role: string, o
   const [loc, statusCounts, thisMonthCount] = await Promise.all([
     prisma.location.findUnique({ 
       where: { id },
-      include: {
+      select: {
+        id: true,
+        name: true,
+        gbpAccountId: true,
+        gbpLocationId: true,
+        address: true,
+        phone: true,
+        website: true,
+        logoUrl: true,
+        googleEmail: true,
+        createdAt: true,
+        cachedSearchViews: true,
+        cachedInteractions: true,
+        cachedEngagements: true,
+        statsUpdatedAt: true,
+        isHidden: true,
+        autoReplyEnabled: true,
+        autoReplyMode: true,
+        sitemapUrl: true,
+        sitemapUrls: true,
+        sitemapUpdatedAt: true,
         client: { select: { userId: true } },
         assignedUsers: { select: { id: true } },
       }

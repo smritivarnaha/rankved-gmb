@@ -28,7 +28,8 @@ export async function POST(req: Request) {
             ]
           }
         }
-      }
+      },
+      select: { id: true },
     });
 
     if (!location && session.user.role !== "SUPER_ADMIN") {
