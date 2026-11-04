@@ -2,9 +2,11 @@
  * storage.ts
  *
  * Handles uploading images to Supabase Storage, optimizing size/format,
- * and setting immutable browser/CDN Cache-Control headers.
+ * setting immutable browser/CDN Cache-Control headers, and cleaning up
+ * old published post images.
  */
 import sharp from "sharp";
+import prisma from "./prisma";
 
 export async function resolveImageUrl(
   imageDataUri: string,
@@ -102,3 +104,162 @@ export async function resolveImageUrl(
     return { success: false, error: `Exception: ${err.message}` };
   }
 }
+
+export interface StorageCleanupResult {
+  cutoffDate: string;
+  publishedPostsCleared: number;
+  storageFilesDeleted: number;
+  freedMB: number;
+  errors: string[];
+}
+
+/**
+ * Deletes image data older than `monthsOld` ONLY for PUBLISHED posts
+ * (and unreferenced orphan files in `post-images` older than `monthsOld`
+ * that do NOT belong to any DRAFT, SCHEDULED, PENDING_APPROVAL, PUBLISHING, or FAILED post).
+ */
+export async function cleanupOldPublishedImages(monthsOld = 2): Promise<StorageCleanupResult> {
+  const cutoff = new Date();
+  cutoff.setMonth(cutoff.getMonth() - monthsOld);
+
+  const errors: string[] = [];
+  let publishedPostsCleared = 0;
+  let storageFilesDeleted = 0;
+  let freedBytes = 0;
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
+  let cleanUrl = (supabaseUrl || "").replace(/\/+$/, "");
+  if (cleanUrl.endsWith("/rest/v1")) cleanUrl = cleanUrl.replace("/rest/v1", "");
+
+  // 1. Find Supabase storage objects in 'post-images' older than cutoff that are ONLY linked to old PUBLISHED posts or completely orphaned.
+  // Strictly excludes any object referenced by DRAFT, SCHEDULED, PENDING_APPROVAL, PUBLISHING, FAILED, recent PUBLISHED posts, Locations, or MediaAssets.
+  if (cleanUrl && supabaseKey) {
+    try {
+      const eligibleObjects = await prisma.$queryRawUnsafe<{ name: string; size_bytes: bigint | number }[]>(
+        `SELECT s.name, COALESCE((s.metadata->>'size')::bigint, 0) AS size_bytes
+         FROM storage.objects s
+         WHERE s.bucket_id = 'post-images'
+           AND s.created_at < $1
+           AND NOT EXISTS (
+             SELECT 1 FROM public."Post" p
+             WHERE p."mediaUrl" IS NOT NULL
+               AND p."mediaUrl" LIKE '%' || s.name
+               AND p.status <> 'PUBLISHED'
+           )
+           AND NOT EXISTS (
+             SELECT 1 FROM public."Post" p2
+             WHERE p2."mediaUrl" IS NOT NULL
+               AND p2."mediaUrl" LIKE '%' || s.name
+               AND p2.status = 'PUBLISHED'
+               AND COALESCE(p2."publishedAt", p2."createdAt") >= $1
+           )
+           AND NOT EXISTS (
+             SELECT 1 FROM public."Location" l
+             WHERE l."logoUrl" IS NOT NULL AND l."logoUrl" LIKE '%' || s.name
+           )
+           AND NOT EXISTS (
+             SELECT 1 FROM public."MediaAsset" m
+             WHERE m."url" IS NOT NULL AND m."url" LIKE '%' || s.name
+           )`,
+        cutoff
+      );
+
+      // Delete in chunks of 50 via Supabase Storage batch delete endpoint
+      const chunkSize = 50;
+      for (let i = 0; i < eligibleObjects.length; i += chunkSize) {
+        const chunk = eligibleObjects.slice(i, i + chunkSize);
+        const prefixes = chunk.map((o) => o.name);
+
+        const delRes = await fetch(`${cleanUrl}/storage/v1/object/post-images`, {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${supabaseKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ prefixes }),
+        });
+
+        if (delRes.ok) {
+          storageFilesDeleted += chunk.length;
+          for (const item of chunk) {
+            freedBytes += Number(item.size_bytes || 0);
+          }
+        } else {
+          // Fallback: parallel per-object DELETE (10 at a time)
+          const subChunkSize = 10;
+          for (let j = 0; j < chunk.length; j += subChunkSize) {
+            const sub = chunk.slice(j, j + subChunkSize);
+            await Promise.all(
+              sub.map(async (item) => {
+                const encodedPath = item.name
+                  .split("/")
+                  .map((seg) => encodeURIComponent(seg))
+                  .join("/");
+                const singleRes = await fetch(`${cleanUrl}/storage/v1/object/post-images/${encodedPath}`, {
+                  method: "DELETE",
+                  headers: { Authorization: `Bearer ${supabaseKey}` },
+                });
+                if (singleRes.ok) {
+                  storageFilesDeleted += 1;
+                  freedBytes += Number(item.size_bytes || 0);
+                } else {
+                  const t = await singleRes.text().catch(() => "");
+                  errors.push(`Delete ${item.name} failed (${singleRes.status}): ${t.slice(0, 100)}`);
+                }
+              })
+            );
+          }
+        }
+      }
+    } catch (err: any) {
+      errors.push(`Storage query/delete error: ${err.message}`);
+    }
+  } else {
+    errors.push("Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY for bucket file deletion");
+  }
+
+  // 2. Clear mediaUrl ONLY on PUBLISHED posts older than cutoff (includes inline Base64 data: URIs and old URLs).
+  // DRAFT, SCHEDULED, PENDING_APPROVAL, PUBLISHING, and FAILED posts are NEVER touched.
+  try {
+    const oldPublishedPosts = await prisma.post.findMany({
+      where: {
+        status: "PUBLISHED",
+        mediaUrl: { not: null },
+        OR: [
+          { publishedAt: { lt: cutoff } },
+          { publishedAt: null, createdAt: { lt: cutoff } },
+        ],
+      },
+      select: { id: true, mediaUrl: true },
+    });
+
+    if (oldPublishedPosts.length > 0) {
+      for (const p of oldPublishedPosts) {
+        if (p.mediaUrl?.startsWith("data:")) {
+          freedBytes += Buffer.byteLength(p.mediaUrl, "utf8");
+        }
+      }
+
+      const updateRes = await prisma.post.updateMany({
+        where: {
+          id: { in: oldPublishedPosts.map((p) => p.id) },
+          status: "PUBLISHED",
+        },
+        data: { mediaUrl: null },
+      });
+      publishedPostsCleared = updateRes.count;
+    }
+  } catch (err: any) {
+    errors.push(`Post mediaUrl cleanup error: ${err.message}`);
+  }
+
+  return {
+    cutoffDate: cutoff.toISOString(),
+    publishedPostsCleared,
+    storageFilesDeleted,
+    freedMB: Math.round((freedBytes / (1024 * 1024)) * 100) / 100,
+    errors,
+  };
+}
+

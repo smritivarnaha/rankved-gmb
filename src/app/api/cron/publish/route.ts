@@ -172,46 +172,18 @@ export async function GET(req: NextRequest) {
   }
 }
 
-  // --- Auto-cleanup: Delete images from Supabase to save 50MB free quota ---
-  // We delete images that have been published for more than 24 hours.
-  // Google has already downloaded them, so we no longer need to host them.
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (supabaseUrl && supabaseKey) {
-    try {
-      const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
-      const stalePosts = await prisma.post.findMany({
-        where: {
-          status: "PUBLISHED",
-          publishedAt: { lte: yesterday },
-          mediaUrl: { contains: "supabase.co" }
-        }
-      });
-      
-      let deletedImages = 0;
-      for (const sp of stalePosts) {
-        if (!sp.mediaUrl) continue;
-        const urlParts = sp.mediaUrl.split("/object/public/");
-        if (urlParts.length === 2) {
-          const filePath = urlParts[1]; // e.g. "post-images/gbp-posts/1713386000000.jpg"
-          // Call Supabase API to delete the object using Service Role key
-          const delRes = await fetch(`${supabaseUrl}/storage/v1/object/${filePath}`, {
-            method: "DELETE",
-            headers: { Authorization: `Bearer ${supabaseKey}` }
-          });
-          if (delRes.ok) {
-            await prisma.post.update({
-              where: { id: sp.id },
-              data: { mediaUrl: null }
-            });
-            deletedImages++;
-          }
-        }
-      }
-      console.log(`[CRON] Cleaned up ${deletedImages} stale images from Supabase.`);
-    } catch (e) {
-      console.error("[CRON] Storage cleanup failed", e);
+  // --- Auto-cleanup: Delete PUBLISHED post images & unreferenced storage files older than 2 months ---
+  // Strictly preserves all DRAFT, SCHEDULED, PENDING_APPROVAL, and FAILED post images.
+  try {
+    const { cleanupOldPublishedImages } = await import("@/lib/storage");
+    const cleanupRes = await cleanupOldPublishedImages(2);
+    if (cleanupRes.storageFilesDeleted > 0 || cleanupRes.publishedPostsCleared > 0) {
+      console.log(
+        `[CRON] Cleaned up ${cleanupRes.storageFilesDeleted} storage files and ${cleanupRes.publishedPostsCleared} published post media links (${cleanupRes.freedMB} MB freed).`
+      );
     }
+  } catch (e) {
+    console.error("[CRON] Storage cleanup failed", e);
   }
 
   // --- Auto-publish due Scheduled Review Replies ---
