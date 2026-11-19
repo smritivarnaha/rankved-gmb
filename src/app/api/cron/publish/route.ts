@@ -274,9 +274,29 @@ export async function GET(req: NextRequest) {
             }
           } else {
             const errText = await replyRes.text();
+            let finalErr = `Google API ${replyRes.status}: ${errText.substring(0, 100)}`;
+            // If review returns 404 while location is still active, mark the ghost review as deleted on Google
+            if (replyRes.status === 404 && rep.location?.gbpAccountId && rep.location?.gbpLocationId) {
+              try {
+                const { buildGoogleLocationPath } = await import("@/lib/google-accounts");
+                const locPath = buildGoogleLocationPath(rep.location.gbpAccountId, rep.location.gbpLocationId);
+                if (locPath) {
+                  const locCheck = await fetch(`https://mybusiness.googleapis.com/v4/${locPath}/reviews?pageSize=1`, {
+                    headers: { Authorization: `Bearer ${token}` },
+                  });
+                  if (locCheck.ok) {
+                    await prisma.locationReview.updateMany({
+                      where: { locationId: rep.locationId, reviewName: rep.reviewName },
+                      data: { status: "DELETED_BY_GOOGLE", deletedAt: new Date() },
+                    });
+                    finalErr = "Review no longer exists on Google (marked as removed).";
+                  }
+                }
+              } catch {}
+            }
             await prisma.scheduledReviewReply.update({
               where: { id: rep.id },
-              data: { status: "FAILED", errorMessage: `Google API ${replyRes.status}: ${errText.substring(0, 100)}` },
+              data: { status: "FAILED", errorMessage: finalErr },
             });
           }
         } catch (repErr: any) {

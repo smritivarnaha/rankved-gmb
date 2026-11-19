@@ -11,26 +11,33 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const userId = (session as any).user.id;
   const role = (session as any).user.role;
+  const ownerId = (session as any).user.ownerId;
 
-  const profile = await getProfileById(id, userId, role);
+  const profile = await getProfileById(id, userId, role, ownerId);
   if (!profile) return NextResponse.json({ error: "Profile not found" }, { status: 404 });
 
-  // Get correct Google account token for this profile
-  const validAccounts = await getValidGoogleAccounts(userId);
-  if (validAccounts.length === 0) {
-    return NextResponse.json({ error: "No valid Google accounts connected. Please reconnect in Settings." }, { status: 400 });
-  }
+  // Get correct Google account token for this profile (works across agency/team/multi-account setups)
+  const { getGoogleAccessTokenForLocation } = await import("@/lib/google-token");
+  let accessToken: string | null = await getGoogleAccessTokenForLocation(id);
 
-  let accessToken: string | null = null;
-  if (profile.googleEmail) {
-    const matchedAccount = validAccounts.find(acc => getEmailFromIdToken(acc.id_token) === profile.googleEmail);
-    if (matchedAccount) accessToken = matchedAccount.access_token;
+  if (!accessToken) {
+    const validAccounts = await getValidGoogleAccounts(ownerId || userId);
+    if (validAccounts.length === 0) {
+      return NextResponse.json({ error: "No valid Google accounts connected. Please reconnect in Settings." }, { status: 400 });
+    }
+    if (profile.googleEmail) {
+      const matchedAccount = validAccounts.find(
+        acc => getEmailFromIdToken(acc.id_token)?.toLowerCase() === profile.googleEmail?.toLowerCase()
+      );
+      if (matchedAccount) accessToken = matchedAccount.access_token;
+    }
+    if (!accessToken) accessToken = validAccounts[0].access_token;
   }
-  if (!accessToken) accessToken = validAccounts[0].access_token;
   if (!accessToken) return NextResponse.json({ error: "No valid access token available." }, { status: 400 });
 
   // The Business Profile Performance API strictly requires "locations/{location_id}"
-  const resourceName = profile.googleName;
+  const cleanLocId = String(profile.googleName || "").replace(/^accounts\/[^/]+\/locations\//, "").replace(/^locations\//, "");
+  const resourceName = `locations/${cleanLocId}`;
 
   // Support dynamic date ranges
   const { searchParams } = new URL(req.url);

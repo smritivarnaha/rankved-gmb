@@ -16,7 +16,7 @@ export async function syncAndBackupLocationReviews(
   liveReviews: any[],
   currentTotalCount?: number,
   currentAverageRating?: number,
-  options?: { isFullSync?: boolean }
+  options?: { isFullSync?: boolean; suppressAlerts?: boolean }
 ): Promise<{
   savedCount: number;
   droppedCount: number;
@@ -179,14 +179,20 @@ export async function syncAndBackupLocationReviews(
     console.warn(`[Review Drop Alert] Detected ${missingReviews.length} reviews REMOVED by Google for location ${locationId}!`);
 
     // Mark missing reviews as DELETED_BY_GOOGLE
-    for (const missing of missingReviews) {
-      await prisma.locationReview.update({
-        where: { id: missing.id },
-        data: {
-          status: "DELETED_BY_GOOGLE",
-          deletedAt: now,
-        },
-      });
+    await prisma.locationReview.updateMany({
+      where: { id: { in: missingReviews.map(m => m.id) } },
+      data: {
+        status: "DELETED_BY_GOOGLE",
+        deletedAt: now,
+      },
+    });
+
+    if (options?.suppressAlerts) {
+      return {
+        savedCount: liveReviews.length,
+        droppedCount: missingReviews.length,
+        droppedReviews: missingReviews,
+      };
     }
 
     // Get location details for notification

@@ -27,14 +27,15 @@ export async function getGoogleAccessTokenForLocation(locationId: string): Promi
 
   let targetAccount = null;
 
-  // Strategy A: Match the location's `googleEmail` exactly
+  // Strategy A: Match the location's `googleEmail` (case-insensitive)
   if (location.googleEmail) {
+    const targetEmail = location.googleEmail.toLowerCase();
     console.log(`[Google Auth] Strategy A: Checking for googleEmail ${location.googleEmail}`);
     for (const acc of allGoogleAccounts) {
       if (acc.id_token) {
         try {
           const payload = JSON.parse(Buffer.from(acc.id_token.split(".")[1], "base64").toString());
-          if (payload.email === location.googleEmail) {
+          if (payload.email?.toLowerCase() === targetEmail) {
             console.log(`[Google Auth] Strategy A SUCCESS: Matched account ${acc.id}`);
             targetAccount = acc;
             break;

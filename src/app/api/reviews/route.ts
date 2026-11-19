@@ -136,6 +136,9 @@ export async function GET(req: NextRequest) {
           const rawReviews: any[] = [];
           let pageCount = 0;
           const maxPages = 10; // Up to 500 reviews per location
+          let reportedTotalCount: number | undefined;
+          let reportedAvgRating: number | undefined;
+          let completedAllPages = false;
 
           while (pageCount < maxPages) {
             const reviewsUrl = `https://mybusiness.googleapis.com/v4/${locationPath}/reviews?pageSize=50${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
@@ -145,10 +148,13 @@ export async function GET(req: NextRequest) {
 
             if (res.ok) {
               const data = await res.json();
+              if (typeof data.totalReviewCount === "number") reportedTotalCount = data.totalReviewCount;
+              if (typeof data.averageRating === "number") reportedAvgRating = data.averageRating;
               const pageReviews = data.reviews || [];
               rawReviews.push(...pageReviews);
 
               if (!data.nextPageToken || pageReviews.length === 0) {
+                completedAllPages = true;
                 break;
               }
               pageToken = data.nextPageToken;
@@ -173,10 +179,16 @@ export async function GET(req: NextRequest) {
               };
             });
 
-            // Auto-backup reviews to database vault (batched) and queue auto-replies in background
+            // Auto-backup reviews to database vault (batched) and queue auto-replies in background.
+            // When user runs a full Sync (forceRefresh) and all pages completed cleanly, also reconcile
+            // deleted reviews silently (suppressAlerts: true) so ghost 404 reviews leave Pending.
+            const canReconcileDeleted = forceRefresh && completedAllPages && rawReviews.length > 0;
             import("@/lib/review-backup-service")
               .then(({ syncAndBackupLocationReviews }) =>
-                syncAndBackupLocationReviews(loc.id, mappedReviews, undefined, undefined, { isFullSync: false })
+                syncAndBackupLocationReviews(loc.id, mappedReviews, reportedTotalCount, reportedAvgRating, {
+                  isFullSync: canReconcileDeleted,
+                  suppressAlerts: true,
+                })
               )
               .catch(backupErr => console.error("[Review Backup] Sync error for location:", loc.name, backupErr));
 

@@ -104,39 +104,111 @@ export async function POST(req: NextRequest) {
 
     // Case 3: Publish Immediately to Google
     const { getGoogleAccessTokenForLocation } = await import("@/lib/google-token");
-    let accessToken: string | null = await getGoogleAccessTokenForLocation(location.id);
+    const { buildGoogleLocationPath } = await import("@/lib/google-accounts");
+    const candidateTokens: string[] = [];
 
-    if (!accessToken) {
-      const ownerId = (session as any).user?.ownerId;
+    const primaryToken = await getGoogleAccessTokenForLocation(location.id);
+    if (primaryToken) candidateTokens.push(primaryToken);
+
+    const ownerId = (session as any).user?.ownerId;
+    try {
       const accounts = await getValidGoogleAccounts(ownerId || userId);
-      if (accounts.length > 0) {
-        if (location.googleEmail) {
-          const match = accounts.find(a => getEmailFromIdToken(a.id_token) === location.googleEmail);
-          if (match?.access_token) accessToken = match.access_token;
+      if (location.googleEmail) {
+        const match = accounts.find(
+          a => getEmailFromIdToken(a.id_token)?.toLowerCase() === location.googleEmail?.toLowerCase()
+        );
+        if (match?.access_token && !candidateTokens.includes(match.access_token)) {
+          candidateTokens.push(match.access_token);
         }
-        if (!accessToken) accessToken = accounts[0].access_token;
       }
-      if (!accessToken) accessToken = (session as any)?.accessToken || null;
+      for (const acc of accounts) {
+        if (acc.access_token && !candidateTokens.includes(acc.access_token)) {
+          candidateTokens.push(acc.access_token);
+        }
+      }
+    } catch {}
+
+    if ((session as any)?.accessToken && !candidateTokens.includes((session as any).accessToken)) {
+      candidateTokens.push((session as any).accessToken);
     }
 
-    if (!accessToken) {
+    if (candidateTokens.length === 0) {
       return NextResponse.json({ error: "No valid Google access token found. Please reconnect in Settings." }, { status: 400 });
     }
 
     // GBP v4: PUT https://mybusiness.googleapis.com/v4/{reviewName}/reply
-    const replyRes = await fetch(`https://mybusiness.googleapis.com/v4/${reviewName}/reply`, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ comment: comment.trim() }),
-    });
+    // Try primary token first, fall back to other connected accounts on 401/403
+    let replyRes: Response | null = null;
+    let usedToken: string = candidateTokens[0];
+    let lastErrorText = "";
 
-    if (!replyRes.ok) {
-      const err = await replyRes.text();
-      console.error("[Reviews Reply] Google API Error:", replyRes.status, err.substring(0, 200));
-      return NextResponse.json({ error: `Google API error: ${replyRes.status}` }, { status: 502 });
+    for (const token of candidateTokens) {
+      usedToken = token;
+      const res = await fetch(`https://mybusiness.googleapis.com/v4/${reviewName}/reply`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ comment: comment.trim() }),
+      });
+      replyRes = res;
+      if (res.ok) break;
+      lastErrorText = await res.text();
+      if (res.status !== 401 && res.status !== 403) break;
+    }
+
+    if (!replyRes || !replyRes.ok) {
+      const status = replyRes?.status || 502;
+      console.error("[Reviews Reply] Google API Error:", status, lastErrorText.substring(0, 250));
+
+      let googleMsg = "";
+      try {
+        googleMsg = JSON.parse(lastErrorText)?.error?.message || "";
+      } catch {}
+
+      // If Google returned 404, verify whether the location itself is still accessible.
+      // If the location is live (200 OK), this specific review was removed by Google or deleted by the reviewer.
+      if (status === 404) {
+        const locationPath = buildGoogleLocationPath(location.gbpAccountId, location.gbpLocationId);
+        if (locationPath) {
+          try {
+            const locCheck = await fetch(
+              `https://mybusiness.googleapis.com/v4/${locationPath}/reviews?pageSize=1`,
+              { headers: { Authorization: `Bearer ${usedToken}` } }
+            );
+            if (locCheck.ok) {
+              const deletedNow = new Date();
+              await Promise.all([
+                prisma.locationReview.updateMany({
+                  where: { locationId: location.id, reviewName },
+                  data: { status: "DELETED_BY_GOOGLE", deletedAt: deletedNow },
+                }),
+                prisma.scheduledReviewReply.updateMany({
+                  where: { locationId: location.id, reviewName, status: "SCHEDULED" },
+                  data: {
+                    status: "FAILED",
+                    errorMessage: "Review no longer exists on Google (removed by Google or reviewer).",
+                  },
+                }),
+              ]);
+              return NextResponse.json(
+                {
+                  error:
+                    "This review no longer exists on Google (removed by Google or deleted by the reviewer). It has been moved out of Pending into Removed Reviews.",
+                  reviewDeleted: true,
+                },
+                { status: 410 }
+              );
+            }
+          } catch {}
+        }
+      }
+
+      return NextResponse.json(
+        { error: googleMsg ? `Google API error (${status}): ${googleMsg}` : `Google API error: ${status}` },
+        { status: 502 }
+      );
     }
 
     const data = await replyRes.json();

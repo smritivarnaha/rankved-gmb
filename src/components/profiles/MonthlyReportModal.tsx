@@ -258,10 +258,8 @@ export function MonthlyReportModal({
       const isLive = post.state ? post.state === "LIVE" : post.status === "PUBLISHED";
 
       if (dateMode === "custom") {
-        const start = new Date(customStart);
-        start.setHours(0, 0, 0, 0);
-        const end = new Date(customEnd);
-        end.setHours(23, 59, 59, 999);
+        const start = new Date(`${customStart}T00:00:00`);
+        const end = new Date(`${customEnd}T23:59:59.999`);
         return dateObj >= start && dateObj <= end && isLive;
       } else {
         const postMonth = dateObj.getMonth();
@@ -293,10 +291,8 @@ export function MonthlyReportModal({
             const dateObj = new Date(r.createTime);
             
             if (dateMode === "custom") {
-              const start = new Date(customStart);
-              start.setHours(0, 0, 0, 0);
-              const end = new Date(customEnd);
-              end.setHours(23, 59, 59, 999);
+              const start = new Date(`${customStart}T00:00:00`);
+              const end = new Date(`${customEnd}T23:59:59.999`);
               return dateObj >= start && dateObj <= end;
             } else {
               return dateObj.getMonth() === selectedMonth && dateObj.getFullYear() === selectedYear;
@@ -413,16 +409,21 @@ export function MonthlyReportModal({
           `;
         }
 
-        const startDate = new Date(selectedYear, selectedMonth, 1);
-        const lastDayOfMonth = new Date(selectedYear, selectedMonth + 1, 0);
-        const now = new Date();
-        const lagDate = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
-        
+        let startDate: Date;
         let endDate: Date;
-        if (selectedYear === now.getFullYear() && selectedMonth === now.getMonth()) {
-          endDate = lagDate < startDate ? startDate : lagDate;
+        if (dateMode === "custom") {
+          startDate = new Date(`${customStart}T00:00:00`);
+          endDate = new Date(`${customEnd}T00:00:00`);
         } else {
-          endDate = lastDayOfMonth;
+          startDate = new Date(selectedYear, selectedMonth, 1);
+          const lastDayOfMonth = new Date(selectedYear, selectedMonth + 1, 0);
+          const now = new Date();
+          const lagDate = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
+          if (selectedYear === now.getFullYear() && selectedMonth === now.getMonth()) {
+            endDate = lagDate < startDate ? startDate : lagDate;
+          } else {
+            endDate = lastDayOfMonth;
+          }
         }
         
         const startStr = startDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });

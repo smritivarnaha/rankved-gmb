@@ -57,8 +57,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ message: "GBP monitoring is disabled" });
   }
 
-  // Fetch all locations with their client (we need gbpAccountId + gbpLocationId)
+  // Fetch active (non-hidden) locations with their client (we need gbpAccountId + gbpLocationId)
   const locations = await prisma.location.findMany({
+    where: { isHidden: false },
     include: { client: { include: { user: true } } },
   });
 

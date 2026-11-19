@@ -1142,6 +1142,7 @@ function AutoReplySettingsModal({
 interface ReviewCardProps {
   review: any;
   onRepliedSuccess: (reviewName: string, newComment: string) => void;
+  onReviewRemoved?: (reviewName: string) => void;
   onOpenCardTemplatePicker?: (params: {
     rating: number;
     reviewerName: string;
@@ -1150,7 +1151,7 @@ interface ReviewCardProps {
   }) => void;
 }
 
-function ReviewCard({ review, onRepliedSuccess, onOpenCardTemplatePicker }: ReviewCardProps) {
+function ReviewCard({ review, onRepliedSuccess, onReviewRemoved, onOpenCardTemplatePicker }: ReviewCardProps) {
   const [replyText, setReplyText] = useState(review.reviewReply?.comment || "");
   const [isEditing, setIsEditing] = useState(!review.isReplied);
   const [isPosting, setIsPosting] = useState(false);
@@ -1257,6 +1258,11 @@ function ReviewCard({ review, onRepliedSuccess, onOpenCardTemplatePicker }: Revi
         }, 900);
       } else {
         setErrorMsg(data.error || "Failed to post reply.");
+        if (data.reviewDeleted && onReviewRemoved) {
+          setTimeout(() => {
+            onReviewRemoved(review.name);
+          }, 1800);
+        }
       }
     } catch {
       setErrorMsg("Network error posting reply. Please try again.");
@@ -1402,7 +1408,7 @@ function ReviewCard({ review, onRepliedSuccess, onOpenCardTemplatePicker }: Revi
                   transition: "all 0.15s ease",
                 }}
               >
-                <Zap size={11} color="#059669" /> ⚡ 1-Click Crisp Template
+                <Zap size={11} color="#059669" /> 1-Click Crisp Template
               </button>
               {onOpenCardTemplatePicker && (
                 <button
@@ -1455,7 +1461,7 @@ function ReviewCard({ review, onRepliedSuccess, onOpenCardTemplatePicker }: Revi
                 }}
               >
                 {isGeneratingAi ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} color="#2563eb" />}
-                {isGeneratingAi ? "Generating..." : "✨ AI Reply"}
+                {isGeneratingAi ? "Generating..." : "AI Reply"}
               </button>
             </div>
             <span style={{ fontSize: 11, color: replyText.length > 1400 ? "#ea580c" : "#94a3b8" }}>
@@ -2100,6 +2106,10 @@ export default function ReviewsPage() {
     );
   };
 
+  const handleReviewRemoved = (reviewName: string) => {
+    setLocalReviews(prev => prev.filter(r => r.name !== reviewName));
+  };
+
   const profilesList = reviewsRes?.profiles || [];
 
   const dynamicPendingCounts = useMemo(() => {
@@ -2704,6 +2714,7 @@ export default function ReviewsPage() {
                   key={r.name || r.reviewId}
                   review={r}
                   onRepliedSuccess={handleRepliedSuccess}
+                  onReviewRemoved={handleReviewRemoved}
                   onOpenCardTemplatePicker={ctx => {
                     setTemplatePickerCtx(ctx);
                     setShowTemplatesModal(true);
