@@ -29,6 +29,7 @@ export function PublicFooter() {
           <h3 className="lp-footer-heading">Product</h3>
           <ul className="lp-footer-links">
             <li><Link href="/features">All Features</Link></li>
+            <li><Link href="/blog">Local SEO Blog</Link></li>
             <li><Link href="/guides">Step-by-Step Guides</Link></li>
             <li><Link href="/pricing">Pricing ($50, $70, $99)</Link></li>
             <li><Link href="/login">Sign In to Dashboard</Link></li>
@@ -46,16 +47,15 @@ export function PublicFooter() {
           </ul>
         </div>
 
-        {/* Legal & Support */}
+        {/* Company & Legal */}
         <div>
-          <h3 className="lp-footer-heading">Legal &amp; Trust</h3>
+          <h3 className="lp-footer-heading">Company &amp; Legal</h3>
           <ul className="lp-footer-links">
+            <li><Link href="/about">About Us</Link></li>
+            <li><Link href="/contact">Contact &amp; Plan Inquiry</Link></li>
             <li><Link href="/privacy-policy">Privacy Policy</Link></li>
             <li><Link href="/terms-of-service">Terms of Service</Link></li>
             <li><Link href="/connect">Connect Google Profile</Link></li>
-            <li>
-              <a href="mailto:rankved.business@gmail.com">Contact Support</a>
-            </li>
           </ul>
         </div>
       </div>

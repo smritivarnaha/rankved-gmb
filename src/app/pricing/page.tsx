@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Check, Sparkles, ShieldCheck, ArrowRight, HelpCircle } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
+import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
+import { PlanInquiryForm } from "@/components/marketing/PlanInquiryForm";
 
 export const metadata: Metadata = {
   title: "Pricing ($50, $70, $99/mo) | Local Panda GMB Manager",
@@ -38,6 +40,7 @@ const PLANS = [
   {
     name: "Starter",
     price: 50,
+    planValue: "Starter ($50/mo)",
     tagline: "Best for local businesses, solo clinics, and consultants getting started.",
     highlight: false,
     cta: "Get Started With Starter",
@@ -55,6 +58,7 @@ const PLANS = [
   {
     name: "Growth",
     price: 70,
+    planValue: "Growth ($70/mo)",
     tagline: "Most popular for multi-location practices and growing local SEO teams.",
     highlight: true,
     badge: "Most Popular",
@@ -74,6 +78,7 @@ const PLANS = [
   {
     name: "Agency Pro",
     price: 99,
+    planValue: "Agency Pro ($99/mo)",
     tagline: "Full-scale automation for agencies managing dozens of client profiles.",
     highlight: false,
     cta: "Scale With Agency Pro",
@@ -201,17 +206,43 @@ export default function PricingPage() {
                 </div>
 
                 <div className="lp-price-footer">
-                  <Link
-                    href="/login"
+                  <GetStartedButton
+                    plan={plan.planValue}
                     className={`lp-btn lp-btn-full ${
                       plan.highlight ? "lp-btn-primary" : "lp-btn-dark"
                     }`}
                   >
                     {plan.cta} <ArrowRight size={15} />
-                  </Link>
+                  </GetStartedButton>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Inline Plan Request Form */}
+      <section className="lp-section-sm">
+        <div className="lp-container-md">
+          <div className="lp-inquiry-box">
+            <div>
+              <div className="lp-pill" style={{ marginBottom: 12 }}>
+                Fast Onboarding
+              </div>
+              <h2 className="lp-h2" style={{ fontSize: 26 }}>
+                Ready to Start Your Plan?
+              </h2>
+              <p className="lp-section-sub" style={{ marginTop: 10 }}>
+                Submit your name, phone number, and choose your plan ($50 Starter, $70 Growth, or $99 Agency Pro). We will activate your workspace and help connect your Google Business Profiles.
+              </p>
+            </div>
+            <div className="lp-inquiry-box-form">
+              <PlanInquiryForm
+                defaultPlan="Growth ($70/mo)"
+                sourcePage="/pricing"
+                submitLabel="Get Started Now"
+              />
+            </div>
           </div>
         </div>
       </section>

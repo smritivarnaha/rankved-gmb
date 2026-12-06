@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+import { usePlanInquiry } from "./PlanInquiryContext";
 
 const COMPARE_LINKS = [
   { href: "/compare/local-panda-vs-grexa", label: "Local Panda vs Grexa AI", desc: "Agency control, review vault & flat pricing" },
@@ -16,11 +17,15 @@ export function PublicNav({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
+  const { openInquiry } = usePlanInquiry();
 
   const navItems = [
     { href: "/features", label: "Features" },
+    { href: "/blog", label: "Blog" },
     { href: "/guides", label: "Guides" },
     { href: "/pricing", label: "Pricing" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
   ];
 
   const isActive = (href: string) => pathname === href || pathname?.startsWith(href + "/");
@@ -28,21 +33,20 @@ export function PublicNav({ compact = false }: { compact?: boolean }) {
   return (
     <header className="lp-nav">
       <div className="lp-nav-inner">
-        {/* Single Crisp Horizontal Brand Logo */}
+        {/* Clean Logo on Left Edge */}
         <Link href="/features" className="lp-brand" aria-label="Local Panda GMB Manager Home">
           <img
             src="/local-panda-logo.png"
-            alt="Local Panda GMB Manager Logo"
-            width={162}
-            height={45}
+            alt="Local Panda GMB Manager"
+            width={175}
+            height={48}
             className="lp-brand-logo"
           />
-          <span className="lp-brand-badge">GMB Manager</span>
         </Link>
 
-        {/* Desktop Nav Links */}
+        {/* Full Website Menu Links */}
         <nav className="lp-nav-links" aria-label="Primary navigation">
-          {navItems.map((item) => (
+          {navItems.slice(0, 3).map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -83,6 +87,16 @@ export function PublicNav({ compact = false }: { compact?: boolean }) {
               </div>
             )}
           </div>
+
+          {navItems.slice(3).map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`lp-nav-link ${isActive(item.href) ? "active" : ""}`}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         {/* Right Actions */}
@@ -92,15 +106,13 @@ export function PublicNav({ compact = false }: { compact?: boolean }) {
               Sign In
             </Link>
           )}
-          {!compact ? (
-            <Link href="/pricing" className="lp-btn lp-btn-sm lp-btn-dark">
-              Start Growing <ArrowRight size={14} />
-            </Link>
-          ) : (
-            <Link href="/features" className="lp-btn lp-btn-sm lp-btn-primary">
-              Explore Features <ArrowRight size={14} />
-            </Link>
-          )}
+          <button
+            type="button"
+            onClick={() => openInquiry("Growth ($70/mo)")}
+            className={`lp-btn lp-btn-sm ${compact ? "lp-btn-primary" : "lp-btn-dark"}`}
+          >
+            Get Started <ArrowRight size={14} />
+          </button>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -148,13 +160,16 @@ export function PublicNav({ compact = false }: { compact?: boolean }) {
           >
             Sign In
           </Link>
-          <Link
-            href="/pricing"
-            onClick={() => setMobileOpen(false)}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              openInquiry("Growth ($70/mo)");
+            }}
             className="lp-btn lp-btn-sm lp-btn-primary lp-btn-full"
           >
-            View Pricing
-          </Link>
+            Get Started
+          </button>
         </div>
       </div>
     </header>

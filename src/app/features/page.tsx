@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
+import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
 
 export const metadata: Metadata = {
   title: "Features | Local Panda GMB Manager (AI Google Business Profile Automation)",
@@ -227,11 +228,11 @@ export default function FeaturesPage() {
           </p>
 
           <div className="lp-cta-row">
-            <Link href="/pricing" className="lp-btn lp-btn-primary">
-              View Plans From $50/mo <ArrowRight size={16} />
-            </Link>
-            <Link href="/guides" className="lp-btn lp-btn-outline">
-              Read Walkthrough Guides
+            <GetStartedButton plan="Growth ($70/mo)" className="lp-btn lp-btn-primary">
+              Get Started From $50/mo <ArrowRight size={16} />
+            </GetStartedButton>
+            <Link href="/blog" className="lp-btn lp-btn-outline">
+              Read Blog &amp; Playbooks
             </Link>
             <Link href="/compare/local-panda-vs-grexa" className="lp-btn lp-btn-text">
               Compare vs Grexa AI &rarr;
@@ -365,11 +366,11 @@ export default function FeaturesPage() {
             Start with transparent monthly pricing at $50, $70, or $99 per month with zero surprise per-location lock-in.
           </p>
           <div className="lp-cta-row">
-            <Link href="/pricing" className="lp-btn lp-btn-primary">
-              See Pricing Plans <ArrowRight size={16} />
-            </Link>
-            <Link href="/login" className="lp-btn lp-btn-ghost-dark">
-              Sign In to Your Workspace
+            <GetStartedButton plan="Growth ($70/mo)" className="lp-btn lp-btn-primary">
+              Get Started Now <ArrowRight size={16} />
+            </GetStartedButton>
+            <Link href="/pricing" className="lp-btn lp-btn-ghost-dark">
+              Compare $50 / $70 / $99 Plans
             </Link>
           </div>
         </div>

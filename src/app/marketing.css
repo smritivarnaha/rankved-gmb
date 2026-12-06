@@ -55,26 +55,26 @@
 }
 
 .lp-nav-inner {
-  max-width: 1180px;
+  width: 100%;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0 24px;
-  height: 66px;
+  padding: 0 28px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
 }
 
 .lp-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   flex-shrink: 0;
   text-decoration: none;
 }
 
 .lp-brand-logo {
-  height: 36px;
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -1356,5 +1356,335 @@
   }
   .lp-hero {
     padding: 44px 0 44px;
+  }
+}
+
+/* ── Lead Inquiry Form, Modal, Blog, About & Contact Styles ── */
+@keyframes lpSpin { to { transform: rotate(360deg); } }
+.lp-spin { animation: lpSpin 0.9s linear infinite; }
+
+.lp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lp-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.32);
+  padding: 30px 28px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.lp-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lp-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.lp-modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #020617;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lp-modal-sub {
+  margin-top: 8px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.lp-inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lp-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lp-form-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.lp-form-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.lp-form-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.lp-form-textarea {
+  resize: vertical;
+  min-height: 86px;
+}
+
+.lp-inquiry-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lp-inquiry-success {
+  text-align: center;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-inquiry-success-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-inquiry-success h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.lp-inquiry-success p {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* ── Blog Cards & Full Article Typography ── */
+.lp-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.lp-blog-card {
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.lp-blog-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.16);
+  transform: translateY(-2px);
+}
+
+.lp-blog-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.lp-blog-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lp-blog-body {
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lp-blog-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.lp-blog-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lp-blog-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #020617;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.lp-blog-excerpt {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.65;
+}
+
+.lp-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.lp-read-more:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.lp-article-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 16px;
+  color: #334155;
+  line-height: 1.78;
+}
+
+.lp-article-prose h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #020617;
+  letter-spacing: -0.02em;
+  margin-top: 14px;
+}
+
+.lp-article-prose h3 {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 8px;
+}
+
+.lp-article-prose ul {
+  list-style: disc !important;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lp-article-callout {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  font-size: 15px;
+  color: #1e3a8a;
+  line-height: 1.65;
+}
+
+/* ── Inline Lead Box (Pricing & Contact) ── */
+.lp-inquiry-box {
+  border-radius: 22px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.lp-inquiry-box-form {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.12);
+}
+
+@media (max-width: 900px) {
+  .lp-blog-grid,
+  .lp-inquiry-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .lp-nav-links,
+  .lp-nav-actions {
+    display: none;
+  }
+  .lp-mobile-toggle {
+    display: inline-flex;
+  }
+  .lp-mobile-drawer.open {
+    display: block;
   }
 }

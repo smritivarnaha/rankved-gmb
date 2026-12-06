@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CheckCircle2, ArrowRight, Scale, Sparkles } from "lucide-react";
 import { PublicNav } from "./PublicNav";
 import { PublicFooter } from "./PublicFooter";
+import { GetStartedButton } from "./PlanInquiryContext";
 
 export interface ComparisonRow {
   category: string;
@@ -204,11 +205,11 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
             </p>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <Link href="/pricing" className="lp-btn lp-btn-primary">
-              View Pricing <ArrowRight size={15} />
-            </Link>
-            <Link href="/features" className="lp-btn lp-btn-ghost-dark">
-              All Features
+            <GetStartedButton plan="Growth ($70/mo)" className="lp-btn lp-btn-primary">
+              Get Started With Local Panda <ArrowRight size={15} />
+            </GetStartedButton>
+            <Link href="/pricing" className="lp-btn lp-btn-ghost-dark">
+              View Pricing
             </Link>
           </div>
         </section>

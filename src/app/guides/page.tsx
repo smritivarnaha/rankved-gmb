@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BookOpen, CheckCircle2, ArrowRight, Clock, Shield, Sparkles } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
+import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
 
 export const metadata: Metadata = {
   title: "Guides & Playbooks | Local Panda GMB Manager",
@@ -51,6 +52,7 @@ const GUIDES = [
     ],
     proTip:
       "Use Ctrl+K (or press F anywhere outside a text box) in the sidebar to jump directly to any business profile, its drafts, or its review queue in one keystroke.",
+    blogHref: "/blog/how-to-automate-google-business-profile-posts-with-geo-tagging",
     image: "/showcase/local-panda-gmb-manager-dashboard-overview.png",
     alt: "Local Panda GMB Manager dashboard showing connected Google Business Profiles and quick search bar",
   },
@@ -69,6 +71,7 @@ const GUIDES = [
     ],
     proTip:
       "Select multiple drafts in a profile and click Bulk Schedule (Daily, Alternate Days, Every 3 Days, or Weekly) to fill an entire month in 10 seconds.",
+    blogHref: "/blog/how-to-automate-google-business-profile-posts-with-geo-tagging",
     image: "/showcase/local-panda-gmb-ai-post-scheduler-geo-tagging.png",
     alt: "Local Panda GMB Manager post composer with SEO filename keyword, GPS geo-tagging coordinates, and policy check",
   },
@@ -87,6 +90,7 @@ const GUIDES = [
     ],
     proTip:
       "If Google ever deletes a review after you backed it up, Local Panda detects the 404 automatically, moves it cleanly out of Pending into Removed Reviews, and generates ready-to-paste Google Support appeal evidence.",
+    blogHref: "/blog/ai-google-review-replies-safe-drip-throttling-guide",
     image: "/showcase/local-panda-gmb-review-centre-auto-reply.png",
     alt: "Local Panda GMB Manager Review Centre illustrating 1-click crisp templates, AI reply, and safe 3 per day drip queue",
   },
@@ -105,6 +109,7 @@ const GUIDES = [
     ],
     proTip:
       "Pair the Monthly PDF Report with weekly WhatsApp post confirmations so clients feel ongoing momentum every single week, not just at month end.",
+    blogHref: "/blog/google-maps-local-3-pack-rank-grid-guide",
     image: "/showcase/local-panda-gmb-performance-local-rank-grid.png",
     alt: "Local Panda GMB Manager performance insights and 5x5 Google Maps local rank grid tracker",
   },
@@ -216,6 +221,12 @@ export default function GuidesPage() {
                 <strong>Pro Tip:</strong> {guide.proTip}
               </p>
             </div>
+
+            <div style={{ marginTop: 18 }}>
+              <Link href={guide.blogHref} className="lp-read-more">
+                Read Full In-Depth Blog Guide <ArrowRight size={15} />
+              </Link>
+            </div>
           </article>
         ))}
 
@@ -251,11 +262,11 @@ export default function GuidesPage() {
             ))}
           </div>
           <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <Link href="/pricing" className="lp-btn lp-btn-primary">
+            <GetStartedButton plan="Starter ($50/mo)" className="lp-btn lp-btn-primary">
               Start With Local Panda ($50/mo) <ArrowRight size={16} />
-            </Link>
-            <Link href="/compare" className="lp-btn lp-btn-ghost-dark">
-              Compare Tools
+            </GetStartedButton>
+            <Link href="/blog" className="lp-btn lp-btn-ghost-dark">
+              Read All Blog Articles
             </Link>
           </div>
         </section>

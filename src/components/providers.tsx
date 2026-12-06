@@ -3,6 +3,7 @@
 import { SessionProvider } from "next-auth/react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { SWRConfig } from "swr";
+import { PlanInquiryProvider } from "@/components/marketing/PlanInquiryContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -16,7 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         }}
       >
         <NextThemesProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <PlanInquiryProvider>{children}</PlanInquiryProvider>
         </NextThemesProvider>
       </SWRConfig>
     </SessionProvider>
