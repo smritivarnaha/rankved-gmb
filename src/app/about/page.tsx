@@ -36,7 +36,16 @@ export default function AboutPage() {
             <span className="lp-accent">Fast, Safe, and Predictable</span>
           </h1>
           <p className="lp-lead">
-            Local Panda GMB Manager was created for clinics, doctors, local businesses, and marketing agencies who wanted real daily automation instead of bloated spreadsheets or overpriced enterprise contracts.
+            Local Panda GMB Manager is a product of{" "}
+            <a
+              href="https://rankved.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+            >
+              RankVed Healthcare Martech Agency
+            </a>
+            , created for clinics, doctors, local businesses, and marketing agencies who wanted real daily automation instead of bloated spreadsheets or overpriced enterprise contracts.
           </p>
         </div>
       </section>
@@ -55,7 +64,16 @@ export default function AboutPage() {
               Managing 5 to 50 Google Business Profiles manually takes hours of repetitive logins, image resizing, geo-tagging, and review replies every single week. Existing enterprise suites often charge $299+ per location, while lightweight mobile apps lack agency controls, bulk CSV scheduling, and deleted review protection.
             </p>
             <p className="lp-card-text" style={{ fontSize: 15, marginTop: 12 }}>
-              We built Local Panda GMB Manager to bring AI post scheduling, GPS EXIF tagging, safe 3/day review drip replies, permanent review backups, 5x5 local map rank grids, and WhatsApp client digests into one fast command centre starting at $50/month.
+              Developed by{" "}
+              <a
+                href="https://rankved.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+              >
+                RankVed Healthcare Martech Agency
+              </a>
+              , Local Panda GMB Manager brings AI post scheduling, GPS EXIF tagging, safe 3/day review drip replies, permanent review backups, 5x5 local map rank grids, and WhatsApp client digests into one fast command centre starting at $50/month.
             </p>
           </div>
 
