@@ -71,7 +71,7 @@ export function MonthlyReportModal({
 
       if (typeof window !== "undefined") {
         const saved = localStorage.getItem("savedBrandingLabels");
-        let labelsList = ["Managed by Local Panda GMB Manager", "Managed by Manjot (SunMacEdits)", "Managed by Rankved Healthcare Martech"];
+        let labelsList = ["Managed by Local Panda GMB Manager", "Managed by Manjot (SunMacEdits)"];
         if (saved) {
           try {
             const parsed = JSON.parse(saved);
@@ -1633,7 +1633,7 @@ export function MonthlyReportModal({
               </div>
               <div>
                 <span style={{ fontSize: 12.5, color: "#334155", fontWeight: 600, display: "block" }}>
-                  Only Include Posts Published by RankVed / Our App
+                  Only Include Posts Published by Local Panda GMB Manager
                 </span>
                 <span style={{ fontSize: 11, color: "#64748b", display: "block", marginTop: 1 }}>
                   Filters out posts uploaded directly by the client outside the app.

@@ -37,8 +37,8 @@ export const PREBUILT_TEMPLATES: WhatsAppTemplateData[] = [
     language: "en_US",
     headerType: "IMAGE",
     headerContent: null,
-    bodyText: "Hello {{1}}, your scheduled post is now LIVE on Google Business Profile for {{2}}.\n\n📝 *Post Summary:*\n{{3}}\n\n📌 *Action Button:* {{4}}\n⏱️ *Published:* {{5}}\n\n_Managed by RankVed GMB Manager_",
-    footerText: "RankVed GMB AI",
+    bodyText: "Hello {{1}}, your scheduled post is now LIVE on Google Business Profile for {{2}}.\n\n📝 *Post Summary:*\n{{3}}\n\n📌 *Action Button:* {{4}}\n⏱️ *Published:* {{5}}\n\n_Managed by Local Panda GMB Manager_",
+    footerText: "Local Panda GMB Manager GMB AI",
     buttons: [
       { type: "QUICK_REPLY", text: "📊 Performance", payload: "MENU_PERF" },
       { type: "QUICK_REPLY", text: "📸 View All Posts", payload: "MENU_POSTS" },
@@ -58,7 +58,7 @@ export const PREBUILT_TEMPLATES: WhatsAppTemplateData[] = [
     headerType: "TEXT",
     headerContent: "⭐ New Google Review Received!",
     bodyText: "Hello {{1}}, a new {{2}}-star customer review was received for {{3}}:\\n\\n👤 *Reviewer:* {{4}}\\n⭐ *Rating:* {{5}}/5 Stars\\n💬 *Feedback:* \\\"{{6}}\\\"\\n\\n✨ _Our AI auto-replier is preparing an official keyword-rich response._",
-    footerText: "RankVed Review Centre",
+    footerText: "Local Panda GMB Manager Review Centre",
     buttons: [
       { type: "QUICK_REPLY", text: "⭐ All Reviews", payload: "MENU_REVIEWS" },
       { type: "QUICK_REPLY", text: "📊 Performance", payload: "MENU_PERF" },
@@ -77,8 +77,8 @@ export const PREBUILT_TEMPLATES: WhatsAppTemplateData[] = [
     language: "en_US",
     headerType: "TEXT",
     headerContent: "🛡️ Google Review Protection Alert",
-    bodyText: "Hello {{1}}, Google's spam filter sweep temporarily filtered {{2}} customer review(s) for {{3}}.\\n\\n📋 *Filtered Review:*\\n• {{4}} ({{5}}⭐): \\\"{{6}}\\\"\\n\\n✅ *Protected by RankVed:*\\nWe have preserved the full review text with 1-click appeal evidence in your Review Centre.",
-    footerText: "RankVed Review Vault",
+    bodyText: "Hello {{1}}, Google's spam filter sweep temporarily filtered {{2}} customer review(s) for {{3}}.\\n\\n📋 *Filtered Review:*\\n• {{4}} ({{5}}⭐): \\\"{{6}}\\\"\\n\\n✅ *Protected by Local Panda GMB Manager:*\\nWe have preserved the full review text with 1-click appeal evidence in your Review Centre.",
+    footerText: "Local Panda GMB Manager Review Vault",
     buttons: [
       { type: "QUICK_REPLY", text: "⭐ Active Reviews", payload: "MENU_REVIEWS" },
       { type: "QUICK_REPLY", text: "📋 Main Menu", payload: "MENU_MAIN" },
@@ -96,7 +96,7 @@ export const PREBUILT_TEMPLATES: WhatsAppTemplateData[] = [
     headerType: "TEXT",
     headerContent: "📊 Weekly Google Business Report",
     bodyText: "Hello {{1}}, here is your weekly Google Business visibility digest for {{2}}:\\n\\n• 🔍 *Search & Maps Views:* {{3}}\\n• 📞 *Direct Phone Calls:* {{4}}\\n• 🗺️ *Direction Requests:* {{5}}\\n• 🌐 *Website Clicks:* {{6}}\\n\\n✨ *Status:* Ranked in Top 3 Local Pack for Target Keywords.",
-    footerText: "RankVed GMB Analytics",
+    footerText: "Local Panda GMB Manager GMB Analytics",
     buttons: [
       { type: "QUICK_REPLY", text: "📅 30 Days Report", payload: "SUB_PERF_30D" },
       { type: "QUICK_REPLY", text: "📸 View Posts", payload: "MENU_POSTS" },
@@ -115,7 +115,7 @@ export const PREBUILT_TEMPLATES: WhatsAppTemplateData[] = [
     headerType: "TEXT",
     headerContent: "💬 Google Review Reply Live",
     bodyText: "Hello {{1}}, we have published an official response to {{2}}'s {{3}}-star review for {{4}}:\\n\\n📩 *Our Response:*\\n\\\"{{5}}\\\"\\n\\n✅ *Status:* Live on Google Business Profile.",
-    footerText: "RankVed Auto-Replier",
+    footerText: "Local Panda GMB Manager Auto-Replier",
     buttons: [
       { type: "QUICK_REPLY", text: "⭐ All Reviews", payload: "MENU_REVIEWS" },
       { type: "QUICK_REPLY", text: "📋 Main Menu", payload: "MENU_MAIN" },
@@ -132,7 +132,7 @@ export const PREBUILT_TEMPLATES: WhatsAppTemplateData[] = [
     language: "en_US",
     headerType: "TEXT",
     headerContent: "📋 Google Business AI Menu",
-    bodyText: "Namaste {{1}}! 🙏 Welcome to your *RankVed GMB AI Account Manager* for {{2}}.\\n\\nSelect an option below or reply 1-6 for instant live updates:\\n1️⃣ *Performance Report* 📊\\n2️⃣ *Latest Google Posts* 📸\\n3️⃣ *Recent Reviews & Replies* ⭐\\n4️⃣ *Target Keywords & SEO* 🎯\\n5️⃣ *Clinic FAQs & Doctor Info* 🏥\\n6️⃣ *Ask AI Assistant* 🤖",
+    bodyText: "Namaste {{1}}! 🙏 Welcome to your *Local Panda GMB Manager GMB AI Account Manager* for {{2}}.\\n\\nSelect an option below or reply 1-6 for instant live updates:\\n1️⃣ *Performance Report* 📊\\n2️⃣ *Latest Google Posts* 📸\\n3️⃣ *Recent Reviews & Replies* ⭐\\n4️⃣ *Target Keywords & SEO* 🎯\\n5️⃣ *Clinic FAQs & Doctor Info* 🏥\\n6️⃣ *Ask AI Assistant* 🤖",
     footerText: "Reply 1-6 or tap a button",
     buttons: [
       { type: "QUICK_REPLY", text: "1. Performance", payload: "MENU_PERF" },
@@ -151,8 +151,8 @@ export const PREBUILT_TEMPLATES: WhatsAppTemplateData[] = [
     language: "en_US",
     headerType: "TEXT",
     headerContent: "🚀 Monthly GMB Growth Report",
-    bodyText: "Hello {{1}}, your Monthly Google Business Growth Summary for {{2}} is ready!\\n\\n📈 *Overall Visibility Growth:* +{{3}}%\\n📞 *Total Patient Calls:* {{4}}\\n⭐ *New 5-Star Reviews:* +{{5}}\\n🔍 *Top Keyword:* \\\"{{6}}\\\"\\n\\n_Managed by RankVed GMB Agency_",
-    footerText: "RankVed Growth Vault",
+    bodyText: "Hello {{1}}, your Monthly Google Business Growth Summary for {{2}} is ready!\\n\\n📈 *Overall Visibility Growth:* +{{3}}%\\n📞 *Total Patient Calls:* {{4}}\\n⭐ *New 5-Star Reviews:* +{{5}}\\n🔍 *Top Keyword:* \\\"{{6}}\\\"\\n\\n_Managed by Local Panda GMB Manager GMB Agency_",
+    footerText: "Local Panda GMB Manager Growth Vault",
     buttons: [
       { type: "QUICK_REPLY", text: "📊 Full Analytics", payload: "MENU_PERF" },
       { type: "QUICK_REPLY", text: "📋 Main Menu", payload: "MENU_MAIN" },

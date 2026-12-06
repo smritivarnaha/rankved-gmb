@@ -168,7 +168,7 @@ export async function sendMainMenu(senderPhone: string, ctx: ProfileRAGContext) 
   const isHinglish = ctx.language === "hinglish";
 
   let greeting = `Namaste *${ctx.contactName}*! 🙏`;
-  let intro = `Welcome to your *RankVed GMB AI Account Manager* for *${ctx.profileName}*.`;
+  let intro = `Welcome to your *Local Panda GMB Manager GMB AI Account Manager* for *${ctx.profileName}*.`;
   let prompt = `Choose an option below or reply with a number (1-6) to get instant live updates:`;
 
   if (isHi) {
@@ -244,7 +244,7 @@ export async function handlePerformanceMenu(senderPhone: string, ctx: ProfileRAG
     ``,
     `✨ *Health Score:* 🟢 *Excellent* (Ranked in Top 3 Local Pack for Primary Category)`,
     ``,
-    `_Managed by RankVed GMB Manager_`,
+    `_Managed by Local Panda GMB Manager_`,
   ].join("\n");
 
   await sendWhatsAppMessage({
@@ -468,11 +468,11 @@ export async function handleInboundWhatsAppMessage(params: {
 
   if (!loc) {
     const unknownReply = [
-      "👋 *Hello! Welcome to RankVed GMB AI Assistant.*",
+      "👋 *Hello! Welcome to Local Panda GMB Manager GMB AI Assistant.*",
       "",
       `We could not find a Google Business Profile linked to your phone number (*${senderPhone}*).`,
       "",
-      "Please ensure this WhatsApp number is added in your *GMB Manager > WhatsApp AI Agent*, or contact your RankVed account manager for setup.",
+      "Please ensure this WhatsApp number is added in your *GMB Manager > WhatsApp AI Agent*, or contact your Local Panda GMB Manager account manager for setup.",
     ].join("\n");
 
     await sendWhatsAppMessage({
@@ -651,7 +651,7 @@ Business Phone: "${loc.phone || ""}".
      * Check the DROPPED REVIEWS EVIDENCE list below.
      * Name the specific reviewer, rating, and date if available.
      * Explain calmly: Google's automated spam detection algorithm frequently filters reviews during core algorithmic sweeps.
-     * Reassure the client: Our RankVed GMB Manager has backed up the full review text with exact timestamps and 1-click appeal evidence in their Review Centre.
+     * Reassure the client: Our Local Panda GMB Manager has backed up the full review text with exact timestamps and 1-click appeal evidence in their Review Centre.
 
 4. 🧠 MULTI-TURN CONVERSATIONAL MEMORY:
    - Maintain context across previous questions. If the client says "What about last week?" or "How many of those were calls?", answer directly using the previous conversation context without asking them to repeat.

@@ -992,7 +992,7 @@ function AutoReplySettingsModal({
                 type="text"
                 value={brandName}
                 onChange={e => setBrandName(e.target.value)}
-                placeholder="e.g. Dr Prince Arthro Care or RankVed Ortho Clinic"
+                placeholder="e.g. Dr. Prince Arthro Care or Apex Dental Clinic"
                 style={{ width: "100%", height: 38, padding: "0 12px", border: "1px solid #cbd5e1", borderRadius: 8, fontSize: 13, boxSizing: "border-box", outline: "none" }}
               />
               <span style={{ fontSize: 11, color: "#64748b", marginTop: 3, display: "block" }}>

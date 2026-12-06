@@ -4,14 +4,63 @@ import { TopProgressBar } from "@/components/ui/TopProgressBar";
 import { Suspense } from "react";
 import "./globals.css";
 
+function getMetadataBase() {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://rankved-gmb.vercel.app";
+  const clean = raw.includes("localhost") ? "https://rankved-gmb.vercel.app" : raw.replace(/\/+$/, "");
+  return new URL(clean);
+}
+
 export const metadata: Metadata = {
-  title: "Local Panda | GMB Manager",
+  metadataBase: getMetadataBase(),
+  title: {
+    default: "Local Panda | GMB Manager",
+    template: "%s",
+  },
   description:
-    "Local Panda GMB Manager — Manage, schedule, and publish Google Business Profile posts, reviews, and performance insights across all your clients from one dashboard.",
+    "Local Panda GMB Manager helps local businesses, clinics, and agencies automate Google Business Profile posts, geo-tagged photos, AI review replies, local rank tracking, and WhatsApp client reports.",
+  keywords: [
+    "Local Panda GMB Manager",
+    "Google Business Profile manager",
+    "AI GMB automation tool",
+    "Google review auto reply",
+    "local SEO rank grid",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: "/local-panda-icon.png",
     shortcut: "/local-panda-icon.png",
     apple: "/local-panda-icon.png",
+  },
+  openGraph: {
+    siteName: "Local Panda GMB Manager",
+    type: "website",
+    title: "Local Panda GMB Manager: Automated AI Google Business Profile Growth",
+    description:
+      "Schedule geo-tagged GBP posts, automate crisp AI review replies safely, protect ratings from spam removals, and share monthly reports.",
+    images: [
+      {
+        url: "/showcase/local-panda-gmb-manager-dashboard-overview.png",
+        width: 1280,
+        height: 800,
+        alt: "Local Panda GMB Manager Dashboard Overview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Local Panda GMB Manager",
+    description:
+      "AI-powered Google Business Profile scheduling, review auto-replies, local rank tracking, and automated reporting.",
+    images: ["/showcase/local-panda-gmb-manager-dashboard-overview.png"],
   },
 };
 

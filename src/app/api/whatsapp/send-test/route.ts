@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
         to: cleanPhone,
         templateName,
         languageCode: "en_US",
-        parameters: Array.isArray(templateParams) && templateParams.length > 0 ? templateParams : ["Doctor / Client", "RankVed GMB Demo"],
+        parameters: Array.isArray(templateParams) && templateParams.length > 0 ? templateParams : ["Doctor / Client", "Local Panda GMB Manager GMB Demo"],
         locationId: locationId || undefined,
       });
 
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
     // Default: Custom Text Message with Interactive Buttons
     const textToSend = messageText && messageText.trim()
       ? messageText.trim()
-      : "👋 *Namaste from RankVed GMB AI!*\n\nThis is a live test notification from your GMB WhatsApp Manager.\n\n✨ *Live Status:* Active & Ready\n📊 *Features:* Automated Post Alerts, Review Replies, and Local SEO Intelligence.";
+      : "👋 *Namaste from Local Panda GMB Manager GMB AI!*\n\nThis is a live test notification from your GMB WhatsApp Manager.\n\n✨ *Live Status:* Active & Ready\n📊 *Features:* Automated Post Alerts, Review Replies, and Local SEO Intelligence.";
 
     const result = await sendWhatsAppMessage({
       to: cleanPhone,
@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
         { id: "BTN_STATS", title: "📊 View Stats" },
         { id: "BTN_MENU", title: "📋 Main Menu" },
       ],
-      footerText: "RankVed GMB Manager",
+      footerText: "Local Panda GMB Manager",
     });
 
     if (!result.success) {

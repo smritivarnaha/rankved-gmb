@@ -258,7 +258,7 @@ export async function sendPostPublishedAlert(params: {
       `✅ *Status:* Published & Live on Google Maps & Search`,
       `⏱️ *Time:* ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}`,
       ``,
-      `_Managed by RankVed GMB Manager_`,
+      `_Managed by Local Panda GMB Manager_`,
     ].filter(Boolean).join("\n");
 
     await sendWhatsAppMessage({
@@ -312,7 +312,7 @@ export async function sendNewReviewAlert(params: {
         ? `🛡️ _Our team & AI assistant will monitor and handle this review carefully._`
         : `✨ _We are preparing an automated personalized response for this client._`,
       ``,
-      `_Managed by RankVed GMB Manager_`,
+      `_Managed by Local Panda GMB Manager_`,
     ].join("\n");
 
     await sendWhatsAppMessage({
@@ -358,7 +358,7 @@ export async function sendReviewReplyAlert(params: {
       `📩 *Our Official Response:*\n"${params.replyText}"`,
       ``,
       `✅ *Status:* Live on Google Business Profile`,
-      `_Managed by RankVed GMB Manager_`,
+      `_Managed by Local Panda GMB Manager_`,
     ].join("\n");
 
     await sendWhatsAppMessage({
@@ -413,9 +413,9 @@ export async function sendReviewDropWhatsAppAlert(params: {
         ...params.droppedReviews.slice(0, 3).map((r, i) => `• ${r.reviewerName || "Customer"} (${r.rating}⭐): "${r.comment ? r.comment.slice(0, 70) + "..." : "Rating only"}"`),
         ``,
         `✅ *Aapko Chinta Karne Ki Zaroorat Nahi Hai:* `,
-        `Humare RankVed system ne is review ka pura record, timestamp aur 1-click Google Support Appeal Evidence Review Centre mein safely backup kar liya hai.`,
+        `Humare Local Panda GMB Manager system ne is review ka pura record, timestamp aur 1-click Google Support Appeal Evidence Review Centre mein safely backup kar liya hai.`,
         ``,
-        `_Managed by RankVed GMB Manager_`,
+        `_Managed by Local Panda GMB Manager_`,
       ].join("\n");
     } else if (isHi) {
       message = [
@@ -428,7 +428,7 @@ export async function sendReviewDropWhatsAppAlert(params: {
         ``,
         `✅ हमने इस समीक्षा का पूरा बैकअप और गूगल सपोर्ट अपील प्रमाण सुरक्षित रख लिया है।`,
         ``,
-        `_RankVed GMB Manager द्वारा प्रबंधित_`,
+        `_Local Panda GMB Manager द्वारा प्रबंधित_`,
       ].join("\n");
     } else {
       message = [
@@ -439,10 +439,10 @@ export async function sendReviewDropWhatsAppAlert(params: {
         `📋 *Filtered Review(s):* `,
         ...params.droppedReviews.slice(0, 3).map((r, i) => `• ${r.reviewerName || "Customer"} (${r.rating}⭐): "${r.comment ? r.comment.slice(0, 70) + "..." : "Rating only"}"`),
         ``,
-        `✅ *Protected by RankVed Backup:* `,
+        `✅ *Protected by Local Panda GMB Manager Backup:* `,
         `Our Review Vault has saved the complete review text, timestamps, and 1-click appeal evidence in your Review Centre.`,
         ``,
-        `_Managed by RankVed GMB Manager_`,
+        `_Managed by Local Panda GMB Manager_`,
       ].join("\n");
     }
 
@@ -471,7 +471,7 @@ export async function sendTestWhatsAppAlert(locationId: string, recipientPhone: 
   const testMessage = [
     `✅ *WhatsApp AI Agent Connected Successfully!*`,
     ``,
-    `Hello! This is a verification alert from your *RankVed GMB AI Account Manager*.`,
+    `Hello! This is a verification alert from your *Local Panda GMB Manager GMB AI Account Manager*.`,
     ``,
     `🏢 *Connected Profile:* ${profileName}`,
     `📊 *Active Features:* Scheduled Digests, Real-time Post & Review Alerts, Review Drop Protection, Interactive Menu & AI Q&A.`,

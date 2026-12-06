@@ -65,7 +65,7 @@ export async function sendScheduledWhatsAppReport(locationId: string): Promise<{
       "",
       "💬 _Have questions about this report? Simply reply to this WhatsApp message to ask your AI Account Manager!_",
       "",
-      "_Powered by RankVed GMB Intelligence_",
+      "_Powered by Local Panda GMB Manager GMB Intelligence_",
     ].join("\n");
 
     const result = await sendWhatsAppMessage({

@@ -104,7 +104,11 @@ export default async function DashboardPage() {
     });
   }
 
-  const name = user?.name?.split(" ")[0] || "User";
+  const rawFirst = user?.name?.split(" ")[0] || "";
+  const isLegacyBrandName = !rawFirst || rawFirst.toLowerCase().includes("rankved");
+  const greetingHeading = isLegacyBrandName
+    ? "Welcome to Local Panda GMB Manager"
+    : `Welcome back, ${rawFirst}`;
 
   const statCards = [
     { label: "Profiles",  value: stats.locations, dot: "#2563eb", href: "/profiles", sub: "synced" },
@@ -135,8 +139,8 @@ export default async function DashboardPage() {
       `}</style>
       {/* Header */}
       <div style={{ marginBottom: 32 }} className="dash-header">
-        <h1 style={{ fontSize: 24, fontWeight: 700, color: "#111827", margin: "0 0 4px", letterSpacing: "-0.01em" }}>Welcome back, {name} 👋</h1>
-        <p style={{ fontSize: 14, color: "#64748B", margin: 0 }}>Your Google Business Profile command centre.</p>
+        <h1 style={{ fontSize: 24, fontWeight: 700, color: "#111827", margin: "0 0 4px", letterSpacing: "-0.01em" }}>{greetingHeading}</h1>
+        <p style={{ fontSize: 14, color: "#64748B", margin: 0 }}>Your Local Panda GMB Manager command centre.</p>
       </div>
 
       {/* Google Connect Banner */}

@@ -232,7 +232,7 @@ export function GlobalAuditSearch() {
               <div style={{ maxWidth: 520 }}>
                 <h3 style={{ fontSize: 16, fontWeight: 800, color: "#0f172a", margin: "0 0 6px" }}>Automate optimization & reviews for this business</h3>
                 <p style={{ fontSize: 12, color: "#64748b", margin: 0, lineHeight: 1.6 }}>
-                  Onboard onto RankVed in 1-click. Unlock daily auto-posting, AI review replies, photo SEO, and real-time rank tracking.
+                  Onboard onto Local Panda GMB Manager in 1 click. Unlock daily auto-posting, AI review replies, photo SEO, and real-time rank tracking.
                 </p>
               </div>
               <button onClick={() => window.open("/connect", "_blank")} style={{ flexShrink: 0, height: 44, padding: "0 22px", background: "#6366f1", color: "#fff", border: "none", borderRadius: 12, fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" }}>

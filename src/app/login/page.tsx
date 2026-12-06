@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import { LoginForm } from "@/components/auth/LoginForm";
 import prisma from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Sign In | Local Panda GMB Manager",
+  description:
+    "Sign in to Local Panda GMB Manager to automate Google Business Profile posts, AI review replies, local rank tracking, and monthly client reports.",
+  alternates: {
+    canonical: "/login",
+  },
+};
 
 const LEGACY_LOGIN_DESC =
   "Connect your Google account and manage all your business profiles from a single dashboard.";

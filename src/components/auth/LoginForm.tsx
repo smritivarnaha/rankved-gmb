@@ -2,8 +2,9 @@
 
 import { signIn, useSession } from "next-auth/react";
 import { useState, useEffect } from "react";
-import { Loader2, AlertCircle, MapPin, Eye, EyeOff } from "lucide-react";
+import { Loader2, AlertCircle, Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { PublicNav } from "@/components/marketing/PublicNav";
 
 const RECAPTCHA_SITE_KEY = "6Lf1lrwsAAAAAMSCfj2I-Hrusva3fWQ0mfGE8V3b";
 
@@ -81,8 +82,6 @@ export function LoginForm({ settings }: LoginFormProps) {
 
         body {
           background: #FAFAFA;
-          display: flex;
-          align-items: stretch;
           min-height: 100vh;
         }
 
@@ -93,7 +92,7 @@ export function LoginForm({ settings }: LoginFormProps) {
         .login-shell {
           display: flex;
           width: 100%;
-          min-height: 100vh;
+          min-height: calc(100vh - 64px);
         }
 
         /* ── Left panel (dark) ── */
@@ -390,6 +389,7 @@ export function LoginForm({ settings }: LoginFormProps) {
           .login-right { padding: 24px 20px; }
         }
       `}</style>
+      <PublicNav compact />
       <div className="login-shell">
       {/* ── LEFT PANEL ── */}
       <div className="login-left" style={{ backgroundImage: `url(${settings.loginBgUrl})` }}>

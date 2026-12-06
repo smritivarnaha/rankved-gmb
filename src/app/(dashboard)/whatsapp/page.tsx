@@ -94,7 +94,7 @@ export default function WhatsAppAgentCenterPage() {
     headerType: "NONE",
     headerContent: "",
     bodyText: "Hello {{1}}, here is an update for {{2}}.",
-    footerText: "RankVed GMB AI",
+    footerText: "Local Panda GMB Manager GMB AI",
     buttons: [
       { type: "QUICK_REPLY", text: "📊 Performance", payload: "MENU_PERF" },
       { type: "QUICK_REPLY", text: "📋 Main Menu", payload: "MENU_MAIN" },
@@ -118,7 +118,7 @@ export default function WhatsAppAgentCenterPage() {
   const [testModalOpen, setTestModalOpen] = useState(false);
   const [testPhone, setTestPhone] = useState("+91");
   const [testMsgType, setTestMsgType] = useState<"CUSTOM_TEXT" | "OFFICIAL_TEMPLATE">("CUSTOM_TEXT");
-  const [testCustomText, setTestCustomText] = useState("👋 *Namaste from RankVed GMB AI!*\n\nThis is a live test notification from your GMB WhatsApp Manager.\n\n✨ *Live Status:* Active & Ready\n📊 *Features:* Automated Post Alerts, Review Replies, and Local SEO Intelligence.");
+  const [testCustomText, setTestCustomText] = useState("👋 *Namaste from Local Panda GMB Manager GMB AI!*\n\nThis is a live test notification from your GMB WhatsApp Manager.\n\n✨ *Live Status:* Active & Ready\n📊 *Features:* Automated Post Alerts, Review Replies, and Local SEO Intelligence.");
   const [testSelectedTemplate, setTestSelectedTemplate] = useState("gbp_post_published_alert");
   const [testTemplateParam1, setTestTemplateParam1] = useState("Dr. Nitika");
   const [testTemplateParam2, setTestTemplateParam2] = useState("Apex Medical Center");
@@ -181,7 +181,7 @@ export default function WhatsAppAgentCenterPage() {
         setSimMessages([
           {
             sender: "bot",
-            text: `Namaste *${docName}*! 🙏\n\nWelcome to your *RankVed GMB AI Account Manager* for *${p.name}*.\n\nChoose an option below or type any question:\n\n1️⃣ *Performance Report* 📊\n2️⃣ *Latest Google Posts* 📸\n3️⃣ *Recent Reviews & Auto-Replies* ⭐\n4️⃣ *Target Keywords & SEO* 🎯\n5️⃣ *Clinic FAQs & Doctor Info* 🏥\n6️⃣ *Ask AI Assistant* 🤖`,
+            text: `Namaste *${docName}*! 🙏\n\nWelcome to your *Local Panda GMB Manager GMB AI Account Manager* for *${p.name}*.\n\nChoose an option below or type any question:\n\n1️⃣ *Performance Report* 📊\n2️⃣ *Latest Google Posts* 📸\n3️⃣ *Recent Reviews & Auto-Replies* ⭐\n4️⃣ *Target Keywords & SEO* 🎯\n5️⃣ *Clinic FAQs & Doctor Info* 🏥\n6️⃣ *Ask AI Assistant* 🤖`,
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             buttons: ["1. Performance Report", "2. Latest Posts", "3. Reviews & Replies", "5. Clinic FAQs"],
           },
@@ -1256,7 +1256,7 @@ export default function WhatsAppAgentCenterPage() {
 
                       {/* Footer & Meta Time */}
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 10, color: "#94A3B8", borderTop: "1px solid #F8FAFC", paddingTop: 6 }}>
-                        <span style={{ fontWeight: 600 }}>{tpl.footerText || "RankVed GMB AI"}</span>
+                        <span style={{ fontWeight: 600 }}>{tpl.footerText || "Local Panda GMB Manager GMB AI"}</span>
                         <div style={{ display: "flex", alignItems: "center", gap: 3 }}>
                           <span>10:45 AM</span>
                           <CheckCheck size={13} color="#34B7F1" />
@@ -1417,9 +1417,9 @@ export default function WhatsAppAgentCenterPage() {
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: "#ffffff", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  {currentSimProfile?.whatsappRecipientName ? `${currentSimProfile.whatsappRecipientName} | ${currentSimProfile.name}` : (currentSimProfile?.name || "RankVed GMB AI")}
+                  {currentSimProfile?.whatsappRecipientName ? `${currentSimProfile.whatsappRecipientName} | ${currentSimProfile.name}` : (currentSimProfile?.name || "Local Panda GMB Manager GMB AI")}
                 </div>
-                <div style={{ fontSize: 11, color: "#D1FAE5" }}>online • RankVed AI Agent</div>
+                <div style={{ fontSize: 11, color: "#D1FAE5" }}>online • Local Panda AI Agent</div>
               </div>
             </div>
 

@@ -61,10 +61,8 @@ export function Topbar() {
           >
             <Menu size={20} />
           </button>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer", padding: "6px 8px", borderRadius: 6, marginLeft: -8 }} onMouseEnter={(e) => e.currentTarget.style.background = "#fafafa"} onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}>
-            <img src="/local-panda-icon.png" alt="Local Panda" style={{ width: 26, height: 26, objectFit: "contain", display: "block" }} />
-            <span style={{ fontSize: 14, fontWeight: 600, color: "#111" }}>{pageTitle}</span>
-            <ChevronsUpDown size={14} color="#888" />
+          <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 8px", borderRadius: 6, marginLeft: -8 }}>
+            <span style={{ fontSize: 15, fontWeight: 600, color: "#111", letterSpacing: "-0.01em" }}>{pageTitle}</span>
           </div>
         </div>
 
