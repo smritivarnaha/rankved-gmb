@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 
 const LEGACY_RANKVED_LOGO = "https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif";
+const LEGACY_RANKVED_B64_PREFIX = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAYAAA";
 const LEGACY_LOGIN_DESC = "Connect your Google account and manage all your business profiles from a single dashboard.";
 const DEFAULT_LOGIN_DESC =
   "Local Panda GMB Manager lets you connect your Google account and manage posts, reviews, and local visibility across all your business profiles.";
@@ -17,7 +18,12 @@ async function getSettings() {
     if (settings) {
       // One-time migration if the row still holds legacy default RankVed branding
       const migrateData: Record<string, any> = {};
-      if (!settings.sidebarLogoUrl || settings.sidebarLogoUrl === LEGACY_RANKVED_LOGO || settings.sidebarLogoUrl.includes("rankved-logo")) {
+      if (
+        !settings.sidebarLogoUrl ||
+        settings.sidebarLogoUrl === LEGACY_RANKVED_LOGO ||
+        settings.sidebarLogoUrl.includes("rankved-logo") ||
+        settings.sidebarLogoUrl.startsWith(LEGACY_RANKVED_B64_PREFIX)
+      ) {
         migrateData.sidebarLogoUrl = "/local-panda-icon.png";
         migrateData.sidebarLogoSize = 30;
       }
