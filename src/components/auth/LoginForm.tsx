@@ -399,23 +399,45 @@ export function LoginForm({ settings }: LoginFormProps) {
           background: `linear-gradient(to bottom, rgba(0,0,0,${settings.loginBgOpacity * 0.5}) 0%, rgba(0,0,0,${settings.loginBgOpacity}) 100%)`, 
           zIndex: 0 
         }} />
+        <div className="left-logo">
+          <img
+            src="/local-panda-icon.png"
+            alt="Local Panda"
+            style={{ width: 38, height: 38, objectFit: "contain", display: "block" }}
+          />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span className="left-logo-name" style={{ fontSize: 16, fontWeight: 700 }}>Local Panda</span>
+            <span style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>GMB Manager</span>
+          </div>
+        </div>
+
+        <div className="left-body">
+          <h1 className="left-tagline">{settings.loginHeading || "Your Google Business, Managed in One Place."}</h1>
+          <p className="left-sub" style={{ color: "rgba(255,255,255,0.78)" }}>
+            {settings.loginDescription || "Local Panda GMB Manager helps you schedule posts, reply to reviews, and grow local visibility from one dashboard."}
+          </p>
+        </div>
+
+        <div className="left-footer">
+          <p className="left-stat" style={{ color: "rgba(255,255,255,0.65)" }}>
+            <strong>Local Panda GMB Manager</strong> &bull; Automated Google Business Profile Management
+          </p>
+        </div>
       </div>
 
       {/* ── RIGHT PANEL (form) ── */}
       <div className="login-right">
         <div className="login-form-wrap">
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
             <img 
-              src="https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif" 
-              alt="RankVed" 
-              style={{ height: 32, width: "auto", display: "block" }} 
+              src="/local-panda-logo.png" 
+              alt="Local Panda GMB Manager" 
+              style={{ height: 42, width: "auto", display: "block", objectFit: "contain" }} 
             />
-            <div style={{ width: 1, height: 24, background: "rgba(0,0,0,0.1)" }} />
-            <span style={{ fontSize: 16, fontWeight: 700, color: "#0A0A0A", letterSpacing: "-0.01em", textTransform: "uppercase", position: "relative", top: 6 }}>
-              GMB Manager
-            </span>
           </div>
-          <p className="form-subheading">Sign in to your account</p>
+          <p className="form-subheading" style={{ marginBottom: 28 }}>
+            Sign in to <strong style={{ color: "#18181B", fontWeight: 600 }}>Local Panda GMB Manager</strong>
+          </p>
 
           {error && (
             <div className="form-error">
@@ -509,7 +531,7 @@ export function LoginForm({ settings }: LoginFormProps) {
             <div style={{ display: "flex", justifyContent: "center", gap: "16px", marginTop: "24px", fontSize: "12px", color: "#A1A1AA" }}>
               <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", transition: "color 0.1s" }} onMouseOver={e => e.currentTarget.style.color = "#71717A"} onMouseOut={e => e.currentTarget.style.color = "#A1A1AA"}>Privacy Policy</a>
               <span>&bull;</span>
-              <a href="/terms" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", transition: "color 0.1s" }} onMouseOver={e => e.currentTarget.style.color = "#71717A"} onMouseOut={e => e.currentTarget.style.color = "#A1A1AA"}>Terms & Conditions</a>
+              <a href="/terms-of-service" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", transition: "color 0.1s" }} onMouseOver={e => e.currentTarget.style.color = "#71717A"} onMouseOut={e => e.currentTarget.style.color = "#A1A1AA"}>Terms of Service</a>
             </div>
           </form>
         </div>

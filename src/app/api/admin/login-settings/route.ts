@@ -3,13 +3,39 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 
+const LEGACY_RANKVED_LOGO = "https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif";
+const LEGACY_LOGIN_DESC = "Connect your Google account and manage all your business profiles from a single dashboard.";
+const DEFAULT_LOGIN_DESC =
+  "Local Panda GMB Manager lets you connect your Google account and manage posts, reviews, and local visibility across all your business profiles.";
+
 async function getSettings() {
   try {
     const settings = await prisma.globalSetting.findUnique({
       where: { id: "settings" }
     });
     
-    if (settings) return settings;
+    if (settings) {
+      // One-time migration if the row still holds legacy default RankVed branding
+      const migrateData: Record<string, any> = {};
+      if (!settings.sidebarLogoUrl || settings.sidebarLogoUrl === LEGACY_RANKVED_LOGO || settings.sidebarLogoUrl.includes("rankved-logo")) {
+        migrateData.sidebarLogoUrl = "/local-panda-icon.png";
+        migrateData.sidebarLogoSize = 30;
+      }
+      if (!settings.sidebarText || settings.sidebarText.toLowerCase() === "rankved") {
+        migrateData.sidebarText = "Local Panda";
+        migrateData.sidebarTextSize = 15;
+      }
+      if (!settings.loginDescription || settings.loginDescription === LEGACY_LOGIN_DESC) {
+        migrateData.loginDescription = DEFAULT_LOGIN_DESC;
+      }
+      if (Object.keys(migrateData).length > 0) {
+        return await prisma.globalSetting.update({
+          where: { id: "settings" },
+          data: migrateData,
+        });
+      }
+      return settings;
+    }
 
     // Create default if not exists
     return await prisma.globalSetting.create({
@@ -17,10 +43,12 @@ async function getSettings() {
         id: "settings",
         loginBgUrl: "/login-bg.jpg",
         loginHeading: "Your Google Business, Managed in One Place.",
-        loginDescription: "Connect your Google account and manage all your business profiles from a single dashboard.",
+        loginDescription: DEFAULT_LOGIN_DESC,
         aiFeaturesEnabled: false,
-        sidebarText: "RankVed",
-        sidebarLogoUrl: "https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif"
+        sidebarText: "Local Panda",
+        sidebarLogoUrl: "/local-panda-icon.png",
+        sidebarLogoSize: 30,
+        sidebarTextSize: 15,
       }
     });
   } catch (error) {
@@ -28,10 +56,12 @@ async function getSettings() {
     return {
       loginBgUrl: "/login-bg.jpg",
       loginHeading: "Your Google Business, Managed in One Place.",
-      loginDescription: "Connect your Google account and manage all your business profiles from a single dashboard.",
+      loginDescription: DEFAULT_LOGIN_DESC,
       aiFeaturesEnabled: false,
-      sidebarText: "RankVed",
-      sidebarLogoUrl: "https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif"
+      sidebarText: "Local Panda",
+      sidebarLogoUrl: "/local-panda-icon.png",
+      sidebarLogoSize: 30,
+      sidebarTextSize: 15,
     };
   }
 }

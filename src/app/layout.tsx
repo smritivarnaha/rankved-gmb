@@ -5,9 +5,14 @@ import { Suspense } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rankved | GMB Manager",
-  description: "Manage, schedule, and publish Google Business Profile posts across all your clients from one beautiful dashboard.",
-  icons: { icon: "/icon.svg" },
+  title: "Local Panda | GMB Manager",
+  description:
+    "Local Panda GMB Manager — Manage, schedule, and publish Google Business Profile posts, reviews, and performance insights across all your clients from one dashboard.",
+  icons: {
+    icon: "/local-panda-icon.png",
+    shortcut: "/local-panda-icon.png",
+    apple: "/local-panda-icon.png",
+  },
 };
 
 export default function RootLayout({

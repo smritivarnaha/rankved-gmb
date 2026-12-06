@@ -213,12 +213,12 @@ export default function OnboardSuccessPage() {
               display: "flex", alignItems: "center",
               justifyContent: "center", gap: 8
             }}>
-              <Globe size={13} style={{ color: "#CBD5E1" }} />
+              <img src="/local-panda-icon.png" alt="Local Panda" style={{ width: 18, height: 18, objectFit: "contain" }} />
               <span style={{
                 fontSize: 11, fontWeight: 700, color: "#94A3B8",
                 textTransform: "uppercase", letterSpacing: "0.08em"
               }}>
-                Powered by RankVed
+                Powered by Local Panda GMB Manager
               </span>
             </div>
           </div>

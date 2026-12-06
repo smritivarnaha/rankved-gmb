@@ -70,7 +70,7 @@ export default function ConnectPage() {
               Perfect. Business identified.
             </h2>
             <p style={{ fontSize: 15, color: "#6B7280", marginBottom: 36, lineHeight: 1.6 }}>
-              Confirm you want to connect <strong style={{ color: "#111827" }}>{selected.displayName?.text}</strong> to RankVed GMB Manager.
+              Confirm you want to connect <strong style={{ color: "#111827" }}>{selected.displayName?.text}</strong> to Local Panda GMB Manager.
             </p>
 
             <div style={{ background: "#fff", border: "1px solid #E5E7EB", borderRadius: 16, padding: "24px 28px", marginBottom: 32, textAlign: "left" }}>
@@ -79,7 +79,7 @@ export default function ConnectPage() {
                 <span style={{ fontSize: 14, fontWeight: 600, color: "#111827" }}>Secure Authorization</span>
               </div>
               <p style={{ fontSize: 13, color: "#6B7280", lineHeight: 1.6, margin: 0 }}>
-                RankVed will only request permission to manage your Business Profile — post updates, respond to reviews, and track performance. We never access private email or personal data.
+                Local Panda GMB Manager will only request permission to manage your Business Profile — post updates, respond to reviews, and track performance. We never access private email or personal data.
               </p>
             </div>
 
@@ -268,7 +268,7 @@ function DevModal({ page, onClose }: { page: string; onClose: () => void }) {
           {page} — Coming Soon
         </h2>
         <p style={{ fontSize: 14, color: "#6B7280", lineHeight: 1.7, marginBottom: 28 }}>
-          This page is currently <strong>not available for public use</strong>. We&apos;re actively building it as part of RankVed GMB Manager&apos;s public launch. Stay tuned!
+          This page is currently <strong>not available for public use</strong>. We&apos;re actively building it as part of Local Panda GMB Manager&apos;s public launch. Stay tuned!
         </p>
         <button
           onClick={onClose}
@@ -286,12 +286,11 @@ function NavBar({ onNavClick }: { onNavClick: (page: string) => void }) {
   return (
     <nav style={{ padding: "0 48px", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderBottom: "1px solid #F3F4F6", position: "sticky", top: 0, zIndex: 100 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <Image
-          src="https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif"
-          alt="RankVed" width={32} height={32}
-          style={{ borderRadius: 8 }} unoptimized
+        <img
+          src="/local-panda-logo.png"
+          alt="Local Panda GMB Manager"
+          style={{ height: 34, width: "auto", display: "block", objectFit: "contain" }}
         />
-        <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-0.02em", color: "#111827" }}>RANKVED</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
         {["How it works", "Features", "Pricing"].map((l) => (
@@ -323,10 +322,15 @@ function NavBar({ onNavClick }: { onNavClick: (page: string) => void }) {
 /* ── Footer ── */
 function TrustFooter() {
   return (
-    <footer style={{ padding: "20px", textAlign: "center", borderTop: "1px solid #F3F4F6" }}>
-      <p style={{ fontSize: 11, color: "#D1D5DB", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>
-        Trusted by 500+ Local Agencies & Businesses
+    <footer style={{ padding: "20px", textAlign: "center", borderTop: "1px solid #F3F4F6", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+      <p style={{ fontSize: 11, color: "#9CA3AF", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>
+        Local Panda GMB Manager &bull; Trusted by Local Agencies &amp; Businesses
       </p>
+      <div style={{ display: "flex", gap: 14, fontSize: 12, color: "#6B7280" }}>
+        <a href="/privacy-policy" style={{ color: "inherit", textDecoration: "none" }}>Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="/terms-of-service" style={{ color: "inherit", textDecoration: "none" }}>Terms of Service</a>
+      </div>
     </footer>
   );
 }

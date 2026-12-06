@@ -295,16 +295,16 @@ model GlobalSetting {
   id               String   @id @default("settings")
   loginBgUrl       String   @default("/login-bg.jpg")
   loginHeading     String   @default("Your Google Business, Managed in One Place.")
-  loginDescription String   @default("Connect your Google account and manage all your business profiles from a single dashboard.")
+  loginDescription String   @default("Local Panda GMB Manager lets you connect your Google account and manage posts, reviews, and local visibility across all your business profiles.")
   loginBgOpacity   Float    @default(0.5)
   aiFeaturesEnabled Boolean @default(false)
   
   // Dashboard Branding
-  sidebarLogoUrl   String   @default("https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif")
-  sidebarText      String   @default("RankVed")
+  sidebarLogoUrl   String   @default("/local-panda-icon.png")
+  sidebarText      String   @default("Local Panda")
   sidebarLogoShape String   @default("circle") // circle, square, rounded
-  sidebarLogoSize  Int      @default(24)
-  sidebarTextSize  Int      @default(14)
+  sidebarLogoSize  Int      @default(30)
+  sidebarTextSize  Int      @default(15)
   
   // Notification Settings
   notificationEmails        String  @default("rankved.business@gmail.com")

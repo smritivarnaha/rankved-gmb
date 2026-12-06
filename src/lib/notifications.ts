@@ -59,7 +59,7 @@ export async function notifyAdmin(opts: EmailOptions) {
     });
 
     await transporter.sendMail({
-      from: `"GMB Manager" <${user}>`,
+      from: `"Local Panda GMB Manager" <${user}>`,
       to: recipients.join(", "),
       ...(ccs.length > 0 ? { cc: ccs.join(", ") } : {}),
       subject: opts.subject,

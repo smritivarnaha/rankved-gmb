@@ -830,7 +830,7 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 600, color: "#111827", display: "block", marginBottom: 8 }}>Sidebar Text</label>
-                  <input type="text" className="input" value={localSettings?.sidebarText || ""} onChange={e => updateSettings({ sidebarText: e.target.value })} placeholder="e.g. RankVed" style={{ width: "100%", padding: "10px 14px", background: "#fff", border: "1px solid #eaeaea", borderRadius: 8, fontSize: 14 }} />
+                  <input type="text" className="input" value={localSettings?.sidebarText || ""} onChange={e => updateSettings({ sidebarText: e.target.value })} placeholder="e.g. Local Panda" style={{ width: "100%", padding: "10px 14px", background: "#fff", border: "1px solid #eaeaea", borderRadius: 8, fontSize: 14 }} />
                   <p style={{ fontSize: 11, color: "#64748b", marginTop: 8 }}>The text that appears next to the logo in the sidebar.</p>
                 </div>
 

@@ -113,20 +113,11 @@ export default function DirectLinkPage() {
             <div style={{
               display: "inline-flex", alignItems: "center", gap: 8,
               background: "#F8FAFF", border: "1px solid #DBEAFE",
-              borderRadius: 100, padding: "8px 18px"
+              borderRadius: 100, padding: "6px 16px"
             }}>
-              <div style={{
-                width: 20, height: 20, borderRadius: 5,
-                background: "linear-gradient(135deg, #2563EB, #3B82F6)",
-                display: "flex", alignItems: "center", justifyContent: "center"
-              }}>
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <circle cx="5" cy="5" r="4" stroke="white" strokeWidth="1.3"/>
-                  <path d="M3 5h4M5 3v4" stroke="white" strokeWidth="1.3" strokeLinecap="round"/>
-                </svg>
-              </div>
-              <span style={{ fontSize: 11, fontWeight: 700, color: "#2563EB", letterSpacing: "0.06em" }}>
-                RANKVED GBP
+              <img src="/local-panda-icon.png" alt="Local Panda" style={{ width: 22, height: 22, objectFit: "contain" }} />
+              <span style={{ fontSize: 11, fontWeight: 700, color: "#0F172A", letterSpacing: "0.05em" }}>
+                LOCAL PANDA GMB MANAGER
               </span>
             </div>
           </div>
@@ -260,7 +251,7 @@ export default function DirectLinkPage() {
               }}>
                 Your Google account <strong style={{ color: "#0F172A" }}>
                   {session?.user?.email}
-                </strong> is already linked to RankVed GBP Manager.
+                </strong> is already linked to Local Panda GMB Manager.
               </p>
 
               <div className="a4" style={{

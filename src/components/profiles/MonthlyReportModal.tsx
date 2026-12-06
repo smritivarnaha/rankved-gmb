@@ -71,7 +71,7 @@ export function MonthlyReportModal({
 
       if (typeof window !== "undefined") {
         const saved = localStorage.getItem("savedBrandingLabels");
-        let labelsList = ["Managed by Manjot (SunMacEdits)", "Managed by Rankved Healthcare Martech"];
+        let labelsList = ["Managed by Local Panda GMB Manager", "Managed by Manjot (SunMacEdits)", "Managed by Rankved Healthcare Martech"];
         if (saved) {
           try {
             const parsed = JSON.parse(saved);

@@ -70,9 +70,9 @@ export default function ConnectionSuccessPage() {
           You can now close this window. Our team will handle the rest!
         </p>
 
-        <div className="flex flex-col items-center gap-4">
-           <img src="/rankved-logo.png" alt="Rankved" className="h-6 grayscale opacity-30" />
-           <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.4em]">Official Integration Partner</p>
+        <div className="flex flex-col items-center gap-3">
+           <img src="/local-panda-logo.png" alt="Local Panda GMB Manager" className="h-8 w-auto object-contain" />
+           <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em]">Local Panda GMB Manager</p>
         </div>
       </div>
 

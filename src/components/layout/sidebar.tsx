@@ -66,11 +66,11 @@ export function Sidebar() {
   const { data: session } = useSession();
   const { settings } = useGlobalSettings();
   const aiFeaturesEnabled = settings?.aiFeaturesEnabled ?? false;
-  const sidebarText = settings?.sidebarText || "RankVed";
-  const sidebarLogoUrl = settings?.sidebarLogoUrl || "https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif";
+  const sidebarText = settings?.sidebarText || "Local Panda";
+  const sidebarLogoUrl = settings?.sidebarLogoUrl || "/local-panda-icon.png";
   const sidebarLogoShape = settings?.sidebarLogoShape || "circle";
-  const sidebarLogoSize = settings?.sidebarLogoSize || 24;
-  const sidebarTextSize = settings?.sidebarTextSize || 14;
+  const sidebarLogoSize = settings?.sidebarLogoSize || 30;
+  const sidebarTextSize = settings?.sidebarTextSize || 15;
 
   const { mobileOpen, closeMobile } = useMobileLayout();
   const [searchQuery, setSearchQuery] = useState("");

@@ -25,14 +25,14 @@ export default function OnboardPage() {
       <div className="max-w-[480px] w-full">
         {/* Logo / Branding */}
         <div className="flex flex-col items-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div className="w-16 h-16 bg-[#2563eb] rounded-2xl flex items-center justify-center shadow-lg shadow-blue-200 mb-6 transform hover:scale-105 transition-transform">
-            <Globe className="text-white" size={32} strokeWidth={2.5} />
+          <div className="w-16 h-16 bg-white rounded-2xl border border-slate-200 flex items-center justify-center shadow-lg shadow-slate-200/70 mb-6 transform hover:scale-105 transition-transform p-2">
+            <img src="/local-panda-icon.png" alt="Local Panda" className="w-full h-full object-contain" />
           </div>
           <h1 className="text-3xl font-black text-[#0f172a] tracking-tight text-center mb-3">
             Connect Your <span className="text-[#2563eb]">Business Profile</span>
           </h1>
           <p className="text-[#64748b] text-center text-[15px] font-medium leading-relaxed max-w-[360px]">
-            Grant RankVed access to manage and automate your Google Business Profile posts.
+            Grant Local Panda GMB Manager access to manage and automate your Google Business Profile posts and reviews.
           </p>
         </div>
 
@@ -81,9 +81,16 @@ export default function OnboardPage() {
         </div>
 
         {/* Trust Footer */}
-        <div className="flex items-center justify-center gap-2 text-[#94a3b8] text-sm font-medium animate-in fade-in duration-1000 delay-500">
-          <CheckCircle2 size={16} className="text-emerald-500" />
-          Powered by RankVed Technology
+        <div className="flex flex-col items-center gap-2 text-[#94a3b8] text-sm font-medium animate-in fade-in duration-1000 delay-500">
+          <div className="flex items-center gap-2">
+            <img src="/local-panda-icon.png" alt="Local Panda" className="w-4 h-4 object-contain" />
+            Powered by Local Panda GMB Manager
+          </div>
+          <div className="flex items-center gap-3 text-xs">
+            <a href="/privacy-policy" className="hover:text-slate-600">Privacy Policy</a>
+            <span>&bull;</span>
+            <a href="/terms-of-service" className="hover:text-slate-600">Terms of Service</a>
+          </div>
         </div>
       </div>
     </div>

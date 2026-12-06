@@ -32,16 +32,12 @@ export default function SuccessPage() {
       display: "flex", flexDirection: "column"
     }}>
       {/* Nav */}
-      <nav style={{ padding: "24px 48px", display: "flex", justifyContent: "center", borderBottom: "1px solid #F3F4F6" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <div style={{ width: 36, height: 36, background: "#000", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Image
-              src="https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif"
-              alt="RankVed" width={16} height={16} style={{ filter: "invert(1)" }}
-            />
-          </div>
-          <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.03em" }}>RANKVED</span>
-        </div>
+      <nav style={{ padding: "20px 48px", display: "flex", justifyContent: "center", borderBottom: "1px solid #F3F4F6", background: "#fff" }}>
+        <img
+          src="/local-panda-logo.png"
+          alt="Local Panda GMB Manager"
+          style={{ height: 36, width: "auto", objectFit: "contain" }}
+        />
       </nav>
 
       {/* Main */}
@@ -68,8 +64,8 @@ export default function SuccessPage() {
           </h1>
           <p style={{ fontSize: 16, color: "#6B7280", lineHeight: 1.6, marginBottom: 40 }}>
             {isLoggedIn
-              ? `Welcome, ${session?.user?.name}. Your Google Business Profile is now connected to RankVed GMB Manager.`
-              : "Your Google Business Profile has been successfully connected to RankVed GMB Manager."}
+              ? `Welcome, ${session?.user?.name}. Your Google Business Profile is now connected to Local Panda GMB Manager.`
+              : "Your Google Business Profile has been successfully connected to Local Panda GMB Manager."}
           </p>
 
           {/* What happens next */}
@@ -125,8 +121,8 @@ export default function SuccessPage() {
 
       {/* Footer */}
       <footer style={{ padding: "20px", textAlign: "center" }}>
-        <p style={{ fontSize: 11, color: "#D1D5DB", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-          Trusted by 500+ Local Agencies & Businesses
+        <p style={{ fontSize: 11, color: "#9CA3AF", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+          Local Panda GMB Manager &bull; Trusted by Local Agencies &amp; Businesses
         </p>
       </footer>
     </div>

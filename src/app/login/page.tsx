@@ -1,27 +1,35 @@
 import { LoginForm } from "@/components/auth/LoginForm";
 import prisma from "@/lib/prisma";
 
+const LEGACY_LOGIN_DESC =
+  "Connect your Google account and manage all your business profiles from a single dashboard.";
+
+const DEFAULT_LOGIN_SETTINGS = {
+  loginBgUrl: "/login-bg.jpg",
+  loginHeading: "Your Google Business, Managed in One Place.",
+  loginDescription:
+    "Local Panda GMB Manager lets you connect your Google account and manage posts, reviews, and local visibility across all your business profiles.",
+  loginBgOpacity: 0.5,
+};
+
 async function getSettings() {
   try {
     const settings = await prisma.globalSetting.findUnique({
-      where: { id: "settings" }
+      where: { id: "settings" },
     });
-    
-    if (settings) return settings;
 
-    return {
-      loginBgUrl: "/login-bg.jpg",
-      loginHeading: "Your Google Business, Managed in One Place.",
-      loginDescription: "Connect your Google account and manage all your business profiles from a single dashboard.",
-      loginBgOpacity: 0.5
-    };
-  } catch (error) {
-    return {
-      loginBgUrl: "/login-bg.jpg",
-      loginHeading: "Your Google Business, Managed in One Place.",
-      loginDescription: "Connect your Google account and manage all your business profiles from a single dashboard.",
-      loginBgOpacity: 0.5
-    };
+    if (settings) {
+      return {
+        ...settings,
+        loginDescription:
+          !settings.loginDescription || settings.loginDescription === LEGACY_LOGIN_DESC
+            ? DEFAULT_LOGIN_SETTINGS.loginDescription
+            : settings.loginDescription,
+      };
+    }
+    return DEFAULT_LOGIN_SETTINGS;
+  } catch {
+    return DEFAULT_LOGIN_SETTINGS;
   }
 }
 

@@ -203,7 +203,7 @@ async function checkReviews({ location, locationPath, accessToken, settings, ale
           </a>
         </div>
         <div style="padding: 16px 32px; border-top: 1px solid #f1f5f9; background: #fafafa;">
-          <p style="margin: 0; font-size: 12px; color: #94a3b8;">Sent by GMB Manager — RankVed Intelligence Alerts</p>
+          <p style="margin: 0; font-size: 12px; color: #94a3b8;">Sent by Local Panda GMB Manager — Intelligence Alerts</p>
         </div>
       </div>
     `;
@@ -433,7 +433,7 @@ async function checkPerformance({ location, locationPath, accessToken, settings,
             </a>
           </div>
           <div style="padding: 16px 32px; border-top: 1px solid #f1f5f9; background: #fafafa;">
-            <p style="margin: 0; font-size: 12px; color: #94a3b8;">Sent by GMB Manager — RankVed Intelligence Alerts</p>
+            <p style="margin: 0; font-size: 12px; color: #94a3b8;">Sent by Local Panda GMB Manager — Intelligence Alerts</p>
           </div>
         </div>
       `,

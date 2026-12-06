@@ -49,7 +49,7 @@ export default function AdminDashboard() {
   const [loginSettings, setLoginSettings] = useState({
     loginBgUrl: "", loginHeading: "", loginDescription: "",
     loginBgOpacity: 0.2, aiFeaturesEnabled: true,
-    sidebarText: "RankVed", sidebarLogoUrl: "https://rankved.com/wp-content/uploads/2025/04/Rankved-Logo-Official-Black.avif"
+    sidebarText: "Local Panda", sidebarLogoUrl: "/local-panda-icon.png"
   });
   const [selectedBg, setSelectedBg] = useState<File | null>(null);
   const [selectedLogo, setSelectedLogo] = useState<File | null>(null);
@@ -258,7 +258,7 @@ export default function AdminDashboard() {
                   </div>
                   <div>
                     <label style={{ fontSize: 13, fontWeight: 600, color: "#111827", display: "block", marginBottom: 8 }}>Sidebar Text</label>
-                    <input type="text" style={inputStyle} value={loginSettings.sidebarText} onChange={e => setLoginSettings({...loginSettings, sidebarText: e.target.value})} placeholder="e.g. RankVed" />
+                    <input type="text" style={inputStyle} value={loginSettings.sidebarText} onChange={e => setLoginSettings({...loginSettings, sidebarText: e.target.value})} placeholder="e.g. Local Panda" />
                     <p style={{ fontSize: 11, color: "#64748B", marginTop: 8 }}>The text that appears next to the logo in the sidebar.</p>
                   </div>
                 </div>
