@@ -1,25 +1,48 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ShieldCheck, Sparkles, Users, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Sparkles, Users, MapPin, ArrowRight, CheckCircle2, HeartPulse } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
 
 export const metadata: Metadata = {
-  title: "About Us | Local Panda GMB Manager",
+  title: "About Us | Local Panda GMB Manager by RankVed Healthcare Martech Agency",
   description:
-    "Learn about Local Panda GMB Manager, our mission to simplify Google Business Profile growth for clinics, local businesses, and agencies with safe AI automation and flat monthly pricing.",
+    "Discover how RankVed Healthcare Martech Agency built Local Panda GMB Manager and helped 110+ healthcare clients grow patient calls, Google Maps rankings, and review trust.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Local Panda GMB Manager",
+    title: "About Local Panda GMB Manager | Built by RankVed Healthcare Martech Agency",
     description:
-      "Built for fast daily Google Business Profile automation without $299/location enterprise lock-in.",
+      "The story behind Local Panda GMB Manager and how it helps 110+ healthcare clinics, hospitals, and local brands grow on Google Search & Maps.",
     url: "/about",
     type: "website",
   },
 };
+
+const IMPACT_STATS = [
+  {
+    stat: "110+",
+    label: "Healthcare clients, clinics, and specialist practices supported across Google Search & Maps",
+    source: "RankVed Healthcare Martech Agency Portfolio",
+  },
+  {
+    stat: "3/Day",
+    label: "Safe review drip throttling per profile with automatic 1-2 star negative feedback hold",
+    source: "Built-In Healthcare Reputation Guard",
+  },
+  {
+    stat: "100%",
+    label: "Review backup coverage with 1-click Google Support appeal evidence for removed reviews",
+    source: "Automatic Review Drop Vault",
+  },
+  {
+    stat: "15 Min",
+    label: "Weekly workflow to schedule geo-tagged posts and send WhatsApp digests to busy doctors",
+    source: "Agency Operations Benchmark",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -29,42 +52,54 @@ export default function AboutPage() {
       <section className="lp-hero lp-hero-compact lp-text-center">
         <div className="lp-container-md">
           <div className="lp-pill">
-            <Users size={13} /> About Local Panda GMB Manager
+            <Users size={13} /> A Product of RankVed Healthcare Martech Agency
           </div>
           <h1 className="lp-h1">
-            Built to Make Google Business Profile Growth{" "}
-            <span className="lp-accent">Fast, Safe, and Predictable</span>
+            Built Inside a Real Agency Serving{" "}
+            <span className="lp-accent">110+ Healthcare Clients</span>
           </h1>
           <p className="lp-lead">
-            Local Panda GMB Manager is a product of{" "}
+            Local Panda GMB Manager is a flagship product of{" "}
             <a
               href="https://rankved.com/"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+              style={{ color: "#2563eb", fontWeight: 700, textDecoration: "underline" }}
             >
               RankVed Healthcare Martech Agency
             </a>
-            , created for clinics, doctors, local businesses, and marketing agencies who wanted real daily automation instead of bloated spreadsheets or overpriced enterprise contracts.
+            . We did not build this tool from guesswork. We engineered it to solve the real, daily Google Business Profile bottlenecks of over 110 doctors, dental studios, physiotherapy clinics, and multi-specialty hospitals.
           </p>
         </div>
       </section>
 
       <main className="lp-container-md lp-section lp-stack-lg">
-        {/* Story & Mission */}
-        <section className="lp-grid-2">
-          <div className="lp-card">
-            <div className="lp-card-icon">
-              <Sparkles size={20} />
-            </div>
-            <h2 className="lp-card-title" style={{ fontSize: 21 }}>
-              Why We Built Local Panda
-            </h2>
-            <p className="lp-card-text" style={{ fontSize: 15 }}>
-              Managing 5 to 50 Google Business Profiles manually takes hours of repetitive logins, image resizing, geo-tagging, and review replies every single week. Existing enterprise suites often charge $299+ per location, while lightweight mobile apps lack agency controls, bulk CSV scheduling, and deleted review protection.
-            </p>
-            <p className="lp-card-text" style={{ fontSize: 15, marginTop: 12 }}>
-              Developed by{" "}
+        {/* Impact Stats */}
+        <section>
+          <div className="lp-stats-grid">
+            {IMPACT_STATS.map((item) => (
+              <div key={item.stat} className="lp-stat-card">
+                <div>
+                  <div className="lp-stat-num">{item.stat}</div>
+                  <p className="lp-stat-label">{item.label}</p>
+                </div>
+                <p className="lp-stat-source">{item.source}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* The Origin Story */}
+        <section className="lp-card" style={{ padding: "36px 38px" }}>
+          <div className="lp-pill" style={{ marginBottom: 14 }}>
+            <HeartPulse size={13} /> Our Story
+          </div>
+          <h2 className="lp-h2" style={{ marginBottom: 16 }}>
+            Why RankVed Healthcare Martech Agency Built Local Panda GMB Manager
+          </h2>
+          <div className="lp-article-prose" style={{ fontSize: 15.5 }}>
+            <p>
+              When{" "}
               <a
                 href="https://rankved.com/"
                 target="_blank"
@@ -72,9 +107,53 @@ export default function AboutPage() {
                 style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
               >
                 RankVed Healthcare Martech Agency
-              </a>
-              , Local Panda GMB Manager brings AI post scheduling, GPS EXIF tagging, safe 3/day review drip replies, permanent review backups, 5x5 local map rank grids, and WhatsApp client digests into one fast command centre starting at $50/month.
+              </a>{" "}
+              scaled past 110+ healthcare clients, our team hit the exact wall every growing agency and multi-location clinic faces. Managing Google Business Profiles across dozens of separate doctor Gmail accounts took hours of manual logins every day. One small mistake, like posting a clinic phone number inside GBP copy or replying too fast to old reviews, could trigger rejections or suspend hard-earned visibility.
             </p>
+            <p>
+              Existing software gave us two frustrating choices: pay $299 or more per location every month for bloated enterprise platforms, or juggle cheap schedulers that lacked GPS geo-EXIF tagging, doctor-friendly review phrasing, deleted review backups, and automated WhatsApp client reporting.
+            </p>
+            <p>
+              So we built our own internal operating system and refined it across thousands of live posts, patient review replies, and local rank grids for our 110+ healthcare partners. Doctors began seeing steadier map pack rankings, higher direct phone call clicks, zero lost review records when Google spam filters misfired, and clear weekly WhatsApp progress updates without needing to learn complex SEO dashboards. Today, that exact battle-tested system is available to agencies, clinics, and local businesses everywhere as <strong>Local Panda GMB Manager</strong>.
+            </p>
+          </div>
+        </section>
+
+        {/* How It Benefitted 110+ Clients + Principles */}
+        <section className="lp-grid-2">
+          <div className="lp-card">
+            <div className="lp-card-icon">
+              <Sparkles size={20} />
+            </div>
+            <h2 className="lp-card-title" style={{ fontSize: 21 }}>
+              How It Helps 110+ Healthcare Clients Every Week
+            </h2>
+            <ul className="lp-checklist" style={{ marginTop: 10 }}>
+              <li className="lp-checklist-item">
+                <CheckCircle2 size={17} className="lp-icon-green" />
+                <span>
+                  <strong>Consistent Local Visibility:</strong> Geo-tagged treatment posts publish on schedule with policy guardrails that prevent Google rejections.
+                </span>
+              </li>
+              <li className="lp-checklist-item">
+                <CheckCircle2 size={17} className="lp-icon-green" />
+                <span>
+                  <strong>Patient-Safe Review Care:</strong> Warm AI and crisp template replies adapt to individual doctors or full clinics while holding 1-2 star feedback for human escalation.
+                </span>
+              </li>
+              <li className="lp-checklist-item">
+                <CheckCircle2 size={17} className="lp-icon-green" />
+                <span>
+                  <strong>Zero Lost Review Proof:</strong> Every review is backed up automatically so clinics have exact Review IDs and dates ready whenever Google removes genuine feedback.
+                </span>
+              </li>
+              <li className="lp-checklist-item">
+                <CheckCircle2 size={17} className="lp-icon-green" />
+                <span>
+                  <strong>Effortless Doctor Reporting:</strong> Busy clinic founders receive weekly WhatsApp digests and white-label Monthly PDF reports showing real calls and directions.
+                </span>
+              </li>
+            </ul>
           </div>
 
           <div className="lp-card">
@@ -82,31 +161,40 @@ export default function AboutPage() {
               <ShieldCheck size={20} />
             </div>
             <h2 className="lp-card-title" style={{ fontSize: 21 }}>
-              Our Product Principles
+              Our Engineering &amp; Pricing Commitments
             </h2>
-            <ul className="lp-checklist" style={{ marginTop: 8 }}>
+            <ul className="lp-checklist" style={{ marginTop: 10 }}>
               <li className="lp-checklist-item">
-                <CheckCircle2 size={17} className="lp-icon-green" />
+                <CheckCircle2 size={17} className="lp-icon-blue" />
                 <span>
-                  <strong>Official Google API Compliance:</strong> Every post sync, review reply, and insight metric uses sanctioned Google OAuth 2.0 connections.
+                  <strong>Official Google API Compliance:</strong> Every post sync, review reply, and insight metric runs through sanctioned Google OAuth 2.0 connections.
                 </span>
               </li>
               <li className="lp-checklist-item">
-                <CheckCircle2 size={17} className="lp-icon-green" />
+                <CheckCircle2 size={17} className="lp-icon-blue" />
                 <span>
-                  <strong>Safety-First Automation:</strong> Built-in GBP policy checks, 48-hour duplicate guards, 3/day reply drip throttling, and 1 to 2 star review holds.
+                  <strong>48-Hour Duplicate &amp; Cron Guards:</strong> Automatic safety checks eliminate double posting and recover missed scheduled slots reliably.
                 </span>
               </li>
               <li className="lp-checklist-item">
-                <CheckCircle2 size={17} className="lp-icon-green" />
+                <CheckCircle2 size={17} className="lp-icon-blue" />
                 <span>
-                  <strong>Transparent Flat Pricing:</strong> Clear $50, $70, and $99 monthly plans with zero hidden per-location surprises.
+                  <strong>Transparent Flat Pricing:</strong> Clear $50, $70, and $99 monthly plans covering 5 to 50 profiles with zero surprise enterprise contracts.
                 </span>
               </li>
               <li className="lp-checklist-item">
-                <CheckCircle2 size={17} className="lp-icon-green" />
+                <CheckCircle2 size={17} className="lp-icon-blue" />
                 <span>
-                  <strong>Proof Clients Can See:</strong> White-label Monthly PDFs and automated WhatsApp digests keep local business owners confident every week.
+                  <strong>Backed by RankVed:</strong> Actively maintained by{" "}
+                  <a
+                    href="https://rankved.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+                  >
+                    RankVed Healthcare Martech Agency
+                  </a>{" "}
+                  based on real client SEO performance data.
                 </span>
               </li>
             </ul>
@@ -129,7 +217,16 @@ export default function AboutPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <MapPin size={16} style={{ color: "#2563eb" }} />
               <span>
-                <strong>Headquarters:</strong> Q-13 Shatabdipuram, Gwalior, M.P 477005, India &middot; Serving local businesses and agencies globally.
+                <strong>Headquarters:</strong>{" "}
+                <a
+                  href="https://rankved.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+                >
+                  RankVed Healthcare Martech Agency
+                </a>
+                , Q-13 Shatabdipuram, Gwalior, M.P 477005, India.
               </span>
             </div>
             <Link href="/contact" className="lp-read-more">
@@ -140,9 +237,9 @@ export default function AboutPage() {
 
         {/* CTA */}
         <section className="lp-cta-banner">
-          <h2 className="lp-cta-title">Ready to Simplify Your Local SEO Operations?</h2>
+          <h2 className="lp-cta-title">Bring Agency-Tested GBP Automation to Your Clinics</h2>
           <p className="lp-cta-sub">
-            Tell us your name, phone number, and preferred plan ($50, $70, or $99/mo) and get started with Local Panda GMB Manager.
+            Tell us your name, phone number, and preferred plan ($50, $70, or $99/mo) to get started with Local Panda GMB Manager.
           </p>
           <div className="lp-cta-row">
             <GetStartedButton plan="Growth ($70/mo)" className="lp-btn lp-btn-primary">
