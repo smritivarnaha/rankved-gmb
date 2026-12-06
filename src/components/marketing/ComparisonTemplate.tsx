@@ -56,70 +56,71 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="lp-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PublicNav />
 
       {/* Hero */}
-      <section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-100 py-14 sm:py-18">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-5">
-            <Link href="/features" className="hover:text-blue-600">Home</Link>
+      <section className="lp-hero lp-hero-compact">
+        <div className="lp-container-md">
+          <div className="lp-breadcrumb">
+            <Link href="/features">Home</Link>
             <span>/</span>
-            <Link href="/compare" className="hover:text-blue-600">Compare</Link>
+            <Link href="/compare">Compare</Link>
             <span>/</span>
-            <span className="text-slate-900">Local Panda vs {config.competitorName}</span>
+            <span style={{ color: "#0f172a" }}>Local Panda vs {config.competitorName}</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-5">
+          <div className="lp-pill">
             <Scale size={13} /> {config.badgeText}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
-            {config.headline}
-          </h1>
-          <p className="mt-5 text-lg text-slate-600 max-w-3xl leading-relaxed">
-            {config.subheadline}
-          </p>
+          <h1 className="lp-h1 lp-h1-left">{config.headline}</h1>
+          <p className="lp-lead lp-lead-left">{config.subheadline}</p>
 
-          <div className="mt-7 p-5 sm:p-6 rounded-2xl bg-blue-50/70 border border-blue-200/80">
-            <div className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1.5 flex items-center gap-1.5">
+          <div className="lp-verdict-box">
+            <div className="lp-verdict-label">
               <Sparkles size={13} /> Quick Verdict
             </div>
-            <p className="text-sm sm:text-base text-slate-800 leading-relaxed">{config.quickVerdict}</p>
+            <p style={{ fontSize: 15, color: "#1e293b", lineHeight: 1.65 }}>{config.quickVerdict}</p>
           </div>
         </div>
       </section>
 
-      {/* Side-by-Side Comparison Table */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-16">
+      {/* Main Content */}
+      <main className="lp-container-md lp-section lp-stack-lg">
+        {/* Side-by-Side Comparison Table */}
         <section>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 mb-6">
+          <h2 className="lp-h2 lp-mb-md">
             Side-by-Side Comparison: Local Panda GMB Manager vs {config.competitorName}
           </h2>
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-            <table className="w-full text-left border-collapse">
+          <div className="lp-table-wrap">
+            <table className="lp-table">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
-                  <th className="py-4 px-5 w-1/4">Capability</th>
-                  <th className="py-4 px-5 w-[37.5%] bg-blue-50/70 text-blue-900">
-                    <div className="flex items-center gap-2">
-                      <img src="/local-panda-icon.png" alt="Local Panda" width={20} height={20} className="w-5 h-5 object-contain" />
+                <tr>
+                  <th style={{ width: "24%" }}>Capability</th>
+                  <th style={{ width: "38%" }} className="lp-col-highlight">
+                    <span className="lp-table-brand-cell">
+                      <img
+                        src="/local-panda-icon.png"
+                        alt="Local Panda"
+                        width={20}
+                        height={20}
+                        style={{ width: 20, height: 20, objectFit: "contain" }}
+                      />
                       Local Panda GMB Manager
-                    </div>
+                    </span>
                   </th>
-                  <th className="py-4 px-5 w-[37.5%]">{config.competitorName}</th>
+                  <th style={{ width: "38%" }}>{config.competitorName}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody>
                 {config.rows.map((row) => (
-                  <tr key={row.category} className="hover:bg-slate-50/50">
-                    <td className="py-4 px-5 font-semibold text-slate-900 align-top">{row.category}</td>
-                    <td className="py-4 px-5 text-slate-800 bg-blue-50/20 font-medium align-top leading-relaxed">
-                      {row.localPanda}
-                    </td>
-                    <td className="py-4 px-5 text-slate-600 align-top leading-relaxed">{row.competitor}</td>
+                  <tr key={row.category}>
+                    <td style={{ fontWeight: 600, color: "#0f172a" }}>{row.category}</td>
+                    <td className="lp-col-highlight">{row.localPanda}</td>
+                    <td style={{ color: "#475569" }}>{row.competitor}</td>
                   </tr>
                 ))}
               </tbody>
@@ -128,29 +129,29 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
         </section>
 
         {/* Honest Fit Breakdown */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-7 rounded-2xl border-2 border-blue-200 bg-blue-50/30">
-            <h2 className="text-xl font-bold text-slate-950 mb-4">
+        <section className="lp-grid-2">
+          <div className="lp-fit-card-primary">
+            <h2 style={{ fontSize: 20, fontWeight: 700, color: "#020617", marginBottom: 16 }}>
               Choose Local Panda GMB Manager If You Want
             </h2>
-            <ul className="space-y-3">
+            <ul className="lp-checklist">
               {config.whereLocalPandaWins.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-slate-800 leading-relaxed">
-                  <CheckCircle2 size={17} className="text-blue-600 shrink-0 mt-0.5" />
+                <li key={item} className="lp-checklist-item">
+                  <CheckCircle2 size={17} className="lp-icon-blue" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="p-7 rounded-2xl border border-slate-200 bg-slate-50/60">
-            <h2 className="text-xl font-bold text-slate-950 mb-4">
+          <div className="lp-fit-card-neutral">
+            <h2 style={{ fontSize: 20, fontWeight: 700, color: "#020617", marginBottom: 16 }}>
               When {config.competitorName} May Be a Better Fit
             </h2>
-            <ul className="space-y-3">
+            <ul className="lp-checklist">
               {config.whereCompetitorFits.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
-                  <CheckCircle2 size={17} className="text-slate-400 shrink-0 mt-0.5" />
+                <li key={item} className="lp-checklist-item">
+                  <CheckCircle2 size={17} className="lp-icon-muted" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -160,59 +161,53 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
 
         {/* Visual Product Proof */}
         <section>
-          <h2 className="text-2xl font-bold text-slate-950 mb-3">
+          <h2 className="lp-h2" style={{ marginBottom: 10 }}>
             Inside Local Panda GMB Manager
           </h2>
-          <p className="text-sm text-slate-600 mb-5">{config.screenshotCaption}</p>
-          <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-slate-50">
+          <p style={{ fontSize: 14.5, color: "#475569", marginBottom: 20 }}>
+            {config.screenshotCaption}
+          </p>
+          <div className="lp-screenshot-card">
             <img
               src={config.screenshotUrl}
               alt={config.screenshotAlt}
               width={1280}
               height={800}
               loading="lazy"
-              className="w-full h-auto block"
+              className="lp-screenshot-img"
             />
           </div>
-          <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+          <div className="lp-note-box">
             <strong>External Local SEO Context:</strong> {config.researchNote}
           </div>
         </section>
 
         {/* FAQs */}
         <section>
-          <h2 className="text-2xl font-bold text-slate-950 mb-6">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
+          <h2 className="lp-h2 lp-mb-md">Frequently Asked Questions</h2>
+          <div className="lp-faq-list">
             {config.faqs.map((faq) => (
-              <div key={faq.q} className="p-5 rounded-2xl border border-slate-200 bg-white">
-                <h3 className="text-base font-bold text-slate-950">{faq.q}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+              <div key={faq.q} className="lp-faq-item">
+                <h3 className="lp-faq-q">{faq.q}</h3>
+                <p className="lp-faq-a">{faq.a}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Bottom CTA */}
-        <section className="rounded-3xl bg-slate-950 text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <section className="lp-cta-banner-row">
           <div>
-            <h2 className="text-2xl font-extrabold">Switch to Flat, Predictable GBP Automation</h2>
-            <p className="mt-2 text-sm text-slate-300 max-w-xl">
+            <h2 className="lp-cta-title">Switch to Flat, Predictable GBP Automation</h2>
+            <p className="lp-cta-sub">
               Manage 5, 15, or 50 Google Business Profiles with Local Panda GMB Manager starting at $50/month.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/pricing"
-              className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-500 transition-colors inline-flex items-center gap-2"
-            >
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            <Link href="/pricing" className="lp-btn lp-btn-primary">
               View Pricing <ArrowRight size={15} />
             </Link>
-            <Link
-              href="/features"
-              className="px-5 py-3 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-colors"
-            >
+            <Link href="/features" className="lp-btn lp-btn-ghost-dark">
               All Features
             </Link>
           </div>

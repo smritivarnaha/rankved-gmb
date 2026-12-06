@@ -18,7 +18,7 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ settings }: LoginFormProps) {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -28,7 +28,7 @@ export function LoginForm({ settings }: LoginFormProps) {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   useEffect(() => {
-    // Automatic redirect removed to debug reload loop
+    // Keep manual sign-in flow predictable
   }, [status, router]);
 
   useEffect(() => {
@@ -58,158 +58,103 @@ export function LoginForm({ settings }: LoginFormProps) {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!captchaToken) { setError("Please complete the captcha verification below."); return; }
+    if (!captchaToken) {
+      setError("Please complete the captcha verification below.");
+      return;
+    }
     setLoading(true);
     setError("");
-    const result = await signIn("credentials", { email: identifier, password, redirect: false });
-    if (result?.error) { setError("Invalid username/email or password."); setLoading(false); }
-    else window.location.href = "/dashboard";
+    const result = await signIn("credentials", {
+      email: identifier,
+      password,
+      redirect: false,
+    });
+    if (result?.error) {
+      setError("Invalid username/email or password.");
+      setLoading(false);
+    } else {
+      window.location.href = "/dashboard";
+    }
   };
 
   return (
-    <>
+    <div className="login-page-root">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap');
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html, body {
-          height: 100%;
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-        }
-
-        body {
+        .login-page-root {
+          height: 100vh;
+          width: 100%;
+          overflow-y: auto;
+          overflow-x: hidden;
+          display: flex;
+          flex-direction: column;
           background: #FAFAFA;
-          min-height: 100vh;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         @keyframes spin { to { transform: rotate(360deg); } }
         .spin { animation: spin 0.9s linear infinite; }
 
-        /* ── Split layout ── */
+        /* Split layout below 66px top navbar */
         .login-shell {
-          display: flex;
-          width: 100%;
-          min-height: calc(100vh - 64px);
-        }
-
-        /* ── Left panel (dark) ── */
-        .login-left {
           flex: 1;
           display: flex;
-          flex-direction: column;
-          padding: 48px;
+          width: 100%;
+          min-height: calc(100vh - 66px);
+        }
+
+        /* Left visual panel: clean artwork with zero duplicate logo or washed-out text */
+        .login-left {
+          flex: 1;
           position: relative;
           overflow: hidden;
+          background-color: #0f172a;
           background-size: cover;
           background-position: center;
           background-repeat: no-repeat;
-        }
-
-        /* Dot grid background pattern */
-        .login-left::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
-          background-size: 28px 28px;
-          pointer-events: none;
-        }
-
-        /* Subtle gradient orb */
-        .login-left::after {
-          content: '';
-          position: absolute;
-          width: 480px;
-          height: 480px;
-          border-radius: 50%;
-          background: radial-gradient(circle at center, rgba(37,99,235,0.12) 0%, transparent 70%);
-          top: -100px;
-          right: -120px;
-          pointer-events: none;
-        }
-
-        .left-logo {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          position: relative;
-          z-index: 1;
-        }
-        .left-logo-icon {
-          width: 36px;
-          height: 36px;
-          background: #1E40AF;
-          border-radius: 8px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .left-logo-name {
-          font-size: 15px;
-          font-weight: 600;
-          color: #fff;
-          letter-spacing: -0.01em;
-        }
-
-        .left-body {
-          flex: 1;
           display: flex;
           flex-direction: column;
-          justify-content: center;
-          position: relative;
-          z-index: 1;
-          max-width: 440px;
+          justify-content: flex-end;
+          padding: 36px 40px;
         }
-        .left-tagline {
-          font-size: 32px;
+
+        .login-left-caption {
+          position: relative;
+          z-index: 2;
+          max-width: 520px;
+          padding: 18px 22px;
+          border-radius: 14px;
+          background: rgba(15, 23, 42, 0.78);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          color: #ffffff;
+        }
+
+        .login-left-caption-title {
+          font-size: 18px;
           font-weight: 700;
-          color: #fff;
-          letter-spacing: -0.03em;
-          line-height: 1.2;
-          margin-bottom: 16px;
-        }
-        .left-tagline span {
-          color: rgba(255,255,255,0.35);
-        }
-        .left-sub {
-          font-size: 15px;
-          color: rgba(255,255,255,0.45);
-          line-height: 1.6;
-          max-width: 380px;
+          color: #ffffff;
+          letter-spacing: -0.02em;
+          line-height: 1.3;
+          margin-bottom: 6px;
         }
 
-        .left-footer {
-          position: relative;
-          z-index: 1;
-          padding-top: 32px;
-          border-top: 1px solid rgba(255,255,255,0.07);
-        }
-        .left-stat {
-          font-size: 11px;
-          font-weight: 500;
-          color: rgba(255,255,255,0.35);
-          text-transform: uppercase;
-          letter-spacing: 0.07em;
-          line-height: 1.6;
-        }
-        .left-stat strong {
-          color: rgba(255,255,255,0.6);
-          font-weight: 600;
+        .login-left-caption-desc {
+          font-size: 13.5px;
+          color: rgba(226, 232, 240, 0.9);
+          line-height: 1.55;
         }
 
-        /* ── Right panel (form) ── */
+        /* Right sign-in panel */
         .login-right {
-          width: 480px;
+          width: 470px;
           flex-shrink: 0;
-          background: #FAFAFA;
+          background: #FFFFFF;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 48px 40px;
-          border-left: 1px solid rgba(0,0,0,0.06);
+          padding: 40px 40px;
+          border-left: 1px solid #e2e8f0;
         }
 
         .login-form-wrap {
@@ -217,23 +162,22 @@ export function LoginForm({ settings }: LoginFormProps) {
           max-width: 360px;
         }
 
-        /* Logo & heading */
         .form-heading {
-          font-size: 24px;
-          font-weight: 600;
-          color: #0A0A0A;
+          font-size: 26px;
+          font-weight: 700;
+          color: #0f172a;
           letter-spacing: -0.025em;
           margin-bottom: 6px;
           line-height: 1.2;
         }
+
         .form-subheading {
           font-size: 14px;
-          color: #71717A;
-          margin-bottom: 32px;
+          color: #64748b;
+          margin-bottom: 28px;
           line-height: 1.5;
         }
 
-        /* Error banner */
         .form-error {
           display: flex;
           align-items: center;
@@ -247,7 +191,6 @@ export function LoginForm({ settings }: LoginFormProps) {
           color: #991B1B;
         }
 
-        /* Field */
         .field-group { margin-bottom: 16px; }
         .field-label-row {
           display: flex;
@@ -257,59 +200,57 @@ export function LoginForm({ settings }: LoginFormProps) {
         }
         .field-label {
           font-size: 13px;
-          font-weight: 500;
-          color: #27272A;
+          font-weight: 600;
+          color: #1e293b;
         }
         .field-forgot {
           font-size: 13px;
-          color: #71717A;
+          color: #64748b;
           text-decoration: none;
           transition: color 0.1s;
         }
-        .field-forgot:hover { color: #0A0A0A; text-decoration: underline; }
+        .field-forgot:hover { color: #0f172a; text-decoration: underline; }
 
         .field-input {
           width: 100%;
           height: 44px;
           padding: 0 14px;
-          border-radius: 8px;
-          border: 1px solid rgba(0,0,0,0.10);
+          border-radius: 9px;
+          border: 1px solid #cbd5e1;
           background: #FFFFFF;
           font-size: 14px;
           font-family: inherit;
-          color: #0A0A0A;
+          color: #0f172a;
           outline: none;
-          transition: border-color 0.1s, box-shadow 0.1s;
+          transition: border-color 0.12s, box-shadow 0.12s;
         }
-        .field-input::placeholder { color: #A1A1AA; }
+        .field-input::placeholder { color: #94a3b8; }
         .field-input:focus {
-          border-color: #0A0A0A;
-          box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+          border-color: #2563eb;
+          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
-        /* Checkbox row */
         .checkbox-row {
           display: flex;
           align-items: center;
           gap: 9px;
-          margin-bottom: 20px;
+          margin-bottom: 18px;
         }
         .checkbox-custom {
           width: 16px;
           height: 16px;
           border-radius: 4px;
-          border: 1px solid rgba(0,0,0,0.18);
+          border: 1px solid #cbd5e1;
           background: #fff;
           appearance: none;
           -webkit-appearance: none;
           cursor: pointer;
           position: relative;
           flex-shrink: 0;
-          transition: background 0.1s, border-color 0.1s;
         }
         .checkbox-custom:checked {
-          background: #0A0A0A;
-          border-color: #0A0A0A;
+          background: #0f172a;
+          border-color: #0f172a;
         }
         .checkbox-custom:checked::after {
           content: '';
@@ -325,28 +266,26 @@ export function LoginForm({ settings }: LoginFormProps) {
         }
         .checkbox-label {
           font-size: 13px;
-          color: #52525B;
+          color: #475569;
           cursor: pointer;
         }
 
-        /* reCAPTCHA wrapper */
         .recaptcha-wrap {
-          margin-bottom: 20px;
+          margin-bottom: 18px;
           display: flex;
           justify-content: center;
-          padding: 16px;
-          background: #fff;
-          border: 1px solid rgba(0,0,0,0.08);
-          border-radius: 8px;
+          padding: 12px;
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
+          border-radius: 9px;
         }
 
-        /* Sign in button */
         .btn-signin {
           width: 100%;
           height: 44px;
-          border-radius: 8px;
+          border-radius: 9px;
           border: none;
-          background: #0A0A0A;
+          background: #0f172a;
           color: #fff;
           font-size: 14px;
           font-weight: 600;
@@ -356,27 +295,39 @@ export function LoginForm({ settings }: LoginFormProps) {
           align-items: center;
           justify-content: center;
           gap: 8px;
-          letter-spacing: -0.01em;
-          transition: background 0.1s;
+          transition: background 0.12s;
         }
-        .btn-signin:hover:not(:disabled) { background: #18181B; }
-        .btn-signin:active:not(:disabled) { background: #27272A; }
-        .btn-signin:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-signin:hover:not(:disabled) { background: #1e293b; }
+        .btn-signin:disabled { opacity: 0.55; cursor: not-allowed; }
 
-        /* Footer */
         .form-divider {
           height: 1px;
-          background: rgba(0,0,0,0.07);
+          background: #e2e8f0;
           margin: 20px 0;
         }
         .form-footer-text {
           text-align: center;
           font-size: 13px;
-          color: #71717A;
+          color: #64748b;
           line-height: 1.5;
         }
+        .form-legal-links {
+          display: flex;
+          justify-content: center;
+          gap: 14px;
+          margin-top: 18px;
+          font-size: 12px;
+          color: #94a3b8;
+        }
+        .form-legal-links a {
+          color: #64748b;
+          text-decoration: none;
+        }
+        .form-legal-links a:hover {
+          color: #0f172a;
+          text-decoration: underline;
+        }
 
-        /* ── Responsive ── */
         @media (max-width: 900px) {
           .login-left { display: none; }
           .login-right {
@@ -389,154 +340,146 @@ export function LoginForm({ settings }: LoginFormProps) {
           .login-right { padding: 24px 20px; }
         }
       `}</style>
+
+      {/* Single Header With One Local Panda Logo & Full Public Navigation Menu */}
       <PublicNav compact />
+
       <div className="login-shell">
-      {/* ── LEFT PANEL ── */}
-      <div className="login-left" style={{ backgroundImage: `url(${settings.loginBgUrl})` }}>
-        <div style={{ 
-          position: "absolute", 
-          inset: 0, 
-          background: `linear-gradient(to bottom, rgba(0,0,0,${settings.loginBgOpacity * 0.5}) 0%, rgba(0,0,0,${settings.loginBgOpacity}) 100%)`, 
-          zIndex: 0 
-        }} />
-        <div className="left-logo">
-          <img
-            src="/local-panda-icon.png"
-            alt="Local Panda"
-            style={{ width: 38, height: 38, objectFit: "contain", display: "block" }}
-          />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span className="left-logo-name" style={{ fontSize: 16, fontWeight: 700 }}>Local Panda</span>
-            <span style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>GMB Manager</span>
-          </div>
-        </div>
-
-        <div className="left-body">
-          <h1 className="left-tagline">{settings.loginHeading || "Your Google Business, Managed in One Place."}</h1>
-          <p className="left-sub" style={{ color: "rgba(255,255,255,0.78)" }}>
-            {settings.loginDescription || "Local Panda GMB Manager helps you schedule posts, reply to reviews, and grow local visibility from one dashboard."}
-          </p>
-        </div>
-
-        <div className="left-footer">
-          <p className="left-stat" style={{ color: "rgba(255,255,255,0.65)" }}>
-            <strong>Local Panda GMB Manager</strong> &bull; Automated Google Business Profile Management
-          </p>
-        </div>
-      </div>
-
-      {/* ── RIGHT PANEL (form) ── */}
-      <div className="login-right">
-        <div className="login-form-wrap">
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-            <img 
-              src="/local-panda-logo.png" 
-              alt="Local Panda GMB Manager" 
-              style={{ height: 42, width: "auto", display: "block", objectFit: "contain" }} 
-            />
-          </div>
-          <p className="form-subheading" style={{ marginBottom: 28 }}>
-            Sign in to <strong style={{ color: "#18181B", fontWeight: 600 }}>Local Panda GMB Manager</strong>
-          </p>
-
-          {error && (
-            <div className="form-error">
-              <AlertCircle style={{ width: 15, height: 15, flexShrink: 0 }} />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleLogin}>
-            <div className="field-group">
-              <div className="field-label-row">
-                <label className="field-label" htmlFor="login-identifier">Email or Username</label>
-              </div>
-              <input
-                id="login-identifier"
-                className="field-input"
-                type="text"
-                value={identifier}
-                onChange={e => setIdentifier(e.target.value)}
-                placeholder="you@practice.com"
-                required
-                autoComplete="username"
-              />
-            </div>
-
-            <div className="field-group">
-              <div className="field-label-row">
-                <label className="field-label" htmlFor="login-password">Password</label>
-                <a href="#" className="field-forgot">Forgot password?</a>
-              </div>
-              <div style={{ position: "relative" }}>
-                <input
-                  id="login-password"
-                  className="field-input"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  autoComplete="current-password"
-                  style={{ paddingRight: "40px" }}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    position: "absolute",
-                    right: "12px",
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    color: "#A1A1AA",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </div>
-
-            <div className="checkbox-row">
-              <input
-                type="checkbox"
-                id="remember"
-                className="checkbox-custom"
-                defaultChecked
-              />
-              <label htmlFor="remember" className="checkbox-label">
-                Remember me for 30 days
-              </label>
-            </div>
-
-            <div className="recaptcha-wrap">
-              <div id="g-recaptcha" />
-            </div>
-
-            <button type="submit" className="btn-signin" disabled={loading}>
-              {loading && <Loader2 style={{ width: 15, height: 15 }} className="spin" />}
-              {loading ? "Signing in…" : "Sign in"}
-            </button>
-
-            <div className="form-divider" />
-            <p className="form-footer-text">
-              Don't have access?{" "}
-              <span style={{ color: "#27272A", fontWeight: 500 }}>Contact your admin.</span>
+        {/* LEFT VISUAL PANEL (Clean graphic + readable frosted caption card, zero extra logos) */}
+        <div
+          className="login-left"
+          style={{ backgroundImage: `url(${settings.loginBgUrl})` }}
+        >
+          <div className="login-left-caption">
+            <h2 className="login-left-caption-title">
+              {settings.loginHeading || "Your Google Business, Managed in One Place."}
+            </h2>
+            <p className="login-left-caption-desc">
+              {settings.loginDescription ||
+                "Schedule geo-tagged GBP posts, automate crisp AI review replies, track local rankings, and send WhatsApp client updates from one workspace."}
             </p>
-            <div style={{ display: "flex", justifyContent: "center", gap: "16px", marginTop: "24px", fontSize: "12px", color: "#A1A1AA" }}>
-              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", transition: "color 0.1s" }} onMouseOver={e => e.currentTarget.style.color = "#71717A"} onMouseOut={e => e.currentTarget.style.color = "#A1A1AA"}>Privacy Policy</a>
-              <span>&bull;</span>
-              <a href="/terms-of-service" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", transition: "color 0.1s" }} onMouseOver={e => e.currentTarget.style.color = "#71717A"} onMouseOut={e => e.currentTarget.style.color = "#A1A1AA"}>Terms of Service</a>
-            </div>
-          </form>
+          </div>
+        </div>
+
+        {/* RIGHT FORM PANEL (Clean heading, zero duplicate logo) */}
+        <div className="login-right">
+          <div className="login-form-wrap">
+            <h1 className="form-heading">Welcome back</h1>
+            <p className="form-subheading">
+              Sign in to <strong style={{ color: "#0f172a", fontWeight: 600 }}>Local Panda GMB Manager</strong>
+            </p>
+
+            {error && (
+              <div className="form-error">
+                <AlertCircle style={{ width: 15, height: 15, flexShrink: 0 }} />
+                <span>{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleLogin}>
+              <div className="field-group">
+                <div className="field-label-row">
+                  <label className="field-label" htmlFor="login-identifier">
+                    Email or Username
+                  </label>
+                </div>
+                <input
+                  id="login-identifier"
+                  className="field-input"
+                  type="text"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder="you@practice.com"
+                  required
+                  autoComplete="username"
+                />
+              </div>
+
+              <div className="field-group">
+                <div className="field-label-row">
+                  <label className="field-label" htmlFor="login-password">
+                    Password
+                  </label>
+                  <a href="#" className="field-forgot">
+                    Forgot password?
+                  </a>
+                </div>
+                <div style={{ position: "relative" }}>
+                  <input
+                    id="login-password"
+                    className="field-input"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    required
+                    autoComplete="current-password"
+                    style={{ paddingRight: "40px" }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label="Toggle password visibility"
+                    style={{
+                      position: "absolute",
+                      right: "12px",
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      color: "#94a3b8",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="checkbox-row">
+                <input
+                  type="checkbox"
+                  id="remember"
+                  className="checkbox-custom"
+                  defaultChecked
+                />
+                <label htmlFor="remember" className="checkbox-label">
+                  Remember me for 30 days
+                </label>
+              </div>
+
+              <div className="recaptcha-wrap">
+                <div id="g-recaptcha" />
+              </div>
+
+              <button type="submit" className="btn-signin" disabled={loading}>
+                {loading && <Loader2 style={{ width: 15, height: 15 }} className="spin" />}
+                {loading ? "Signing in..." : "Sign in"}
+              </button>
+
+              <div className="form-divider" />
+              <p className="form-footer-text">
+                New to Local Panda?{" "}
+                <a href="/pricing" style={{ color: "#2563eb", fontWeight: 600 }}>
+                  Explore Plans ($50 to $99/mo)
+                </a>
+              </p>
+              <div className="form-legal-links">
+                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                  Privacy Policy
+                </a>
+                <span>&bull;</span>
+                <a href="/terms-of-service" target="_blank" rel="noopener noreferrer">
+                  Terms of Service
+                </a>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </div>
-    </>
   );
 }

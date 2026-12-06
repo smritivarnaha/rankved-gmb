@@ -138,149 +138,152 @@ const pricingSchema = {
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="lp-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }}
       />
       <PublicNav />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-100 py-16 sm:py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-5">
-            <ShieldCheck size={14} /> Flat Monthly Pricing, Zero Hidden Lock-In
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-950 tracking-tight">
-            Simple Pricing Built to Grow With You
-          </h1>
-          <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
-            Every plan includes official Google Business Profile API sync, geo-tagged post scheduling, and review protection. Pick the tier that matches your profile volume.
-          </p>
-        </div>
-
-        {/* 3 Pricing Cards */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-12 grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-          {PLANS.map((plan) => (
-            <div
-              key={plan.name}
-              className={`rounded-3xl p-8 flex flex-col justify-between transition-shadow ${
-                plan.highlight
-                  ? "bg-slate-950 text-white border-2 border-blue-500 shadow-2xl shadow-blue-900/20 relative"
-                  : "bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-md"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <h2 className="text-xl font-bold">{plan.name}</h2>
-                  {plan.badge && (
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">
-                      <Sparkles size={12} /> {plan.badge}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-5xl font-extrabold tracking-tight">${plan.price}</span>
-                  <span className={`text-sm font-medium ${plan.highlight ? "text-slate-300" : "text-slate-500"}`}>
-                    USD / month
-                  </span>
-                </div>
-
-                <p className={`mt-3 text-sm leading-relaxed ${plan.highlight ? "text-slate-300" : "text-slate-600"}`}>
-                  {plan.tagline}
-                </p>
-
-                <div className={`my-6 h-px ${plan.highlight ? "bg-slate-800" : "bg-slate-100"}`} />
-
-                <ul className="space-y-3">
-                  {plan.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-sm">
-                      <Check
-                        size={16}
-                        className={`shrink-0 mt-0.5 ${plan.highlight ? "text-emerald-400" : "text-blue-600"}`}
-                      />
-                      <span className={plan.highlight ? "text-slate-200" : "text-slate-700"}>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-8">
-                <Link
-                  href="/login"
-                  className={`w-full py-3.5 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
-                    plan.highlight
-                      ? "bg-blue-600 text-white hover:bg-blue-500"
-                      : "bg-slate-900 text-white hover:bg-slate-800"
-                  }`}
-                >
-                  {plan.cta} <ArrowRight size={15} />
-                </Link>
-              </div>
+      {/* Hero + 3 Pricing Cards */}
+      <section className="lp-hero">
+        <div className="lp-container">
+          <div className="lp-text-center">
+            <div className="lp-pill lp-pill-green">
+              <ShieldCheck size={14} /> Flat Monthly Pricing, Zero Hidden Lock-In
             </div>
-          ))}
+            <h1 className="lp-h1">Simple Pricing Built to Grow With You</h1>
+            <p className="lp-lead">
+              Every plan includes official Google Business Profile API sync, geo-tagged post scheduling, and review protection. Pick the tier that matches your profile volume.
+            </p>
+          </div>
+
+          <div className="lp-pricing-grid">
+            {PLANS.map((plan) => (
+              <div
+                key={plan.name}
+                className={`lp-price-card ${plan.highlight ? "featured" : ""}`}
+              >
+                <div>
+                  <div className="lp-price-head">
+                    <h2 className="lp-price-name">{plan.name}</h2>
+                    {plan.badge && (
+                      <span className="lp-price-badge">
+                        <Sparkles size={12} /> {plan.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="lp-price-amount-row">
+                    <span className="lp-price-amount">${plan.price}</span>
+                    <span className="lp-price-unit">USD / month</span>
+                  </div>
+
+                  <p className="lp-price-tagline">{plan.tagline}</p>
+
+                  <div className="lp-price-divider" />
+
+                  <ul className="lp-price-features">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="lp-price-feature">
+                        <Check
+                          size={16}
+                          style={{
+                            color: plan.highlight ? "#34d399" : "#2563eb",
+                            flexShrink: 0,
+                            marginTop: 2,
+                          }}
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="lp-price-footer">
+                  <Link
+                    href="/login"
+                    className={`lp-btn lp-btn-full ${
+                      plan.highlight ? "lp-btn-primary" : "lp-btn-dark"
+                    }`}
+                  >
+                    {plan.cta} <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Full Feature Breakdown Table */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 text-center mb-8">
-          Compare Local Panda GMB Manager Plans
-        </h2>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
-                <th className="py-4 px-5">Feature</th>
-                <th className="py-4 px-5 text-center">Starter ($50)</th>
-                <th className="py-4 px-5 text-center bg-blue-50/70 text-blue-800">Growth ($70)</th>
-                <th className="py-4 px-5 text-center">Agency Pro ($99)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
-              {COMPARISON_ROWS.map((row) => (
-                <tr key={row.feature} className="hover:bg-slate-50/60">
-                  <td className="py-3.5 px-5 font-medium text-slate-800">{row.feature}</td>
-                  <td className="py-3.5 px-5 text-center text-slate-600">{row.starter}</td>
-                  <td className="py-3.5 px-5 text-center font-semibold text-blue-700 bg-blue-50/30">
-                    {row.growth}
-                  </td>
-                  <td className="py-3.5 px-5 text-center text-slate-800 font-medium">{row.pro}</td>
+      <section className="lp-section">
+        <div className="lp-container-md">
+          <h2 className="lp-h2 lp-text-center lp-mb-lg">
+            Compare Local Panda GMB Manager Plans
+          </h2>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th className="lp-col-center">Starter ($50)</th>
+                  <th className="lp-col-center lp-col-highlight">Growth ($70)</th>
+                  <th className="lp-col-center">Agency Pro ($99)</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.feature}>
+                    <td style={{ fontWeight: 600, color: "#0f172a" }}>{row.feature}</td>
+                    <td className="lp-col-center" style={{ color: "#475569" }}>{row.starter}</td>
+                    <td className="lp-col-center lp-col-highlight">{row.growth}</td>
+                    <td className="lp-col-center" style={{ fontWeight: 600, color: "#0f172a" }}>{row.pro}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       {/* Pricing FAQ */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex items-center justify-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">
-          <HelpCircle size={14} /> Common Questions
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 text-center mb-10">
-          Pricing &amp; Billing FAQ
-        </h2>
-        <div className="space-y-4">
-          {FAQS.map((item) => (
-            <div key={item.q} className="p-6 rounded-2xl border border-slate-200 bg-slate-50/60">
-              <h3 className="text-base font-bold text-slate-950">{item.q}</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.a}</p>
+      <section className="lp-section-sm">
+        <div className="lp-container-sm">
+          <div className="lp-text-center lp-mb-lg">
+            <div className="lp-pill">
+              <HelpCircle size={13} /> Common Questions
             </div>
-          ))}
-        </div>
+            <h2 className="lp-h2">Pricing &amp; Billing FAQ</h2>
+          </div>
 
-        <div className="mt-12 text-center">
-          <p className="text-sm text-slate-600 mb-3">
-            Want to see how our $50 to $99 plans stack up against other Google Business Profile tools?
-          </p>
-          <Link
-            href="/compare"
-            className="text-sm font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
-          >
-            Compare Local Panda vs Grexa AI, BrightLocal &amp; Birdeye <ArrowRight size={14} />
-          </Link>
+          <div className="lp-faq-list">
+            {FAQS.map((item) => (
+              <div key={item.q} className="lp-faq-item">
+                <h3 className="lp-faq-q">{item.q}</h3>
+                <p className="lp-faq-a">{item.a}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="lp-text-center lp-mt-lg">
+            <p style={{ fontSize: 14, color: "#475569", marginBottom: 10 }}>
+              Want to see how our $50 to $99 plans stack up against other Google Business Profile tools?
+            </p>
+            <Link
+              href="/compare"
+              style={{
+                fontSize: 14.5,
+                fontWeight: 700,
+                color: "#2563eb",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+              }}
+            >
+              Compare Local Panda vs Grexa AI, BrightLocal &amp; Birdeye <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 

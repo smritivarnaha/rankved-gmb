@@ -76,50 +76,48 @@ const COMPARE_CARDS = [
 
 export default function CompareHubPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="lp-page">
       <PublicNav />
 
-      <section className="bg-slate-50 border-b border-slate-200/70 py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-5">
+      <section className="lp-hero lp-hero-compact lp-text-center">
+        <div className="lp-container-md">
+          <div className="lp-pill">
             <Scale size={13} /> Transparent Software Comparisons
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-950 tracking-tight">
-            How <span className="text-blue-600">Local Panda GMB Manager</span> Compares
+          <h1 className="lp-h1">
+            How <span className="lp-accent">Local Panda GMB Manager</span> Compares
           </h1>
-          <p className="mt-4 text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="lp-lead">
             Choosing Google Business Profile software comes down to workflow speed, AI quality, review safety, and predictable pricing. Explore our detailed comparisons below.
           </p>
         </div>
       </section>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-16">
+      <main className="lp-container lp-section lp-stack-lg">
         {/* Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <div className="lp-grid-3">
           {COMPARE_CARDS.map((card) => (
-            <div
-              key={card.href}
-              className="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between hover:border-blue-300 hover:shadow-lg transition-all"
-            >
+            <div key={card.href} className="lp-compare-card">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold mb-4">
+                <span className="lp-pill" style={{ marginBottom: 14 }}>
                   {card.tag}
                 </span>
-                <h2 className="text-xl font-bold text-slate-950 mb-3">{card.title}</h2>
-                <p className="text-sm text-slate-600 leading-relaxed mb-5">{card.summary}</p>
-                <ul className="space-y-2.5 mb-6">
+                <h2 style={{ fontSize: 20, fontWeight: 700, color: "#020617", marginBottom: 12 }}>
+                  {card.title}
+                </h2>
+                <p style={{ fontSize: 14, color: "#475569", lineHeight: 1.65, marginBottom: 18 }}>
+                  {card.summary}
+                </p>
+                <ul className="lp-checklist" style={{ marginBottom: 24 }}>
                   {card.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-xs font-medium text-slate-700">
-                      <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
+                    <li key={h} className="lp-checklist-item" style={{ fontSize: 13 }}>
+                      <CheckCircle2 size={15} className="lp-icon-green" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <Link
-                href={card.href}
-                className="w-full py-3 px-4 rounded-xl bg-slate-900 text-white text-sm font-semibold text-center hover:bg-blue-600 transition-colors inline-flex items-center justify-center gap-2"
-              >
+              <Link href={card.href} className="lp-btn lp-btn-dark lp-btn-full">
                 Read Full Comparison <ArrowRight size={15} />
               </Link>
             </div>
@@ -128,55 +126,53 @@ export default function CompareHubPage() {
 
         {/* High-Level Matrix */}
         <section>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 mb-6 text-center">
-            At-a-Glance Comparison Matrix
-          </h2>
-          <div className="overflow-x-auto rounded-2xl border border-slate-200">
-            <table className="w-full text-left border-collapse text-sm">
+          <h2 className="lp-h2 lp-text-center lp-mb-md">At-a-Glance Comparison Matrix</h2>
+          <div className="lp-table-wrap">
+            <table className="lp-table">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
-                  <th className="py-4 px-4">Criteria</th>
-                  <th className="py-4 px-4 bg-blue-50 text-blue-900">Local Panda GMB Manager</th>
-                  <th className="py-4 px-4">Grexa AI</th>
-                  <th className="py-4 px-4">BrightLocal</th>
-                  <th className="py-4 px-4">Birdeye</th>
+                <tr>
+                  <th>Criteria</th>
+                  <th className="lp-col-highlight">Local Panda GMB Manager</th>
+                  <th>Grexa AI</th>
+                  <th>BrightLocal</th>
+                  <th>Birdeye</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody>
                 <tr>
-                  <td className="py-3.5 px-4 font-semibold">Starting Price</td>
-                  <td className="py-3.5 px-4 font-bold text-blue-700 bg-blue-50/30">$50 / $70 / $99 mo (multi-profile)</td>
-                  <td className="py-3.5 px-4 text-slate-600">SMB mobile subscription tiers</td>
-                  <td className="py-3.5 px-4 text-slate-600">~$39 to $65+/mo per location tier</td>
-                  <td className="py-3.5 px-4 text-slate-600">Quote-led (~$299+/loc/mo est.)</td>
+                  <td style={{ fontWeight: 600 }}>Starting Price</td>
+                  <td className="lp-col-highlight">$50 / $70 / $99 mo (multi-profile)</td>
+                  <td>SMB mobile subscription tiers</td>
+                  <td>~$39 to $65+/mo per location tier</td>
+                  <td>Quote-led (~$299+/loc/mo est.)</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-semibold">Geo-EXIF &amp; Bulk CSV Posts</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-700 bg-blue-50/30">Built-in</td>
-                  <td className="py-3.5 px-4 text-slate-600">AI photo &amp; post assistant</td>
-                  <td className="py-3.5 px-4 text-slate-600">Scheduling on Manage/Grow</td>
-                  <td className="py-3.5 px-4 text-slate-600">Social add-on on higher tiers</td>
+                  <td style={{ fontWeight: 600 }}>Geo-EXIF &amp; Bulk CSV Posts</td>
+                  <td className="lp-col-highlight" style={{ color: "#047857" }}>Built-in</td>
+                  <td>AI photo &amp; post assistant</td>
+                  <td>Scheduling on Manage/Grow</td>
+                  <td>Social add-on on higher tiers</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-semibold">Safe 3/Day Review Drip</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-700 bg-blue-50/30">Yes + 1-2 Star Hold</td>
-                  <td className="py-3.5 px-4 text-slate-600">Automated replies</td>
-                  <td className="py-3.5 px-4 text-slate-600">Grow tier only</td>
-                  <td className="py-3.5 px-4 text-slate-600">AI replies included</td>
+                  <td style={{ fontWeight: 600 }}>Safe 3/Day Review Drip</td>
+                  <td className="lp-col-highlight" style={{ color: "#047857" }}>Yes + 1-2 Star Hold</td>
+                  <td>Automated replies</td>
+                  <td>Grow tier only</td>
+                  <td>AI replies included</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-semibold">Deleted Review Vault &amp; Appeals</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-700 bg-blue-50/30">Included on all plans</td>
-                  <td className="py-3.5 px-4 text-slate-600">Not core focus</td>
-                  <td className="py-3.5 px-4 text-slate-600">Monitoring only</td>
-                  <td className="py-3.5 px-4 text-slate-600">Monitoring only</td>
+                  <td style={{ fontWeight: 600 }}>Deleted Review Vault &amp; Appeals</td>
+                  <td className="lp-col-highlight" style={{ color: "#047857" }}>Included on all plans</td>
+                  <td>Not core focus</td>
+                  <td>Monitoring only</td>
+                  <td>Monitoring only</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-semibold">WhatsApp Client Digests</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-700 bg-blue-50/30">Native AI Agent</td>
-                  <td className="py-3.5 px-4 text-slate-600">WhatsApp customer chat agent</td>
-                  <td className="py-3.5 px-4 text-slate-600">Email &amp; PDF reports</td>
-                  <td className="py-3.5 px-4 text-slate-600">SMS / Webchat inbox</td>
+                  <td style={{ fontWeight: 600 }}>WhatsApp Client Digests</td>
+                  <td className="lp-col-highlight" style={{ color: "#047857" }}>Native AI Agent</td>
+                  <td>WhatsApp customer chat agent</td>
+                  <td>Email &amp; PDF reports</td>
+                  <td>SMS / Webchat inbox</td>
                 </tr>
               </tbody>
             </table>

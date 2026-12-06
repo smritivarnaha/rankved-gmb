@@ -168,9 +168,42 @@ const FEATURE_BLOCKS = [
   },
 ];
 
+const AGENCY_CAPABILITIES = [
+  {
+    icon: Layers,
+    title: "Multi-Account Google OAuth",
+    desc: "Manage profiles spread across multiple client Gmail accounts in one unified workspace with automatic token refresh.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Role Permissions & Approvals",
+    desc: "Assign team members to specific clients, restrict direct publishing if needed, and keep full audit control.",
+  },
+  {
+    icon: Zap,
+    title: "Instant Ctrl+K Navigation & Fast Media",
+    desc: "Jump straight to any doctor, clinic, or store in milliseconds with automatic WebP thumbnails and instant draft previews.",
+  },
+  {
+    icon: FileDown,
+    title: "White-Label Monthly PDF Reports",
+    desc: "Generate clean print-ready client reports featuring published posts, customer reviews, call stats, and top keywords.",
+  },
+  {
+    icon: MapPin,
+    title: "Instant Profile Health Audits",
+    desc: "Scan any local business profile to highlight missing optimization signals and onboard prospects in one click.",
+  },
+  {
+    icon: Bot,
+    title: "Multi-Model AI & API Keys",
+    desc: "Connect your preferred AI provider and trigger automated post workflows from n8n, Zapier, or custom scripts.",
+  },
+];
+
 export default function FeaturesPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="lp-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
@@ -178,49 +211,40 @@ export default function FeaturesPage() {
       <PublicNav />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold uppercase tracking-wider mb-6">
+      <section className="lp-hero lp-text-center">
+        <div className="lp-container">
+          <div className="lp-pill">
             <Sparkles size={13} /> Automated AI Software for Google Business Profile Growth
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 max-w-4xl mx-auto leading-[1.1]">
+          <h1 className="lp-h1">
             Grow Every Google Business Profile on Autopilot With{" "}
-            <span className="text-blue-600">Local Panda GMB Manager</span>
+            <span className="lp-accent">Local Panda GMB Manager</span>
           </h1>
 
-          <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="lp-lead">
             One fast workspace to schedule geo-tagged posts, reply to every customer review with crisp AI, protect ratings from Google spam removals, track local map rankings, and send automatic WhatsApp updates to clients.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href="/pricing"
-              className="px-7 py-3.5 rounded-xl bg-blue-600 text-white font-semibold text-base hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20 inline-flex items-center gap-2"
-            >
-              View Plans From $50/mo <ArrowRight size={17} />
+          <div className="lp-cta-row">
+            <Link href="/pricing" className="lp-btn lp-btn-primary">
+              View Plans From $50/mo <ArrowRight size={16} />
             </Link>
-            <Link
-              href="/guides"
-              className="px-7 py-3.5 rounded-xl bg-white text-slate-800 border border-slate-300 font-semibold text-base hover:bg-slate-50 transition-colors"
-            >
+            <Link href="/guides" className="lp-btn lp-btn-outline">
               Read Walkthrough Guides
             </Link>
-            <Link
-              href="/compare/local-panda-vs-grexa"
-              className="px-6 py-3.5 rounded-xl text-slate-700 font-semibold text-base hover:text-blue-700 transition-colors"
-            >
+            <Link href="/compare/local-panda-vs-grexa" className="lp-btn lp-btn-text">
               Compare vs Grexa AI &rarr;
             </Link>
           </div>
 
           {/* Hero Dashboard Screenshot */}
-          <div className="mt-14 max-w-5xl mx-auto rounded-2xl border border-slate-200/90 shadow-2xl shadow-slate-900/10 overflow-hidden bg-slate-100">
-            <div className="h-9 bg-slate-100 border-b border-slate-200 px-4 flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-              <span className="ml-3 text-xs font-medium text-slate-500">
+          <div className="lp-browser-frame">
+            <div className="lp-browser-bar">
+              <span className="lp-dot lp-dot-red" />
+              <span className="lp-dot lp-dot-amber" />
+              <span className="lp-dot lp-dot-green" />
+              <span className="lp-browser-title">
                 Local Panda GMB Manager: Multi-Location Command Centre
               </span>
             </div>
@@ -229,169 +253,122 @@ export default function FeaturesPage() {
               alt="Local Panda GMB Manager main dashboard showing 18 synced Google Business Profiles, published posts, scheduled queue, and auto-replies"
               width={1280}
               height={800}
-              className="w-full h-auto block"
+              className="lp-screenshot-img"
             />
           </div>
         </div>
       </section>
 
       {/* External Research Proof Strip */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">
-            Why Active Google Business Profile Management Pays Off
-          </h2>
-          <p className="mt-3 text-slate-600 text-base">
-            Independent local search studies confirm that complete, responsive, and consistently updated Google profiles capture the majority of local calls and clinic visits.
-          </p>
-        </div>
+      <section className="lp-section">
+        <div className="lp-container">
+          <div className="lp-section-header">
+            <h2 className="lp-h2">Why Active Google Business Profile Management Pays Off</h2>
+            <p className="lp-section-sub">
+              Independent local search studies confirm that complete, responsive, and consistently updated Google profiles capture the majority of local calls and clinic visits.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {RESEARCH_STATS.map((item) => (
-            <div
-              key={item.stat}
-              className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between"
-            >
-              <div>
-                <div className="text-4xl font-extrabold text-blue-600 tracking-tight">{item.stat}</div>
-                <p className="mt-3 text-sm font-medium text-slate-800 leading-relaxed">{item.label}</p>
+          <div className="lp-stats-grid">
+            {RESEARCH_STATS.map((item) => (
+              <div key={item.stat} className="lp-stat-card">
+                <div>
+                  <div className="lp-stat-num">{item.stat}</div>
+                  <p className="lp-stat-label">{item.label}</p>
+                </div>
+                <p className="lp-stat-source">Source: {item.source}</p>
               </div>
-              <p className="mt-4 pt-3 border-t border-slate-200/70 text-[11px] font-semibold text-slate-500">
-                Source: {item.source}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Deep Feature Walkthrough Blocks */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-24">
-        {FEATURE_BLOCKS.map((block, index) => {
-          const Icon = block.icon;
-          const reverse = index % 2 === 1;
-          return (
-            <div
-              key={block.title}
-              className={`grid grid-cols-1 lg:grid-cols-12 gap-10 items-center ${
-                reverse ? "lg:flex-row-reverse" : ""
-              }`}
-            >
-              <div className={`lg:col-span-5 space-y-5 ${reverse ? "lg:order-2" : ""}`}>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
-                  <Icon size={14} /> {block.badge}
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight leading-tight">
-                  {block.title}
-                </h2>
-                <p className="text-slate-600 leading-relaxed text-[15.5px]">{block.description}</p>
-                <ul className="space-y-3 pt-1">
-                  {block.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
-                      <CheckCircle2 size={17} className="text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className={`lg:col-span-7 ${reverse ? "lg:order-1" : ""}`}>
-                <div className="rounded-2xl border border-slate-200 shadow-xl shadow-slate-900/5 overflow-hidden bg-slate-50">
-                  <img
-                    src={block.image}
-                    alt={block.alt}
-                    width={1280}
-                    height={800}
-                    loading="lazy"
-                    className="w-full h-auto block"
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </section>
-
-      {/* Built-in Agency & Reliability Capabilities Grid */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">
-            Built for Fast Daily Agency Operations
-          </h2>
-          <p className="mt-3 text-slate-600">
-            Every workflow inside Local Panda GMB Manager is engineered to eliminate manual busywork and prevent costly mistakes.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              icon: Layers,
-              title: "Multi-Account Google OAuth",
-              desc: "Manage profiles spread across multiple client Gmail accounts in one unified workspace with automatic token refresh.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "Role Permissions & Approvals",
-              desc: "Assign team members to specific clients, restrict direct publishing if needed, and keep full audit control.",
-            },
-            {
-              icon: Zap,
-              title: "Instant Ctrl+K Navigation & Fast Media",
-              desc: "Jump straight to any doctor, clinic, or store in milliseconds with automatic WebP thumbnails and instant draft previews.",
-            },
-            {
-              icon: FileDown,
-              title: "White-Label Monthly PDF Reports",
-              desc: "Generate clean print-ready client reports featuring published posts, customer reviews, call stats, and top keywords.",
-            },
-            {
-              icon: MapPin,
-              title: "Instant Profile Health Audits",
-              desc: "Scan any local business profile to highlight missing optimization signals and onboard prospects in one click.",
-            },
-            {
-              icon: Bot,
-              title: "Multi-Model AI & API Keys",
-              desc: "Connect your preferred AI provider and trigger automated post workflows from n8n, Zapier, or custom scripts.",
-            },
-          ].map((card) => {
-            const CardIcon = card.icon;
+      <section className="lp-section-sm">
+        <div className="lp-container lp-feature-stack">
+          {FEATURE_BLOCKS.map((block, index) => {
+            const Icon = block.icon;
+            const reverse = index % 2 === 1;
             return (
               <div
-                key={card.title}
-                className="p-6 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 transition-colors"
+                key={block.title}
+                className={`lp-feature-row ${reverse ? "reverse" : ""}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
-                  <CardIcon size={20} />
+                <div className="lp-feature-copy">
+                  <div>
+                    <span className="lp-pill" style={{ marginBottom: 0 }}>
+                      <Icon size={13} /> {block.badge}
+                    </span>
+                  </div>
+                  <h2 className="lp-h2">{block.title}</h2>
+                  <p className="lp-feature-desc">{block.description}</p>
+                  <ul className="lp-checklist">
+                    {block.points.map((pt) => (
+                      <li key={pt} className="lp-checklist-item">
+                        <CheckCircle2 size={17} className="lp-icon-green" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-base font-bold text-slate-950 mb-2">{card.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
+
+                <div className="lp-feature-media">
+                  <div className="lp-screenshot-card">
+                    <img
+                      src={block.image}
+                      alt={block.alt}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      className="lp-screenshot-img"
+                    />
+                  </div>
+                </div>
               </div>
             );
           })}
         </div>
       </section>
 
+      {/* Built-in Agency & Reliability Capabilities Grid */}
+      <section className="lp-section">
+        <div className="lp-container">
+          <div className="lp-section-header">
+            <h2 className="lp-h2">Built for Fast Daily Agency Operations</h2>
+            <p className="lp-section-sub">
+              Every workflow inside Local Panda GMB Manager is engineered to eliminate manual busywork and prevent costly mistakes.
+            </p>
+          </div>
+
+          <div className="lp-grid-3">
+            {AGENCY_CAPABILITIES.map((card) => {
+              const CardIcon = card.icon;
+              return (
+                <div key={card.title} className="lp-card">
+                  <div className="lp-card-icon">
+                    <CardIcon size={20} />
+                  </div>
+                  <h3 className="lp-card-title">{card.title}</h3>
+                  <p className="lp-card-text">{card.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Bottom CTA */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
-        <div className="rounded-3xl bg-slate-950 text-white p-8 sm:p-12 text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Ready to Automate Your Google Business Profiles?
-          </h2>
-          <p className="mt-3 text-slate-300 max-w-2xl mx-auto text-base">
+      <section className="lp-container-md">
+        <div className="lp-cta-banner">
+          <h2 className="lp-cta-title">Ready to Automate Your Google Business Profiles?</h2>
+          <p className="lp-cta-sub">
             Start with transparent monthly pricing at $50, $70, or $99 per month with zero surprise per-location lock-in.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/pricing"
-              className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-500 transition-colors inline-flex items-center gap-2"
-            >
+          <div className="lp-cta-row">
+            <Link href="/pricing" className="lp-btn lp-btn-primary">
               See Pricing Plans <ArrowRight size={16} />
             </Link>
-            <Link
-              href="/login"
-              className="px-6 py-3 rounded-xl bg-white/10 text-white font-semibold hover:bg-white/20 transition-colors"
-            >
+            <Link href="/login" className="lp-btn lp-btn-ghost-dark">
               Sign In to Your Workspace
             </Link>
           </div>

@@ -3,6 +3,7 @@ import { Providers } from "@/components/providers";
 import { TopProgressBar } from "@/components/ui/TopProgressBar";
 import { Suspense } from "react";
 import "./globals.css";
+import "./marketing.css";
 
 function getMetadataBase() {
   const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://rankved-gmb.vercel.app";
