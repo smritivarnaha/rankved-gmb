@@ -103,7 +103,7 @@ function splitShort(paragraphs: string[]): string[] {
   return out;
 }
 
-function DeepDiveBlock({ section, index }: { section: ComparisonDeepDive; index: number }) {
+function DeepDiveBlock({ section, index = 0 }: { section: ComparisonDeepDive; index?: number }) {
   return (
     <div
       style={{
