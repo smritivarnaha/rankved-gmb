@@ -67,11 +67,7 @@ export function PublicFooter() {
             <a href="https://rankved.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#cbd5e1", textDecoration: "underline" }}>
               RankVed Healthcare Martech Agency
             </a>
-            . Content by{" "}
-            <a href="https://rankved.com/3-3-framework-sarthak-jain/" target="_blank" rel="noopener noreferrer" style={{ color: "#cbd5e1", textDecoration: "underline" }}>
-              Sarthak Jain
-            </a>
-            .
+            . All rights reserved.
           </p>
           <p>Built with official Google Business Profile API compliance.</p>
         </div>
