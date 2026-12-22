@@ -184,6 +184,7 @@ export default function CompareHubPage() {
 
         {/* Methodology */}
         <section className="lp-container-md lp-prose-block">
+          <h5>01 &middot; Comparison Methodology</h5>
           <h2>How We Built These Comparisons</h2>
           <p>
             We build Local Panda GMB Manager, so treat these pages as an informed but interested view. To keep them
@@ -237,6 +238,7 @@ export default function CompareHubPage() {
 
         {/* Buyer checklist */}
         <section className="lp-container-md lp-prose-block">
+          <h5>02 &middot; 2026 Buyer Checklist</h5>
           <h2>How to Choose a GBP Tool in 2026: A Buyer Checklist</h2>
           <p>
             Most buying mistakes we see come from comparing feature lists instead of comparing weeks. Picture the
@@ -291,6 +293,7 @@ export default function CompareHubPage() {
 
         {/* 2026 to 2027 criteria */}
         <section className="lp-container-md lp-prose-block">
+          <h5>03 &middot; 2026 to 2027 Evaluation Criteria</h5>
           <h2>What Changed in 2026 and the Criteria That Matter for 2027</h2>
           <p>
             Two shifts in 2026 changed how we evaluate GBP software. First, AI answers became a major local discovery
@@ -357,7 +360,8 @@ export default function CompareHubPage() {
         {/* Example */}
         <section className="lp-container-md">
           <div className="lp-example-box">
-            <div className="lp-example-label">Example scenario</div>
+            <h5 className="lp-example-label">Example scenario</h5>
+            <h4>Evaluating per-location vs flat-tier tools at 15 profiles</h4>
             <p style={{ fontSize: 14.5, color: "#334155", lineHeight: 1.65 }}>
               An agency manages 30 clinic profiles. It already uses BrightLocal for onboarding audits, and a few
               clients came over from Birdeye contracts they no longer use fully. Applying the checklist, the agency

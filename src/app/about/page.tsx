@@ -144,6 +144,7 @@ export default function AboutPage() {
 
         {/* Sarthak Jain and the 3:3 Framework */}
         <section className="lp-prose-block">
+          <h5>01 &middot; The 3:3 Visibility Framework</h5>
           <h2>Sarthak Jain and the 3:3 Framework</h2>
           <p>
             Sarthak Jain co-founded RankVed and leads its local search programs. Over years of running Google Business Profile and search campaigns for doctors and clinics, he noticed that patients rarely find a provider through one channel. They ask an assistant, check the map, read a few reviews, and sometimes search the symptom itself before booking. He turned that pattern into the{" "}
@@ -270,6 +271,7 @@ export default function AboutPage() {
 
         {/* Editorial and product principles */}
         <section className="lp-prose-block">
+          <h5>02 &middot; Standards &amp; Compliance</h5>
           <h2>Our Editorial and Product Principles</h2>
           <p>
             Every guide on this site and every feature in the app follows the same few rules. They come from running real client accounts, where a bad shortcut costs a clinic its reviews or its visibility.
@@ -303,6 +305,7 @@ export default function AboutPage() {
 
         {/* How we test features against Google policies */}
         <section className="lp-prose-block">
+          <h5>03 &middot; Policy Testing Process</h5>
           <h2>How We Test Features Against Google Policies</h2>
           <p>
             Before a feature reaches customers, it runs on RankVed&apos;s own client profiles. We check it against the published rules, not against what other tools get away with. Our process looks like this:
@@ -365,7 +368,8 @@ export default function AboutPage() {
             Patients often choose a doctor, not a building. Per profile brand and doctor names let replies and posts mention the right practitioner for each location, which reads more personal and keeps multi doctor clinics accurate.
           </p>
           <div className="lp-example-box">
-            <div className="lp-example-label">Example scenario</div>
+            <h5 className="lp-example-label">Example scenario</h5>
+            <h4>Handling a sensitive 2-star clinic review safely</h4>
             <p>
               A dermatology clinic gets a 2 star review saying the wait was too long. Instead of an instant automated reply, the review lands in the hold queue and a WhatsApp alert goes to the practice manager. She checks the schedule, sees the doctor was called into an emergency that afternoon, and approves a short reply that apologizes for the wait, explains that delays sometimes happen, and offers a direct number for follow up. No treatment details, no defensiveness, and the reply goes out the same day.
             </p>
@@ -379,6 +383,7 @@ export default function AboutPage() {
 
         {/* 2026 lessons and 2027 roadmap themes */}
         <section className="lp-prose-block">
+          <h5>04 &middot; 2026 Lessons &amp; 2027 Direction</h5>
           <h2>What 2026 Taught Us and Where We Are Heading in 2027</h2>
           <p>
             2026 was the year our clients started asking a new question: why does ChatGPT recommend the clinic down the road and not us? The data backs up that concern.{" "}

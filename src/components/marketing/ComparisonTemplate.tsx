@@ -88,19 +88,48 @@ function SourceInline({ keys }: { keys?: SourceKey[] }) {
   );
 }
 
-function DeepDiveBlock({ section }: { section: ComparisonDeepDive }) {
+function splitShort(paragraphs: string[]): string[] {
+  const out: string[] = [];
+  for (const p of paragraphs) {
+    const s = p.match(/[^.!?]+[.!?]+(?:\s+|$)/g);
+    if (!s || s.length <= 2) {
+      out.push(p);
+    } else {
+      for (let i = 0; i < s.length; i += 2) {
+        out.push(s.slice(i, i + 2).join("").trim());
+      }
+    }
+  }
+  return out;
+}
+
+function DeepDiveBlock({ section, index }: { section: ComparisonDeepDive; index: number }) {
   return (
-    <div>
-      <h3>{section.heading}</h3>
-      {section.paragraphs.map((p) => (
-        <p key={p}>{p}</p>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 10,
+        padding: "20px 22px",
+        borderRadius: 14,
+        background: index % 2 === 0 ? "#ffffff" : "#f8fafc",
+        border: "1px solid #e2e8f0",
+      }}
+    >
+      <h5>Deep Dive {String(index + 1).padStart(2, "0")}</h5>
+      <h3 style={{ marginTop: 2 }}>{section.heading}</h3>
+      {splitShort(section.paragraphs).map((p, i) => (
+        <p key={`${index}-${i}`}>{p}</p>
       ))}
       {section.bullets && section.bullets.length > 0 && (
-        <ul>
-          {section.bullets.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
+        <div>
+          <h4>Key Differences</h4>
+          <ul>
+            {section.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
       )}
       <SourceInline keys={section.sourceKeys} />
     </div>
@@ -179,8 +208,24 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
       <main className="lp-container-md lp-section lp-stack-lg">
         <KeyTakeaways points={config.keyTakeaways} />
 
+        {/* Table of Contents */}
+        <nav className="lp-toc-box" aria-label="Comparison sections">
+          <h5 className="lp-toc-title" style={{ margin: "0 0 12px" }}>
+            On This Page (Jump to Section)
+          </h5>
+          <div className="lp-toc-grid">
+            <a href="#cmp-table" className="lp-toc-link"><span className="lp-toc-num">01</span><span>Side-by-Side Comparison Table</span></a>
+            <a href="#cmp-fit" className="lp-toc-link"><span className="lp-toc-num">02</span><span>Which Tool Fits Your Team</span></a>
+            <a href="#cmp-deepdive" className="lp-toc-link"><span className="lp-toc-num">03</span><span>Feature Deep Dive</span></a>
+            <a href="#cmp-pricing" className="lp-toc-link"><span className="lp-toc-num">04</span><span>Pricing as You Scale</span></a>
+            <a href="#cmp-scenarios" className="lp-toc-link"><span className="lp-toc-num">05</span><span>Example Scenarios</span></a>
+            <a href="#cmp-migration" className="lp-toc-link"><span className="lp-toc-num">06</span><span>How to Switch &amp; FAQs</span></a>
+          </div>
+        </nav>
+
         {/* Methodology */}
         <section className="lp-prose-block">
+          <h5>Section 01 &middot; Methodology</h5>
           <h2>How We Compared Local Panda GMB Manager and {config.competitorName}</h2>
           <p>
             <strong>Last reviewed: {config.methodology.reviewedOn}.</strong> This page is written by the team that
@@ -201,7 +246,8 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
         </section>
 
         {/* Side-by-Side Comparison Table */}
-        <section>
+        <section id="cmp-table" style={{ scrollMarginTop: 84 }}>
+          <h5 className="lp-h5">Section 02 &middot; Feature Matrix</h5>
           <h2 className="lp-h2 lp-mb-md">
             Side-by-Side Comparison: Local Panda GMB Manager vs {config.competitorName}
           </h2>
@@ -243,11 +289,12 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
         </section>
 
         {/* Honest Fit Breakdown */}
-        <section className="lp-grid-2">
+        <section id="cmp-fit" style={{ scrollMarginTop: 84 }} className="lp-grid-2">
           <div className="lp-fit-card-primary">
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "#020617", marginBottom: 16 }}>
+            <h5 className="lp-h5">Best Fit: Local Panda</h5>
+            <h3 style={{ fontSize: 20, fontWeight: 700, color: "#020617", marginBottom: 16 }}>
               Choose Local Panda GMB Manager If You Want
-            </h2>
+            </h3>
             <ul className="lp-checklist">
               {config.whereLocalPandaWins.map((item) => (
                 <li key={item} className="lp-checklist-item">
@@ -259,9 +306,10 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
           </div>
 
           <div className="lp-fit-card-neutral">
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "#020617", marginBottom: 16 }}>
+            <h5 className="lp-h5" style={{ color: "#475569" }}>Best Fit: {config.competitorName}</h5>
+            <h3 style={{ fontSize: 20, fontWeight: 700, color: "#020617", marginBottom: 16 }}>
               When {config.competitorName} May Be a Better Fit
-            </h2>
+            </h3>
             <ul className="lp-checklist">
               {config.whereCompetitorFits.map((item) => (
                 <li key={item} className="lp-checklist-item">
@@ -283,15 +331,17 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
         </section>
 
         {/* Deep dive */}
-        <section className="lp-prose-block">
+        <section id="cmp-deepdive" style={{ scrollMarginTop: 84 }} className="lp-prose-block">
+          <h5>Section 03 &middot; Daily Workflow Breakdown</h5>
           <h2>Feature Deep Dive: Where the Two Tools Differ in Daily Work</h2>
-          {config.deepDive.map((section) => (
-            <DeepDiveBlock key={section.heading} section={section} />
+          {config.deepDive.map((section, idx) => (
+            <DeepDiveBlock key={section.heading} section={section} index={idx} />
           ))}
         </section>
 
         {/* Pricing */}
-        <section>
+        <section id="cmp-pricing" style={{ scrollMarginTop: 84 }}>
+          <h5 className="lp-h5">Section 04 &middot; Cost Scaling</h5>
           <h2 className="lp-h2" style={{ marginBottom: 10 }}>
             Pricing Compared: What You Pay as You Add Locations
           </h2>
@@ -312,17 +362,18 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
         <ExpertQuote quote={config.expertQuote} />
 
         {/* Use cases */}
-        <section>
+        <section id="cmp-scenarios" style={{ scrollMarginTop: 84 }}>
+          <h5 className="lp-h5">Section 05 &middot; Real-World Fit</h5>
           <h2 className="lp-h2 lp-mb-md">Example Scenarios: Which Tool Fits Which Team</h2>
           <p style={{ fontSize: 14.5, color: "#475569", marginBottom: 20 }}>
             The scenarios below are illustrations built from the kinds of accounts we see, not case studies of named
             clients. Use them to test your own situation against each tool.
           </p>
-          <div className="lp-stack-lg">
+          <div className="lp-stack-lg" style={{ gap: 20 }}>
             {config.useCases.map((u) => (
               <div key={u.title} className="lp-example-box">
-                <div className="lp-example-label">{u.label}</div>
-                <h3 style={{ fontSize: 17, fontWeight: 700, color: "#020617", margin: "6px 0 8px" }}>{u.title}</h3>
+                <h5 className="lp-example-label">{u.label}</h5>
+                <h4 style={{ fontSize: 17, fontWeight: 700, color: "#020617", margin: "6px 0 8px" }}>{u.title}</h4>
                 <p style={{ fontSize: 14.5, color: "#334155", lineHeight: 1.65 }}>{u.body}</p>
                 <p style={{ fontSize: 14.5, color: "#0f172a", lineHeight: 1.65, marginTop: 8 }}>
                   <strong>Our read:</strong> {u.recommendation}
@@ -426,7 +477,8 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
         </section>
 
         {/* Migration */}
-        <section className="lp-prose-block">
+        <section id="cmp-migration" style={{ scrollMarginTop: 84 }} className="lp-prose-block">
+          <h5>Section 06 &middot; Switching Checklist</h5>
           <h2>How to Switch From {config.competitorName} or Run Both</h2>
           <p>{config.migrationIntro}</p>
           <ol>

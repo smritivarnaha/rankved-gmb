@@ -469,6 +469,7 @@ export default function FeaturesPage() {
       {/* Why we built it */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>01 &middot; Origin &amp; Architecture</h5>
           <h2>Built inside an agency before it was a product</h2>
           <p>
             Local Panda GMB Manager started as the internal tool at{" "}
@@ -554,6 +555,7 @@ export default function FeaturesPage() {
       {/* Review Drop Vault deep dive */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>02 &middot; Review Drop Protection</h5>
           <h2>Review Drop Vault: when Google removes or pauses reviews</h2>
           <p>
             Google is filtering more aggressively than ever. Its{" "}
@@ -659,6 +661,7 @@ export default function FeaturesPage() {
       {/* Use cases */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>03 &middot; Real-World Use Cases</h5>
           <h2>Use cases: how different teams run Local Panda</h2>
           <p>
             These are illustrative scenarios built from common setups we see. They are not client case studies, and the
@@ -666,7 +669,8 @@ export default function FeaturesPage() {
           </p>
 
           <div className="lp-example-box">
-            <div className="lp-example-label">Use case: a three location dental group</div>
+            <h5 className="lp-example-label">Use case 01 &middot; Dental group</h5>
+            <h4>A three location dental group</h4>
             <p>
               The practice manager uploads one CSV per month with 12 posts per location (implants, aligners, emergency
               visits) and schedules them every 3 days. Each location has its own GPS coordinates, so images carry the right
@@ -680,7 +684,8 @@ export default function FeaturesPage() {
           </div>
 
           <div className="lp-example-box">
-            <div className="lp-example-label">Use case: a solo physiotherapy clinic</div>
+            <h5 className="lp-example-label">Use case 02 &middot; Solo clinic</h5>
+            <h4>A solo physiotherapy clinic</h4>
             <p>
               The physiotherapist owns one profile and has no marketing staff. Starter handles weekly posts and 1-click
               template replies. The weekly WhatsApp digest (an add-on on Starter) tells the owner how many calls and direction
@@ -694,7 +699,8 @@ export default function FeaturesPage() {
           </div>
 
           <div className="lp-example-box">
-            <div className="lp-example-label">Use case: an agency managing 30 clinic profiles</div>
+            <h5 className="lp-example-label">Use case 03 &middot; Agency</h5>
+            <h4>An agency managing 30 clinic profiles</h4>
             <p>
               The agency connects clients through the /connect onboarding link, assigns each account manager their own clients
               with team roles, and requires approval before posts publish. Agency Pro runs unlimited 5x5 grid scans for monthly
@@ -713,6 +719,7 @@ export default function FeaturesPage() {
       {/* 2026 / 2027 section */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>04 &middot; 2026 to 2027 Outlook</h5>
           <h2>What changed in 2026 and what to plan for in 2027</h2>
           <p>
             For feature planning, three shifts matter most. Discovery moved into AI answers,{" "}

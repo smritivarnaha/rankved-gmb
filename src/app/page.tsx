@@ -199,8 +199,9 @@ export default function HomePage() {
       </section>
 
       {/* What it does and who it is for */}
-      <section className="lp-section-sm">
+      <section className="lp-section-sm lp-band-tinted">
         <div className="lp-container-md lp-prose-block">
+          <h5>01 &middot; Platform Overview</h5>
           <h2>What Local Panda GMB Manager Does and Who It Is For</h2>
           <p>
             Local Panda GMB Manager is a Google Business Profile workspace for people who look after more than one profile, or who look after one profile and have no spare hours to do it well. It connects to Google through official OAuth, pulls in every location you manage, and gives you one place to publish posts, answer reviews, watch rankings, and report results.
@@ -213,7 +214,7 @@ export default function HomePage() {
             to run Google Business Profile work for our own 110+ healthcare clients: doctors, dental studios, physiotherapy clinics, and multi specialty hospitals. Once the agency team relied on it daily, we opened it to other agencies and local businesses.
           </p>
           <h3>The five jobs it handles every week</h3>
-          <ul>
+          <ol>
             <li>
               <strong>Posting:</strong> AI Post Studio drafts, bulk CSV import, geo-tagged and compressed images with keyword filenames, and cadences of daily, alternate days, every 3 days, or weekly. Read the{" "}
               <Link href="/blog/how-to-automate-google-business-profile-posts-with-geo-tagging">geo-tagged posting guide</Link>.
@@ -235,13 +236,14 @@ export default function HomePage() {
               <Link href="/blog/whatsapp-automated-gbp-reporting-for-agencies">WhatsApp digests</Link>{" "}
               in English, Hindi, or Hinglish.
             </li>
-          </ul>
+          </ol>
           <h3>Who gets the most out of it</h3>
           <ul>
-            <li>Clinic owners and practice managers who want their profile active without logging in every day.</li>
-            <li>Multi location healthcare groups and local chains that need the same standards across every branch.</li>
-            <li>Agencies managing 5 to 50 client profiles who need approvals, team roles, and client ready reports.</li>
+            <li><strong>Solo clinic owners and practice managers:</strong> keep your profile active every week without logging in every day.</li>
+            <li><strong>Multi location healthcare groups and local chains:</strong> apply the same posting and reply standards across every branch.</li>
+            <li><strong>Marketing agencies managing 5 to 50 profiles:</strong> run approvals, team roles, and client ready reports from one workspace.</li>
           </ul>
+          <h4>Flat monthly plans with no per location fees</h4>
           <p>
             Plans are flat: Starter at $50 per month for up to 5 profiles, Growth at $70 per month for up to 15 profiles, and Agency Pro at $99 per month for up to 50 profiles. Full details are on the{" "}
             <Link href="/pricing">pricing page</Link>, and every module is explained on the{" "}
@@ -253,6 +255,7 @@ export default function HomePage() {
       {/* How local discovery changed in 2026 */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>02 &middot; 2026 Local Search Shift</h5>
           <h2>How Local Discovery Changed in 2026</h2>
           <p>
             For years, local SEO meant one thing: get into the Google Maps three pack. That still matters, but it is no longer the only shelf your business sits on. Whitespark data covered by{" "}
@@ -298,8 +301,9 @@ export default function HomePage() {
       </section>
 
       {/* Manual vs Local Panda table */}
-      <section className="lp-section-sm">
+      <section className="lp-section-sm lp-band-tinted">
         <div className="lp-container-md lp-prose-block">
+          <h5>03 &middot; Workflow Comparison</h5>
           <h2>Manual GBP Management vs the Local Panda Workflow</h2>
           <p>
             The table below compares the typical steps a person takes for each recurring task when managing profiles by hand, against how the same task runs inside Local Panda. It describes workflow steps, not measured time savings, because the hours involved depend on how many profiles you manage and how much content you already have.
@@ -334,22 +338,34 @@ export default function HomePage() {
           </div>
           <div className="lp-grid-3">
             <div className="lp-example-box">
-              <div className="lp-example-label">Use case: solo clinic</div>
-              <p className="lp-card-text">
-                A solo physiotherapist has one profile, a phone full of clinic photos, and no time on weekdays. On Sunday evening they upload 8 photos and a short CSV of post ideas, set an every 3 days cadence, and let the Policy Guard catch any phone numbers. New reviews arrive as WhatsApp alerts, positive ones get a 1-click template, and a 2 star review waits for their own reply. Starter at $50 per month covers this with room for 4 more profiles.
-              </p>
+              <h5 className="lp-example-label">Use case 01 &middot; Solo clinic</h5>
+              <h4>Weekly routine in one sitting</h4>
+              <ul>
+                <li>Upload 8 clinic photos and a short CSV on Sunday evening on an every 3 days cadence.</li>
+                <li>Policy Guard flags any phone numbers before posts enter the queue.</li>
+                <li>Positive reviews get 1-click templates; any 2 star review waits for the owner.</li>
+                <li><strong>Best fit:</strong> Starter ($50/mo) with room for 4 more profiles.</li>
+              </ul>
             </div>
             <div className="lp-example-box">
-              <div className="lp-example-label">Use case: multi location practice</div>
-              <p className="lp-card-text">
-                A three location dental group wants every branch to post weekly and every review answered within a few days, but each branch manager writes differently. The marketing lead sets a per profile brand name and doctor name, uses AI Reply with the drip queue, and checks the 5x5 rank grid monthly to see which branch is weak on the edges of its service area. Growth at $70 per month fits up to 15 profiles.
-              </p>
+              <h5 className="lp-example-label">Use case 02 &middot; Multi location practice</h5>
+              <h4>Consistent standards across 3+ branches</h4>
+              <ul>
+                <li>Set a per profile brand name and doctor name so replies match each branch.</li>
+                <li>Release AI Replies steadily through the 3 per day drip queue.</li>
+                <li>Check the 5x5 rank grid monthly to spot weak edges in each service area.</li>
+                <li><strong>Best fit:</strong> Growth ($70/mo) covering up to 15 profiles.</li>
+              </ul>
             </div>
             <div className="lp-example-box">
-              <div className="lp-example-label">Use case: agency</div>
-              <p className="lp-card-text">
-                An agency managing 30 clinic profiles sends each new client the /connect onboarding link, so nobody shares a Gmail password. Writers draft in bulk, an account manager approves through team roles, and each client gets a white label PDF plus a weekly WhatsApp digest. When a genuine review vanishes, the vault already holds the appeal evidence. Agency Pro at $99 per month covers up to 50 profiles.
-              </p>
+              <h5 className="lp-example-label">Use case 03 &middot; Agency</h5>
+              <h4>Managing 30+ client profiles safely</h4>
+              <ul>
+                <li>Onboard clients via /connect without sharing Gmail passwords.</li>
+                <li>Writers draft in bulk while account managers approve through team roles.</li>
+                <li>Send automated weekly WhatsApp digests and white label monthly PDFs.</li>
+                <li><strong>Best fit:</strong> Agency Pro ($99/mo) covering up to 50 profiles.</li>
+              </ul>
             </div>
           </div>
         </div>

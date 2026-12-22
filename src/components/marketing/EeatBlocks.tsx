@@ -52,17 +52,19 @@ export function AuthorBox({
       </div>
       <div className="lp-author-body">
         <div className="lp-author-meta">
-          <span className="lp-author-label">{label}</span>
+          <h5 className="lp-author-label" style={{ margin: 0 }}>{label}</h5>
           <span>Last updated {updated}</span>
         </div>
-        <a
-          href={AUTHOR.url}
-          target="_blank"
-          rel="noopener author"
-          className="lp-author-name"
-        >
-          {AUTHOR.name}
-        </a>
+        <h4 style={{ margin: 0 }}>
+          <a
+            href={AUTHOR.url}
+            target="_blank"
+            rel="noopener author"
+            className="lp-author-name"
+          >
+            {AUTHOR.name}
+          </a>
+        </h4>
         <div className="lp-author-role">
           Co-Founder,{" "}
           <a href={AUTHOR.agencyUrl} target="_blank" rel="noopener noreferrer">
@@ -141,10 +143,30 @@ export function SourceList({
 export function KeyTakeaways({ title = "Key takeaways", points }: { title?: string; points: string[] }) {
   return (
     <div className="lp-takeaways">
-      <div className="lp-takeaways-title">{title}</div>
-      <ul>
-        {points.map((p) => (
-          <li key={p}>{p}</li>
+      <h5 className="lp-takeaways-title" style={{ margin: "0 0 10px" }}>{title}</h5>
+      <ul style={{ listStyle: "none", paddingLeft: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+        {points.map((p, idx) => (
+          <li key={p} style={{ display: "flex", alignItems: "flex-start", gap: 9 }}>
+            <span
+              style={{
+                width: 20,
+                height: 20,
+                borderRadius: "50%",
+                background: "#059669",
+                color: "#ffffff",
+                fontSize: 11,
+                fontWeight: 800,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+                marginTop: 2,
+              }}
+            >
+              {idx + 1}
+            </span>
+            <span>{p}</span>
+          </li>
         ))}
       </ul>
     </div>

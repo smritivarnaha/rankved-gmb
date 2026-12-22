@@ -314,6 +314,7 @@ export default function GuidesPage() {
       {/* Intro */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>01 &middot; Getting Started</h5>
           <h2>How to use these guides</h2>
           <p>
             These four guides follow the order a new account usually takes: connect profiles, build a posting calendar, set up
@@ -418,6 +419,7 @@ export default function GuidesPage() {
 
         {/* Operating rhythm */}
         <section className="lp-prose-block">
+          <h5>02 &middot; Weekly &amp; Monthly Cadence</h5>
           <h2>Weekly and monthly operating rhythm</h2>
           <p>
             Tools only help if someone opens them on a schedule. This is the rhythm we suggest for each profile. A solo owner
@@ -434,7 +436,8 @@ export default function GuidesPage() {
             rows={RHYTHM_ROWS}
           />
           <div className="lp-example-box">
-            <div className="lp-example-label">Example scenario</div>
+            <h5 className="lp-example-label">Example scenario</h5>
+            <h4>A 15-minute Monday morning clinic routine</h4>
             <p>
               A two location physiotherapy clinic splits the rhythm between the receptionist (daily review check and held
               replies) and the owner (monthly CSV upload and report review). The weekly WhatsApp digest replaces a Friday
@@ -449,6 +452,7 @@ export default function GuidesPage() {
 
         {/* 2026 to 2027 */}
         <section className="lp-prose-block">
+          <h5>03 &middot; 2026 to 2027 Operations</h5>
           <h2>What changed in GBP operations in 2026, and what to plan for in 2027</h2>
           <p>
             The day to day work of running a profile shifted this year. None of these changes is dramatic on its own, but

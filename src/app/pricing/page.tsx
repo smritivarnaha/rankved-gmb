@@ -302,6 +302,7 @@ export default function PricingPage() {
       {/* How to pick a plan */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>01 &middot; Plan Selection Guide</h5>
           <h2>How to pick a plan by profile count and team size</h2>
           <p>
             Two questions decide most plan choices: how many Google Business Profiles you need to run, and how many people
@@ -333,6 +334,7 @@ export default function PricingPage() {
       {/* Cost per profile */}
       <section className="lp-section-sm">
         <div className="lp-container-md lp-prose-block">
+          <h5>02 &middot; Per-Profile Math</h5>
           <h2>Cost per profile: the simple math</h2>
           <p>
             Flat pricing gets cheaper per profile as you fill the plan. At full use, Starter works out to $50 divided by 5,
@@ -458,7 +460,8 @@ export default function PricingPage() {
             comparisons are collected on the <Link href="/compare">compare page</Link>.
           </p>
           <div className="lp-example-box">
-            <div className="lp-example-label">Example scenario</div>
+            <h5 className="lp-example-label">Example scenario</h5>
+            <h4>Comparing flat tier pricing at 15 profiles</h4>
             <p>
               An agency manages 12 clinic profiles. On a per location tool, the monthly cost is that tool&apos;s per location
               price multiplied by 12. On Local Panda, 12 profiles fit inside Growth at $70 per month, about $5.83 per profile.
@@ -484,7 +487,8 @@ export default function PricingPage() {
             rows={WORKSHEET_ROWS}
           />
           <div className="lp-example-box">
-            <div className="lp-example-label">How to read it (example only)</div>
+            <h5 className="lp-example-label">How to read it (example only)</h5>
+            <h4>Quick monthly ROI check</h4>
             <p>
               Suppose a clinic&apos;s value per new patient (line E) is $100 and it picks Growth at $70. Line F is $70 divided
               by $100, so the plan covers its cost if it brings in less than one extra patient per month, before counting any
@@ -577,7 +581,7 @@ export default function PricingPage() {
           <div className="lp-faq-list">
             {FAQS.map((item) => (
               <div key={item.q} className="lp-faq-item">
-                <h3 className="lp-faq-q">{item.q}</h3>
+                <h4 className="lp-faq-q">{item.q}</h4>
                 <p className="lp-faq-a">{item.a}</p>
               </div>
             ))}

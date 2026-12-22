@@ -201,6 +201,7 @@ export default function ContactPage() {
 
         {/* Onboarding timeline */}
         <section className="lp-container-md lp-prose-block">
+          <h5>01 &middot; Onboarding Timeline</h5>
           <h2>What Happens After You Contact Us: A Typical First Week</h2>
           <p>
             Onboarding is built around the{" "}
@@ -218,7 +219,8 @@ export default function ContactPage() {
             ))}
           </div>
           <div className="lp-example-box">
-            <div className="lp-example-label">Example scenario</div>
+            <h5 className="lp-example-label">Example scenario</h5>
+            <h4>First-week rollout for a multi-location clinic</h4>
             <p>
               An agency signs a new two location physiotherapy client on a Monday. The account manager sends the /connect link by WhatsApp, the clinic owner approves it from her phone at lunch, and both profiles sync that afternoon. On Tuesday the audit flags a secondary category that does not match the services offered and three posts from last year that include a phone number. By Thursday the first month of geo-tagged posts is scheduled every 3 days, and the owner gets her first digest on Sunday.
             </p>
@@ -227,6 +229,7 @@ export default function ContactPage() {
 
         {/* What to prepare */}
         <section className="lp-container-md lp-prose-block">
+          <h5>02 &middot; Pre-Call Checklist</h5>
           <h2>What to Prepare Before Your Call</h2>
           <p>
             You do not need anything to start a conversation, but having these ready makes the first call far more useful and shortens onboarding.
@@ -307,7 +310,8 @@ export default function ContactPage() {
             <li>A team wants WhatsApp digests in Hindi or Hinglish for owners who never open email reports.</li>
           </ul>
           <div className="lp-example-box">
-            <div className="lp-example-label">Use case</div>
+            <h5 className="lp-example-label">Use case</h5>
+            <h4>Choosing between Starter, Growth, and Agency Pro</h4>
             <p>
               A healthcare group with 12 clinic profiles across two cities is unsure whether it needs Growth or Agency Pro. Growth covers up to 15 profiles with AI replies and WhatsApp digests, which fits today. If the group plans to add rank grids for every branch, team approvals, or an n8n integration with its booking system, Agency Pro is the better ask. Bring that plan to the call and we will map it out.
             </p>
@@ -376,7 +380,7 @@ export default function ContactPage() {
           <div className="lp-faq-list">
             {FAQS.map((item) => (
               <div key={item.q} className="lp-faq-item">
-                <h3 className="lp-faq-q">{item.q}</h3>
+                <h4 className="lp-faq-q">{item.q}</h4>
                 <p className="lp-faq-a">{item.a}</p>
               </div>
             ))}

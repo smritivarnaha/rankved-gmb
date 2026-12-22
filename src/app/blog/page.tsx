@@ -115,6 +115,7 @@ export default function BlogIndexPage() {
       <main className="lp-container lp-section lp-stack-lg">
         {/* Editorial intro */}
         <section className="lp-prose-block">
+          <h5>01 &middot; Editorial Standards</h5>
           <h2>Who writes the Local Panda blog</h2>
           <p>
             The articles on this blog are written and edited by{" "}
@@ -219,6 +220,7 @@ export default function BlogIndexPage() {
 
         {/* Five shifts */}
         <section className="lp-prose-block">
+          <h5>02 &middot; 2026 Local Search Data</h5>
           <h2>Local search in 2026: the five shifts behind these articles</h2>
           <p>
             Each article on this blog responds to a specific change in how people find and choose local businesses. These are the five shifts that shaped our 2026 editorial plan, with links to the research behind them.
@@ -273,6 +275,7 @@ export default function BlogIndexPage() {
 
         {/* Reading path */}
         <section className="lp-prose-block">
+          <h5>03 &middot; Role-Based Reading Path</h5>
           <h2>Where to start: a reading path for your role</h2>
           <p>
             You do not need to read all five articles in order. Pick the row that matches how you work today, read the first article, apply it to one profile, and then move to the second.
@@ -409,10 +412,14 @@ export default function BlogIndexPage() {
         </section>
 
         <div className="lp-example-box">
-          <div className="lp-example-label">Example scenario</div>
-          <p>
-            A three location physiotherapy group wants more bookings from Maps. In week one the practice manager reads the rank grid guide and runs a grid for each branch, which shows one location ranking well near the clinic but dropping off two kilometers out. In week two she reads the geo-tagged posts article and schedules a weekly post per branch with photos taken at that location. In week three she sets up the safe drip reply queue so every new review gets a response within the daily cap. A month later she reruns the grids and compares them with calls and direction requests in the Performance dashboard. This is an illustration of how the articles fit together, not a reported client result.
-          </p>
+          <h5 className="lp-example-label">Example scenario</h5>
+          <h4>Putting the playbooks into a 30-day clinic rollout</h4>
+          <ol className="lp-numbered-list" style={{ marginTop: 10 }}>
+            <li><strong>Week 1 (Baseline):</strong> A three location physiotherapy group reads the rank grid guide and runs a 5x5 grid per branch to spot weak edges two kilometers out.</li>
+            <li><strong>Week 2 (Posting):</strong> The practice manager reads the geo-tagged posts guide and schedules one weekly post per branch with location photos.</li>
+            <li><strong>Week 3 (Reviews):</strong> She enables the 3 per day safe drip reply queue so every new review gets a prompt response.</li>
+            <li><strong>Week 4 (Review):</strong> She reruns the rank grids and compares them against calls and direction clicks in the Performance dashboard (illustrative scenario, not a reported client result).</li>
+          </ol>
         </div>
 
         <AuthorBox

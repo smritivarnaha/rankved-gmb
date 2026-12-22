@@ -69,6 +69,22 @@ function stripInline(text: string): string {
   return text.replace(new RegExp(INLINE_LINK.source, "g"), "$1");
 }
 
+/** Break long 3+ sentence paragraphs into crisp, scannable 2-sentence blocks without altering words. */
+function breakIntoShortParagraphs(paragraphs: string[]): string[] {
+  const result: string[] = [];
+  for (const p of paragraphs) {
+    const sentences = p.match(/[^.!?]+[.!?]+(?:\s+|$)/g);
+    if (!sentences || sentences.length <= 2) {
+      result.push(p);
+      continue;
+    }
+    for (let i = 0; i < sentences.length; i += 2) {
+      result.push(sentences.slice(i, i + 2).join("").trim());
+    }
+  }
+  return result;
+}
+
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
 }
@@ -240,41 +256,71 @@ export default async function BlogPostPage({
 
         {post.takeaways && post.takeaways.length > 0 && <KeyTakeaways points={post.takeaways} />}
 
+        {/* Table of Contents */}
+        <nav className="lp-toc-box" aria-label="Table of contents">
+          <h5 className="lp-toc-title" style={{ margin: "0 0 12px" }}>
+            In This Guide (Jump to Section)
+          </h5>
+          <div className="lp-toc-grid">
+            {post.sections.map((sec, i) => (
+              <a key={sec.heading} href={`#section-${i + 1}`} className="lp-toc-link">
+                <span className="lp-toc-num">{String(i + 1).padStart(2, "0")}</span>
+                <span>{sec.heading}</span>
+              </a>
+            ))}
+            {faqs.length > 0 && (
+              <a href="#faq-section" className="lp-toc-link">
+                <span className="lp-toc-num">{String(post.sections.length + 1).padStart(2, "0")}</span>
+                <span>Frequently Asked Questions</span>
+              </a>
+            )}
+          </div>
+        </nav>
+
         {/* Full Article Body */}
         <article className="lp-article-prose">
-          {post.sections.map((sec) => (
-            <section key={sec.heading}>
+          {post.sections.map((sec, idx) => (
+            <section
+              key={sec.heading}
+              id={`section-${idx + 1}`}
+              style={{
+                scrollMarginTop: 84,
+                padding: idx % 2 === 1 ? "24px 26px" : "8px 0",
+                borderRadius: idx % 2 === 1 ? 16 : 0,
+                background: idx % 2 === 1 ? "#f8fafc" : "transparent",
+                border: idx % 2 === 1 ? "1px solid #e2e8f0" : "none",
+              }}
+            >
+              <h5>Section {String(idx + 1).padStart(2, "0")} &middot; {post.category}</h5>
               <h2>{sec.heading}</h2>
-              {sec.paragraphs.map((p) => (
-                <p key={p} style={{ marginTop: 12 }}>
+              {breakIntoShortParagraphs(sec.paragraphs).map((p, pIdx) => (
+                <p key={`${idx}-${pIdx}`} style={{ marginTop: 12 }}>
                   {renderInline(p)}
                 </p>
               ))}
               {sec.steps && (
-                <ol
-                  style={{
-                    marginTop: 14,
-                    listStyle: "decimal",
-                    paddingLeft: 24,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 8,
-                  }}
-                >
-                  {sec.steps.map((s) => (
-                    <li key={s}>{renderInline(s)}</li>
-                  ))}
-                </ol>
+                <div style={{ marginTop: 18 }}>
+                  <h3>Step-by-Step Checklist</h3>
+                  <ol>
+                    {sec.steps.map((s) => (
+                      <li key={s}>{renderInline(s)}</li>
+                    ))}
+                  </ol>
+                </div>
               )}
               {sec.bullets && (
-                <ul style={{ marginTop: 14 }}>
-                  {sec.bullets.map((b) => (
-                    <li key={b}>{renderInline(b)}</li>
-                  ))}
-                </ul>
+                <div style={{ marginTop: 18 }}>
+                  <h3>Key Action Points</h3>
+                  <ul>
+                    {sec.bullets.map((b) => (
+                      <li key={b}>{renderInline(b)}</li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {sec.table && (
-                <div style={{ marginTop: 16 }}>
+                <div style={{ marginTop: 20 }}>
+                  <h3>Data &amp; Workflow Comparison</h3>
                   <DataTable
                     caption={sec.table.caption}
                     headers={sec.table.headers}
@@ -284,24 +330,25 @@ export default async function BlogPostPage({
                 </div>
               )}
               {sec.example && (
-                <div className="lp-example-box" style={{ marginTop: 16 }}>
-                  <div className="lp-example-label">{sec.example.label}</div>
-                  <h3 style={{ marginTop: 6 }}>{sec.example.title}</h3>
-                  {sec.example.body.map((p) => (
-                    <p key={p} style={{ marginTop: 10 }}>
+                <div className="lp-example-box" style={{ marginTop: 20 }}>
+                  <h5 className="lp-example-label">{sec.example.label}</h5>
+                  <h4>{sec.example.title}</h4>
+                  {breakIntoShortParagraphs(sec.example.body).map((p, eIdx) => (
+                    <p key={`${idx}-ex-${eIdx}`} style={{ marginTop: 10 }}>
                       {renderInline(p)}
                     </p>
                   ))}
                 </div>
               )}
               {sec.quote && (
-                <div style={{ marginTop: 16 }}>
+                <div style={{ marginTop: 20 }}>
                   <ExpertQuote quote={sec.quote} />
                 </div>
               )}
               {sec.callout && (
-                <div className="lp-article-callout" style={{ marginTop: 16 }}>
-                  {renderInline(sec.callout)}
+                <div className="lp-article-callout" style={{ marginTop: 20 }}>
+                  <h5 style={{ margin: "0 0 6px", color: "#1d4ed8" }}>Key Note</h5>
+                  <div>{renderInline(sec.callout)}</div>
                 </div>
               )}
             </section>
@@ -310,14 +357,17 @@ export default async function BlogPostPage({
 
         {/* FAQ */}
         {faqs.length > 0 && (
-          <section aria-label="Frequently asked questions">
-            <h2 className="lp-h2 lp-mb-md" style={{ fontSize: 24 }}>
+          <section id="faq-section" style={{ scrollMarginTop: 84 }} aria-label="Frequently asked questions">
+            <h5 className="lp-h5">Common Questions</h5>
+            <h2 className="lp-h2 lp-mb-md" style={{ fontSize: 26 }}>
               Frequently Asked Questions
             </h2>
             <div className="lp-faq-list">
-              {faqs.map((item) => (
+              {faqs.map((item, fIdx) => (
                 <div key={item.q} className="lp-faq-item">
-                  <h3 className="lp-faq-q">{item.q}</h3>
+                  <h4 className="lp-faq-q">
+                    {fIdx + 1}. {item.q}
+                  </h4>
                   <p className="lp-faq-a">{renderInline(item.a)}</p>
                 </div>
               ))}
