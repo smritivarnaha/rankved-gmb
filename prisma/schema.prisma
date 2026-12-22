@@ -659,3 +659,15 @@ model WhatsAppTemplate {
   @@index([name])
 }
 
+model PlanInquiry {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String
+  plan         String
+  email        String?
+  businessName String?
+  message      String?
+  sourcePage   String?
+  createdAt    DateTime @default(now())
+}
+
