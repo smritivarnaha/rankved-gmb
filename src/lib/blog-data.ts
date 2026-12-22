@@ -5,18 +5,26 @@ export interface BlogSection {
   callout?: string;
 }
 
+export interface BlogSource {
+  label: string;
+  url: string;
+  note: string;
+}
+
 export interface BlogPost {
   slug: string;
   category: string;
   title: string;
   excerpt: string;
   publishedAt: string;
+  isoDate: string;
   readTime: string;
   author: string;
   coverImage: string;
   coverAlt: string;
   keywords: string[];
   recommendedPlan: string;
+  sources: BlogSource[];
   sections: BlogSection[];
 }
 
@@ -28,8 +36,9 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Consistent Google Business Profile updates signal freshness to local searchers and Google Maps. Learn how to bulk import drafts, embed GPS EXIF coordinates, prevent policy rejections, and schedule a full month automatically.",
     publishedAt: "December 6, 2026",
+    isoDate: "2026-12-06T09:00:00+05:30",
     readTime: "6 min read",
-    author: "Local Panda Editorial Team",
+    author: "RankVed Healthcare Martech Editorial Team",
     coverImage: "/showcase/local-panda-gmb-ai-post-scheduler-geo-tagging.png",
     coverAlt: "Local Panda GMB Manager AI Post Studio showing GPS EXIF geo-tagging, SEO filename keyword, and December scheduling calendar",
     keywords: [
@@ -39,6 +48,11 @@ export const BLOG_POSTS: BlogPost[] = [
       "Local Panda GMB Manager",
     ],
     recommendedPlan: "Growth ($70/mo)",
+    sources: [
+      { label: "Think with Google Mobile & Local Search Benchmarks", url: "https://www.thinkwithgoogle.com/", note: "46% local search intent and 24-hour mobile visit conversion benchmarks." },
+      { label: "Google Business Profile Post Content Policies", url: "https://support.google.com/business/answer/7213077", note: "Official guidelines on avoiding phone numbers and prohibited URLs inside GBP update copy." },
+      { label: "Google Business Profile API Documentation", url: "https://developers.google.com/my-business", note: "Official OAuth 2.0 and Local Posts API specifications." },
+    ],
     sections: [
       {
         heading: "Why Consistent Google Business Profile Updates Matter for Calls and Visits",
@@ -89,8 +103,9 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "BrightLocal consumer surveys show 88% of shoppers pick businesses that reply to all reviews versus 47% for silent profiles. Discover how to scale warm, human-sounding replies without triggering spam flags.",
     publishedAt: "December 5, 2026",
+    isoDate: "2026-12-05T09:00:00+05:30",
     readTime: "7 min read",
-    author: "Local Panda Editorial Team",
+    author: "RankVed Healthcare Martech Editorial Team",
     coverImage: "/showcase/local-panda-gmb-review-centre-auto-reply.png",
     coverAlt: "Local Panda GMB Manager Review Centre with 1-click crisp templates, AI Reply, and safe 3 per day drip queue",
     keywords: [
@@ -100,6 +115,10 @@ export const BLOG_POSTS: BlogPost[] = [
       "BrightLocal review response statistics",
     ],
     recommendedPlan: "Growth ($70/mo)",
+    sources: [
+      { label: "BrightLocal Local Consumer Review Survey", url: "https://www.brightlocal.com/research/local-consumer-review-survey/", note: "Data on 97% consumer review reading, 88% vs 47% reply preference, and AI response sentiment." },
+      { label: "Google Business Profile Guidelines for Responding to Reviews", url: "https://support.google.com/business/answer/3474050", note: "Official best practices for timely, natural owner responses." },
+    ],
     sections: [
       {
         heading: "The Proven Revenue Impact of Replying to 100% of Reviews",
@@ -138,8 +157,9 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Google's automated spam filters frequently remove genuine 5-star patient and customer reviews by mistake. Here is how Local Panda's Review Drop Vault preserves proof and prepares 1-click appeal evidence.",
     publishedAt: "December 4, 2026",
+    isoDate: "2026-12-04T09:00:00+05:30",
     readTime: "6 min read",
-    author: "Local Panda Editorial Team",
+    author: "RankVed Healthcare Martech Editorial Team",
     coverImage: "/showcase/local-panda-gmb-review-centre-auto-reply.png",
     coverAlt: "Local Panda GMB Manager Removed Reviews Protection Vault and Google Support appeal evidence generator",
     keywords: [
@@ -149,6 +169,10 @@ export const BLOG_POSTS: BlogPost[] = [
       "review backup vault",
     ],
     recommendedPlan: "Agency Pro ($99/mo)",
+    sources: [
+      { label: "Google Business Profile Missing & Delayed Reviews Help", url: "https://support.google.com/business/answer/10313341", note: "Official documentation on why automated spam filters remove reviews and how to appeal." },
+      { label: "RankVed Healthcare Martech Agency", url: "https://rankved.com/", note: "Field workflows tested across 110+ healthcare clinics and specialist practices." },
+    ],
     sections: [
       {
         heading: "Why Genuine Customer Reviews Suddenly Vanish From Google Maps",
@@ -182,8 +206,9 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Searching your own business name from your office desk gives misleading rankings. Learn how 5x5 hyperlocal rank grids, search query insights, and Whitespark ranking signals reveal true neighborhood visibility.",
     publishedAt: "December 3, 2026",
+    isoDate: "2026-12-03T09:00:00+05:30",
     readTime: "6 min read",
-    author: "Local Panda Editorial Team",
+    author: "RankVed Healthcare Martech Editorial Team",
     coverImage: "/showcase/local-panda-gmb-performance-local-rank-grid.png",
     coverAlt: "Local Panda GMB Manager Performance Dashboard and 5x5 Google Maps local rank grid tracker",
     keywords: [
@@ -193,6 +218,10 @@ export const BLOG_POSTS: BlogPost[] = [
       "5x5 local rank tracker",
     ],
     recommendedPlan: "Agency Pro ($99/mo)",
+    sources: [
+      { label: "Whitespark Local Search Ranking Factors", url: "https://whitespark.ca/local-search-ranking-factors/", note: "Annual study of primary GBP categories, proximity, review velocity, and Local Pack signals." },
+      { label: "Google Business Profile Performance API", url: "https://developers.google.com/my-business/reference/performance/rest", note: "Official endpoint reference for Search impressions, Maps views, calls, and search keywords." },
+    ],
     sections: [
       {
         heading: "Why Searching From Your Own Office Gives False Confidence",
@@ -222,8 +251,9 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Client churn happens when business owners do not see the weekly work behind their rankings. See how automated WhatsApp post alerts, weekly digests, and white-label PDFs prove ROI effortlessly.",
     publishedAt: "December 2, 2026",
+    isoDate: "2026-12-02T09:00:00+05:30",
     readTime: "5 min read",
-    author: "Local Panda Editorial Team",
+    author: "RankVed Healthcare Martech Editorial Team",
     coverImage: "/showcase/local-panda-gmb-whatsapp-ai-agent-reports.png",
     coverAlt: "Local Panda GMB Manager WhatsApp AI Client Agent sending automated weekly Google Business Profile digests",
     keywords: [
@@ -233,6 +263,10 @@ export const BLOG_POSTS: BlogPost[] = [
       "automated GBP client updates",
     ],
     recommendedPlan: "Growth ($70/mo)",
+    sources: [
+      { label: "WhatsApp Business Platform Cloud API", url: "https://developers.facebook.com/docs/whatsapp/cloud-api", note: "Official Meta Cloud API framework for automated utility notifications and digests." },
+      { label: "RankVed Healthcare Martech Agency", url: "https://rankved.com/", note: "Retention playbooks used across 110+ healthcare clinics and multi-location brands." },
+    ],
     sections: [
       {
         heading: "The Silent Agency Churn Problem",

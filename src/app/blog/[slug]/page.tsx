@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock, Calendar } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Calendar, ShieldCheck, ExternalLink } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { PlanInquiryForm } from "@/components/marketing/PlanInquiryForm";
@@ -58,14 +58,26 @@ export default async function BlogPostPage({
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
-    image: post.coverImage,
+    image: `https://gmb.rankved.com${post.coverImage}`,
+    datePublished: post.isoDate,
+    dateModified: "2026-12-22T09:00:00+05:30",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://gmb.rankved.com/blog/${post.slug}`,
+    },
     author: {
       "@type": "Organization",
-      name: "Local Panda GMB Manager",
+      name: "RankVed Healthcare Martech Agency",
+      url: "https://rankved.com/",
     },
     publisher: {
       "@type": "Organization",
       name: "Local Panda GMB Manager",
+      url: "https://gmb.rankved.com",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://gmb.rankved.com/local-panda-logo.png",
+      },
     },
   };
 
@@ -143,6 +155,48 @@ export default async function BlogPostPage({
             </section>
           ))}
         </article>
+
+        {/* E-E-A-T Sources & Authoritative References */}
+        <section className="lp-card" style={{ background: "#f8fafc" }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: "#0f172a", marginBottom: 12 }}>
+            External Sources &amp; Official Documentation
+          </h2>
+          <ul style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
+            {post.sources.map((src) => (
+              <li key={src.url} style={{ color: "#334155", lineHeight: 1.55 }}>
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline", display: "inline-flex", alignItems: "center", gap: 5 }}
+                >
+                  {src.label} <ExternalLink size={13} />
+                </a>
+                {" "}
+                <span style={{ color: "#64748b" }}>({src.note})</span>
+              </li>
+            ))}
+          </ul>
+
+          <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid #e2e8f0", display: "flex", alignItems: "flex-start", gap: 12 }}>
+            <ShieldCheck size={20} className="lp-icon-blue" />
+            <div style={{ fontSize: 13.5, color: "#475569", lineHeight: 1.6 }}>
+              <strong style={{ color: "#0f172a" }}>Editorial &amp; Engineering Review:</strong> Written and verified by the Local SEO team at{" "}
+              <a
+                href="https://rankved.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+              >
+                RankVed Healthcare Martech Agency
+              </a>
+              , based on live Google Business Profile operations across 110+ healthcare clinics. Explore our{" "}
+              <Link href="/features" style={{ color: "#2563eb", fontWeight: 600 }}>platform features</Link>,{" "}
+              <Link href="/pricing" style={{ color: "#2563eb", fontWeight: 600 }}>$50 to $99 plans</Link>, or{" "}
+              <Link href="/compare/local-panda-vs-grexa" style={{ color: "#2563eb", fontWeight: 600 }}>tool comparisons</Link>.
+            </div>
+          </div>
+        </section>
 
         {/* Inline Plan Request Box */}
         <section className="lp-inquiry-box">

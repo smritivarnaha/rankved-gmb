@@ -179,7 +179,38 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
             />
           </div>
           <div className="lp-note-box">
-            <strong>External Local SEO Context:</strong> {config.researchNote}
+            <strong>External Local SEO Context:</strong> {config.researchNote}{" "}
+            See primary research from{" "}
+            <a
+              href="https://www.brightlocal.com/research/local-consumer-review-survey/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+            >
+              BrightLocal
+            </a>
+            ,{" "}
+            <a
+              href="https://whitespark.ca/local-search-ranking-factors/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+            >
+              Whitespark
+            </a>
+            , and{" "}
+            <a
+              href="https://developers.google.com/my-business"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
+            >
+              Google Business Profile API Documentation
+            </a>
+            . Also explore our{" "}
+            <Link href="/blog" style={{ color: "#2563eb", fontWeight: 600 }}>Local SEO Blog</Link>{" "}
+            and{" "}
+            <Link href="/about" style={{ color: "#2563eb", fontWeight: 600 }}>RankVed Agency Story</Link>.
           </div>
         </section>
 

@@ -88,21 +88,25 @@ const RESEARCH_STATS = [
     stat: "46%",
     label: "of all Google searches have local intent",
     source: "Local Search Industry Benchmarks (Think with Google)",
+    url: "https://www.thinkwithgoogle.com/",
   },
   {
     stat: "88%",
     label: "of consumers choose businesses that reply to all reviews (vs 47% for no replies)",
     source: "BrightLocal Local Consumer Review Survey",
+    url: "https://www.brightlocal.com/research/local-consumer-review-survey/",
   },
   {
     stat: "126%",
     label: "more traffic and 93% more actions go to Google Local 3-Pack listings",
-    source: "Local Pack Engagement Research",
+    source: "Whitespark Local Search Ranking Factors",
+    url: "https://whitespark.ca/local-search-ranking-factors/",
   },
   {
     stat: "76%",
     label: "of smartphone local searchers visit a related business within 24 hours",
     source: "Think with Google Mobile Research",
+    url: "https://www.thinkwithgoogle.com/",
   },
 ];
 
@@ -277,7 +281,17 @@ export default function FeaturesPage() {
                   <div className="lp-stat-num">{item.stat}</div>
                   <p className="lp-stat-label">{item.label}</p>
                 </div>
-                <p className="lp-stat-source">Source: {item.source}</p>
+                <p className="lp-stat-source">
+                  Source:{" "}
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "#2563eb", textDecoration: "underline" }}
+                  >
+                    {item.source}
+                  </a>
+                </p>
               </div>
             ))}
           </div>

@@ -70,9 +70,35 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Local Panda GMB Manager",
+    url: "https://gmb.rankved.com",
+    logo: "https://gmb.rankved.com/local-panda-logo.png",
+    email: "rankved.business@gmail.com",
+    parentOrganization: {
+      "@type": "Organization",
+      name: "RankVed Healthcare Martech Agency",
+      url: "https://rankved.com/",
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Q-13 Shatabdipuram",
+      addressLocality: "Gwalior",
+      addressRegion: "MP",
+      postalCode: "477005",
+      addressCountry: "IN",
+    },
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        />
         <Suspense fallback={null}>
           <TopProgressBar />
         </Suspense>
