@@ -7,7 +7,7 @@ import { useSession, signOut } from "next-auth/react";
 import useSWR from "swr";
 import {
   LayoutDashboard, CalendarDays, Settings, MapPin,
-  FileText, Users, Shield, BarChart3, Key, Zap,
+  FileText, FileArchive, Users, Shield, BarChart3, Key, Zap,
   Search, ChevronsUpDown, Share2,
   LogOut, Database, Globe, Edit3, MessageSquare, ChevronDown, ChevronRight, X
 } from "lucide-react";
@@ -31,6 +31,7 @@ const navCategories = [
     label: "GROWTH & AI",
     items: [
       { name: "Performance & Reports", href: "/performance", icon: BarChart3 },
+      { name: "Bulk Reports", href: "/bulk-reports", icon: FileArchive },
       { name: "Audit & Command Center", href: "/command-center", icon: Zap },
       { name: "WhatsApp AI Agent", href: "/whatsapp", icon: MessageSquare },
       { name: "Rank Tracker", href: "/rank-tracker", icon: Globe, superAdminOnly: true },

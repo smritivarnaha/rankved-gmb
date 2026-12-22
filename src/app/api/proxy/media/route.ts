@@ -19,16 +19,22 @@ export async function GET(req: NextRequest) {
     return new NextResponse("Missing URL parameter", { status: 400 });
   }
 
-  // Security: Only allow proxying Google-hosted media
-  if (!targetUrl.includes("google") && !targetUrl.includes("googleapis.com")) {
+  // Security: Only allow proxying Google-hosted media and Supabase Storage media
+  const isAllowedDomain =
+    targetUrl.includes("google") ||
+    targetUrl.includes("googleapis.com") ||
+    targetUrl.includes("supabase.co");
+  if (!isAllowedDomain) {
     return new NextResponse("Invalid target domain", { status: 403 });
   }
 
   try {
-    const isPublicGbpUrl = targetUrl.includes("googleusercontent.com");
+    const isPublicUrl =
+      targetUrl.includes("googleusercontent.com") ||
+      targetUrl.includes("supabase.co");
     let accessToken: string | null = null;
 
-    if (!isPublicGbpUrl) {
+    if (!isPublicUrl) {
       if (profileId) {
         const { getGoogleAccessTokenForLocation } = await import("@/lib/google-token");
         accessToken = await getGoogleAccessTokenForLocation(profileId);
@@ -50,7 +56,7 @@ export async function GET(req: NextRequest) {
       "User-Agent": "Mozilla/5.0 (compatible; LocalPandaGMB/1.0)",
       Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
     };
-    if (accessToken && !isPublicGbpUrl) {
+    if (accessToken && !isPublicUrl) {
       headers["Authorization"] = `Bearer ${accessToken}`;
     }
 
@@ -67,6 +73,7 @@ export async function GET(req: NextRequest) {
       headers: {
         "Content-Type": contentType,
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
+        "Access-Control-Allow-Origin": "*",
       },
     });
   } catch (err: any) {
