@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
-import { X, Sparkles } from "lucide-react";
+import { X } from "lucide-react";
 import { PlanInquiryForm } from "./PlanInquiryForm";
 
 interface PlanInquiryContextValue {
@@ -53,7 +53,7 @@ export function PlanInquiryProvider({ children }: { children: React.ReactNode })
             </button>
 
             <div className="lp-pill" style={{ marginBottom: 12 }}>
-              <Sparkles size={12} /> Local Panda GMB Manager
+              Local Panda GMB Manager
             </div>
             <h2 id="lp-inquiry-modal-title" className="lp-modal-title">
               Get Started With Local Panda

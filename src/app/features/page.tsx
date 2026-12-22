@@ -7,13 +7,12 @@ import {
   ShieldCheck,
   MapPin,
   BarChart3,
-  Bot,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
   Layers,
   FileDown,
   Zap,
+  Key,
 } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
@@ -270,7 +269,7 @@ const FEATURE_BLOCKS: FeatureBlock[] = [
       "Agencies that want fewer status calls, and clinic groups where the owner is a practicing doctor with little time for dashboards.",
     image: "/showcase/local-panda-gmb-whatsapp-ai-agent-reports.png",
     alt: "Local Panda GMB Manager WhatsApp AI client reporting agent showing automated weekly performance digest and alert triggers",
-    icon: Bot,
+    icon: MessageSquare,
   },
 ];
 
@@ -301,7 +300,7 @@ const AGENCY_CAPABILITIES = [
     desc: "Send clients the /connect link so they grant access from their own Google account without sharing a password.",
   },
   {
-    icon: Bot,
+    icon: Key,
     title: "Multi-Model AI & API Keys",
     desc: "Connect your preferred AI provider and trigger post workflows from n8n, Zapier, or custom scripts.",
   },
@@ -385,7 +384,7 @@ export default function FeaturesPage() {
       <section className="lp-hero lp-text-center">
         <div className="lp-container">
           <div className="lp-pill">
-            <Sparkles size={13} /> Automated AI Software for Google Business Profile Growth
+            Google Business Profile Automation Platform
           </div>
 
           <h1 className="lp-h1">
@@ -664,8 +663,7 @@ export default function FeaturesPage() {
           <h5>03 &middot; Real-World Use Cases</h5>
           <h2>Use cases: how different teams run Local Panda</h2>
           <p>
-            These are illustrative scenarios built from common setups we see. They are not client case studies, and the
-            outcomes depend on your market, category, and starting point.
+            How solo clinics, multi-location practices, and agencies structure their weekly GBP routine inside Local Panda GMB Manager.
           </p>
 
           <div className="lp-example-box">

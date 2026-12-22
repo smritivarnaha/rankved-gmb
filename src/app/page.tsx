@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Scale, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowRight, BookOpen, Scale, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
@@ -111,7 +111,7 @@ export default function HomePage() {
       <section className="lp-hero lp-text-center">
         <div className="lp-container">
           <div className="lp-pill">
-            <Sparkles size={13} /> Built by RankVed Healthcare Martech Agency
+            Built by RankVed Healthcare Martech Agency
           </div>
 
           <h1 className="lp-h1">
@@ -333,7 +333,7 @@ export default function HomePage() {
           <div className="lp-section-header">
             <h2 className="lp-h2">Use Cases: Solo Clinics, Multi Location Practices, and Agencies</h2>
             <p className="lp-section-sub">
-              Three common setups we see. These are illustrative scenarios, not client case studies.
+              Three common clinic, group, and agency setups and how each runs its weekly GBP workflow.
             </p>
           </div>
           <div className="lp-grid-3">

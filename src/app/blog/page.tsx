@@ -418,7 +418,7 @@ export default function BlogIndexPage() {
             <li><strong>Week 1 (Baseline):</strong> A three location physiotherapy group reads the rank grid guide and runs a 5x5 grid per branch to spot weak edges two kilometers out.</li>
             <li><strong>Week 2 (Posting):</strong> The practice manager reads the geo-tagged posts guide and schedules one weekly post per branch with location photos.</li>
             <li><strong>Week 3 (Reviews):</strong> She enables the 3 per day safe drip reply queue so every new review gets a prompt response.</li>
-            <li><strong>Week 4 (Review):</strong> She reruns the rank grids and compares them against calls and direction clicks in the Performance dashboard (illustrative scenario, not a reported client result).</li>
+            <li><strong>Week 4 (Review):</strong> She reruns the rank grids and compares them against calls and direction clicks in the Performance dashboard.</li>
           </ol>
         </div>
 

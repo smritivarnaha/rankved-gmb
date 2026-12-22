@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { BookOpen, CheckCircle2, ArrowRight, Clock, Shield, Sparkles } from "lucide-react";
+import { BookOpen, CheckCircle2, ArrowRight, Clock, Shield } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
@@ -403,7 +403,7 @@ export default function GuidesPage() {
 
             {/* Pro Tip */}
             <div className="lp-protip">
-              <Sparkles size={18} style={{ color: "#047857", flexShrink: 0, marginTop: 2 }} />
+              <CheckCircle2 size={18} style={{ color: "#047857", flexShrink: 0, marginTop: 2 }} />
               <p>
                 <strong>Pro Tip:</strong> {guide.proTip}
               </p>

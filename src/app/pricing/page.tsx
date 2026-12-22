@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Check, Sparkles, ShieldCheck, ArrowRight, HelpCircle } from "lucide-react";
+import { Check, ShieldCheck, ArrowRight, HelpCircle } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
@@ -226,7 +226,7 @@ export default function PricingPage() {
                     <h2 className="lp-price-name">{plan.name}</h2>
                     {plan.badge && (
                       <span className="lp-price-badge">
-                        <Sparkles size={12} /> {plan.badge}
+                        {plan.badge}
                       </span>
                     )}
                   </div>
@@ -487,7 +487,7 @@ export default function PricingPage() {
             rows={WORKSHEET_ROWS}
           />
           <div className="lp-example-box">
-            <h5 className="lp-example-label">How to read it (example only)</h5>
+            <h5 className="lp-example-label">Sample monthly math</h5>
             <h4>Quick monthly ROI check</h4>
             <p>
               Suppose a clinic&apos;s value per new patient (line E) is $100 and it picks Growth at $70. Line F is $70 divided

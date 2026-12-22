@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ShieldCheck, Sparkles, Users, MapPin, ArrowRight, CheckCircle2, HeartPulse } from "lucide-react";
+import { ShieldCheck, Users, MapPin, ArrowRight, CheckCircle2, HeartPulse } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
@@ -191,7 +191,7 @@ export default function AboutPage() {
         <section className="lp-grid-2">
           <div className="lp-card">
             <div className="lp-card-icon">
-              <Sparkles size={20} />
+              <HeartPulse size={20} />
             </div>
             <h2 className="lp-card-title" style={{ fontSize: 21 }}>
               How It Helps 110+ Healthcare Clients Every Week

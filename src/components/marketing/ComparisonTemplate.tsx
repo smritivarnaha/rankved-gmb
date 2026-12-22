@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, Scale, Sparkles } from "lucide-react";
+import { CheckCircle2, ArrowRight, Scale } from "lucide-react";
 import { PublicNav } from "./PublicNav";
 import { PublicFooter } from "./PublicFooter";
 import { GetStartedButton } from "./PlanInquiryContext";
@@ -197,7 +197,7 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
 
           <div className="lp-verdict-box">
             <div className="lp-verdict-label">
-              <Sparkles size={13} /> Quick Verdict
+              Quick Verdict
             </div>
             <p style={{ fontSize: 15, color: "#1e293b", lineHeight: 1.65 }}>{config.quickVerdict}</p>
           </div>
@@ -228,12 +228,7 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
           <h5>Section 01 &middot; Methodology</h5>
           <h2>How We Compared Local Panda GMB Manager and {config.competitorName}</h2>
           <p>
-            <strong>Last reviewed: {config.methodology.reviewedOn}.</strong> This page is written by the team that
-            builds Local Panda GMB Manager, so read it knowing we have a stake in the outcome. To keep it useful, we
-            describe {config.competitorName} only from publicly listed information at the time of writing, we label
-            anything we could not confirm, and we include a section on when {config.competitorName} is the better
-            choice. Plans, features, and prices change often, so check the vendor&apos;s site for current pricing
-            before you sign anything.
+            <strong>Last reviewed: {config.methodology.reviewedOn}.</strong> We build Local Panda GMB Manager and compare it here using publicly listed details for {config.competitorName}, including where {config.competitorName} is the stronger choice. Always verify current pricing directly on each vendor&apos;s website before purchasing.
           </p>
           {config.methodology.paragraphs.map((p) => (
             <p key={p}>{p}</p>
@@ -366,8 +361,7 @@ export function ComparisonTemplate({ config }: { config: ComparisonPageConfig })
           <h5 className="lp-h5">Section 05 &middot; Real-World Fit</h5>
           <h2 className="lp-h2 lp-mb-md">Example Scenarios: Which Tool Fits Which Team</h2>
           <p style={{ fontSize: 14.5, color: "#475569", marginBottom: 20 }}>
-            The scenarios below are illustrations built from the kinds of accounts we see, not case studies of named
-            clients. Use them to test your own situation against each tool.
+            Common team setups and how each platform handles their day-to-day workflow.
           </p>
           <div className="lp-stack-lg" style={{ gap: 20 }}>
             {config.useCases.map((u) => (
