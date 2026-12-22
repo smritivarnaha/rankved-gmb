@@ -20,7 +20,13 @@ import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog-data";
 /** Matches [visible text](target) where target is src:sourceKey or an internal /path. */
 const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
-const linkStyle = { color: "#2563eb", fontWeight: 600, textDecoration: "underline" } as const;
+const linkStyle = {
+  color: "#1e40af",
+  fontWeight: 500,
+  textDecoration: "underline",
+  textDecorationColor: "rgba(37, 99, 235, 0.35)",
+  textUnderlineOffset: "3px",
+} as const;
 
 function resolveHref(target: string): string {
   if (target.startsWith("src:")) {
@@ -30,7 +36,7 @@ function resolveHref(target: string): string {
   return target;
 }
 
-function renderInline(text: string): ReactNode[] {
+function renderInline(text: string, seenExternal?: Set<string>): ReactNode[] {
   const out: ReactNode[] = [];
   const re = new RegExp(INLINE_LINK.source, "g");
   let last = 0;
@@ -45,7 +51,10 @@ function renderInline(text: string): ReactNode[] {
           {label}
         </Link>
       );
+    } else if (seenExternal && seenExternal.has(href)) {
+      out.push(label);
     } else {
+      seenExternal?.add(href);
       out.push(
         <a
           key={`${match.index}-${href}`}
@@ -186,6 +195,7 @@ export default async function BlogPostPage({
       : null;
 
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const seenExternal = new Set<string>();
 
   return (
     <div className="lp-page">
@@ -295,7 +305,7 @@ export default async function BlogPostPage({
               <h2>{sec.heading}</h2>
               {breakIntoShortParagraphs(sec.paragraphs).map((p, pIdx) => (
                 <p key={`${idx}-${pIdx}`} style={{ marginTop: 12 }}>
-                  {renderInline(p)}
+                  {renderInline(p, seenExternal)}
                 </p>
               ))}
               {sec.steps && (
@@ -303,7 +313,7 @@ export default async function BlogPostPage({
                   <h3>Step-by-Step Checklist</h3>
                   <ol>
                     {sec.steps.map((s) => (
-                      <li key={s}>{renderInline(s)}</li>
+                      <li key={s}>{renderInline(s, seenExternal)}</li>
                     ))}
                   </ol>
                 </div>
@@ -313,7 +323,7 @@ export default async function BlogPostPage({
                   <h3>Key Action Points</h3>
                   <ul>
                     {sec.bullets.map((b) => (
-                      <li key={b}>{renderInline(b)}</li>
+                      <li key={b}>{renderInline(b, seenExternal)}</li>
                     ))}
                   </ul>
                 </div>

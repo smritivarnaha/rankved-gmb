@@ -258,18 +258,10 @@ export default function HomePage() {
           <h5>02 &middot; 2026 Local Search Shift</h5>
           <h2>How Local Discovery Changed in 2026</h2>
           <p>
-            For years, local SEO meant one thing: get into the Google Maps three pack. That still matters, but it is no longer the only shelf your business sits on. Whitespark data covered by{" "}
-            <a href={SOURCES.sejAiOverviewsLocal.url} target="_blank" rel="noopener noreferrer">
-              Search Engine Journal
-            </a>{" "}
-            found AI Overviews in 68% of the local searches tracked, while traditional local packs appeared in 39%. In plain terms, a patient searching for a clinic is now more likely to read an AI summary than to see the classic map box first.
+            For years, local SEO meant one thing: get into the Google Maps three pack. That still matters, but it is no longer the only shelf your business sits on. Whitespark data covered by Search Engine Journal found AI Overviews in 68% of the local searches tracked, while traditional local packs appeared in 39%. In plain terms, a patient searching for a clinic is now more likely to read an AI summary than to see the classic map box first.
           </p>
           <p>
-            People are also asking AI assistants directly.{" "}
-            <a href={SOURCES.brightlocalAiTrust.url} target="_blank" rel="noopener noreferrer">
-              BrightLocal research
-            </a>{" "}
-            shows 45% of consumers now use tools such as ChatGPT, Gemini, or Perplexity for local recommendations, up from 6%, and Google&apos;s share as a review source fell from 83% to 71%.{" "}
+            People are also asking AI assistants directly. BrightLocal research shows 45% of consumers now use tools such as ChatGPT, Gemini, or Perplexity for local recommendations, up from 6%, and Google&apos;s share as a review source fell from 83% to 71%.{" "}
             <a href={SOURCES.selAiUsage6x.url} target="_blank" rel="noopener noreferrer">
               Search Engine Land
             </a>{" "}
@@ -277,15 +269,7 @@ export default function HomePage() {
           </p>
           <h3>Why star ratings now act like a filter</h3>
           <p>
-            The{" "}
-            <a href={SOURCES.brightlocalLcrs.url} target="_blank" rel="noopener noreferrer">
-              BrightLocal Local Consumer Review Survey
-            </a>{" "}
-            shows 68% of consumers require at least a 4.0 star rating (up from 55%), and 31% will only use businesses rated 4.5 or higher (up from 17%). AI assistants make this sharper:{" "}
-            <a href={SOURCES.selAiVisibility2026.url} target="_blank" rel="noopener noreferrer">
-              Search Engine Land&apos;s 2026 AI visibility report
-            </a>{" "}
-            notes that assistants recommend far fewer businesses than a map pack shows, and lean toward higher rated, well reviewed locations.
+            The BrightLocal Local Consumer Review Survey shows 68% of consumers require at least a 4.0 star rating (up from 55%), and 31% will only use businesses rated 4.5 or higher (up from 17%). AI assistants make this sharper: Search Engine Land&apos;s 2026 AI visibility report notes that assistants recommend far fewer businesses than a map pack shows, and lean toward higher rated, well reviewed locations.
           </p>
           <KeyTakeaways
             title="What this means for your profile"

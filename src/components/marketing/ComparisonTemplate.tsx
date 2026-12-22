@@ -131,7 +131,6 @@ function DeepDiveBlock({ section, index = 0 }: { section: ComparisonDeepDive; in
           </ul>
         </div>
       )}
-      <SourceInline keys={section.sourceKeys} />
     </div>
   );
 }

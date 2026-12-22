@@ -77,15 +77,6 @@ export function AuthorBox({
             <ShieldCheck size={14} /> {reviewNote}
           </p>
         )}
-        <a
-          href={AUTHOR.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="lp-read-more"
-          style={{ marginTop: 8 }}
-        >
-          Read Sarthak&apos;s profile and the 3:3 Framework <ExternalLink size={13} />
-        </a>
       </div>
     </aside>
   );
@@ -144,7 +135,7 @@ export function KeyTakeaways({ title = "Key takeaways", points }: { title?: stri
   return (
     <div className="lp-takeaways">
       <h5 className="lp-takeaways-title" style={{ margin: "0 0 10px" }}>{title}</h5>
-      <ul style={{ listStyle: "none", paddingLeft: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+      <ul className="lp-takeaways-list" style={{ listStyle: "none", paddingLeft: 0, display: "flex", flexDirection: "column", gap: 8 }}>
         {points.map((p, idx) => (
           <li key={p} style={{ display: "flex", alignItems: "flex-start", gap: 9 }}>
             <span

@@ -1927,10 +1927,19 @@
 .lp-prose-block ul { list-style: disc !important; }
 .lp-prose-block ol { list-style: decimal !important; }
 
-.lp-prose-block a {
-  color: #2563eb;
-  font-weight: 600;
+.lp-prose-block a,
+.lp-article-prose a {
+  color: #1e40af;
+  font-weight: 500;
   text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+  text-underline-offset: 3px;
+}
+
+.lp-prose-block a:hover,
+.lp-article-prose a:hover {
+  color: #2563eb;
+  text-decoration-color: #2563eb;
 }
 
 .lp-example-box {
@@ -2029,43 +2038,46 @@
   margin-bottom: 4px;
 }
 
-/* Crisp visual bullet lists everywhere inside prose, cards, and examples */
-.lp-prose-block ul,
-.lp-article-prose ul,
-.lp-card ul:not(.lp-checklist):not(.lp-price-features),
+/* Clean standard bullets everywhere inside prose, cards, and examples (no glowing blue dots, no double bullets) */
+.lp-prose-block ul:not(.lp-takeaways-list):not(.lp-checklist):not(.lp-price-features),
+.lp-article-prose ul:not(.lp-takeaways-list):not(.lp-checklist):not(.lp-price-features),
+.lp-card ul:not(.lp-checklist):not(.lp-price-features):not(.lp-takeaways-list),
 .lp-example-box ul {
-  list-style: none !important;
-  padding-left: 0 !important;
+  list-style: disc !important;
+  padding-left: 22px !important;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-top: 8px;
 }
 
-.lp-prose-block ul > li,
-.lp-article-prose ul > li,
-.lp-card ul:not(.lp-checklist):not(.lp-price-features) > li,
+.lp-prose-block ul:not(.lp-takeaways-list):not(.lp-checklist):not(.lp-price-features) > li,
+.lp-article-prose ul:not(.lp-takeaways-list):not(.lp-checklist):not(.lp-price-features) > li,
+.lp-card ul:not(.lp-checklist):not(.lp-price-features):not(.lp-takeaways-list) > li,
 .lp-example-box ul > li {
-  position: relative;
-  padding-left: 24px;
+  position: static;
+  padding-left: 4px;
   font-size: 15px;
   color: #334155;
   line-height: 1.65;
 }
 
-.lp-prose-block ul > li::before,
-.lp-article-prose ul > li::before,
-.lp-card ul:not(.lp-checklist):not(.lp-price-features) > li::before,
-.lp-example-box ul > li::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 9px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2563eb;
-  box-shadow: 0 0 0 3px #dbeafe;
+.lp-prose-block ul > li::marker,
+.lp-article-prose ul > li::marker,
+.lp-card ul > li::marker,
+.lp-example-box ul > li::marker {
+  color: #64748b;
+}
+
+.lp-takeaways ul,
+.lp-takeaways ul.lp-takeaways-list {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.lp-takeaways ul > li::before {
+  content: none !important;
+  display: none !important;
 }
 
 /* Crisp visual numbered step lists with circular number badges */
