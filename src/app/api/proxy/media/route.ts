@@ -25,27 +25,31 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    const isPublicGbpUrl = targetUrl.includes("googleusercontent.com");
     let accessToken: string | null = null;
 
-    if (profileId) {
-      const { getGoogleAccessTokenForLocation } = await import("@/lib/google-token");
-      accessToken = await getGoogleAccessTokenForLocation(profileId);
+    if (!isPublicGbpUrl) {
+      if (profileId) {
+        const { getGoogleAccessTokenForLocation } = await import("@/lib/google-token");
+        accessToken = await getGoogleAccessTokenForLocation(profileId);
+      }
+
+      if (!accessToken) {
+        const userId = (session as any).user.id;
+        const { getValidGoogleAccounts } = await import("@/lib/google-accounts");
+        const accounts = await getValidGoogleAccounts(userId);
+        accessToken = (session as any).accessToken || accounts[0]?.access_token || null;
+      }
+
+      if (!accessToken) {
+        return new NextResponse("No access token found for proxying", { status: 401 });
+      }
     }
 
-    if (!accessToken) {
-      const userId = (session as any).user.id;
-      const { getValidGoogleAccounts } = await import("@/lib/google-accounts");
-      const accounts = await getValidGoogleAccounts(userId);
-      accessToken = (session as any).accessToken || accounts[0]?.access_token || null;
-    }
-
-    if (!accessToken) {
-      return new NextResponse("No access token found for proxying", { status: 401 });
-    }
-
-    const isPublicGbpUrl = targetUrl.includes("googleusercontent.com");
-
-    const headers: Record<string, string> = {};
+    const headers: Record<string, string> = {
+      "User-Agent": "Mozilla/5.0 (compatible; LocalPandaGMB/1.0)",
+      Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    };
     if (accessToken && !isPublicGbpUrl) {
       headers["Authorization"] = `Bearer ${accessToken}`;
     }

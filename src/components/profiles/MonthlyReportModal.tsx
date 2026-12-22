@@ -97,22 +97,44 @@ export function MonthlyReportModal({
 
   function proxyUrl(url?: string) {
     if (!url) return "";
-    if (url.startsWith("data:")) return url;
-    
-    let targetUrl = url;
-    if (url.startsWith("gbp:")) {
-      targetUrl = url.replace("gbp:", "");
+    const trimmed = url.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("data:") || trimmed.startsWith("blob:")) return trimmed;
+
+    let targetUrl = trimmed;
+    if (targetUrl.startsWith("gbp:")) {
+      targetUrl = targetUrl.replace("gbp:", "");
     }
-    
+
+    // Relative app URLs (e.g. /api/posts/[id]/image) must use absolute origin for the popup window
+    // and must NEVER be sent to /api/proxy/media (which only proxies Google domains).
+    if (targetUrl.startsWith("/")) {
+      return `${window.location.origin}${targetUrl}`;
+    }
+
     if (targetUrl.includes("maps.googleapis.com") || targetUrl.includes("places.googleapis.com")) {
       return targetUrl;
     }
-    
+
+    // Non-Google URLs (e.g. Supabase Storage, external CDNs) are directly accessible;
+    // /api/proxy/media rejects non-Google domains with 403.
+    if (!targetUrl.includes("google") && !targetUrl.includes("googleapis.com")) {
+      return targetUrl;
+    }
+
     return `${window.location.origin}/api/proxy/media?url=${encodeURIComponent(targetUrl)}&profileId=${profileId}`;
   }
 
-  function isPostMatchingAppDatabase(googlePost: any, appPosts: any[]): boolean {
-    if (!appPosts || appPosts.length === 0) return false;
+  function escapeHtmlAttr(value: string): string {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function findMatchingAppPost(googlePost: any, appPosts: any[]): any | null {
+    if (!appPosts || appPosts.length === 0) return null;
 
     const gpName = (googlePost.name || "").trim();
     const gpId = gpName ? gpName.split("/").pop() : "";
@@ -122,30 +144,34 @@ export function MonthlyReportModal({
     for (const appPost of appPosts) {
       // 1. Direct gbpPostName match
       if (appPost.gbpPostName && gpName && appPost.gbpPostName === gpName) {
-        return true;
+        return appPost;
       }
       // 2. Extracted GBP ID match
       const appId = appPost.gbpPostName ? appPost.gbpPostName.split("/").pop() : (appPost.gbpPostId || "");
       if (gpId && appId && (gpId === appId || gpName.includes(appId))) {
-        return true;
+        return appPost;
       }
       // 3. Normalized summary content match
       const appSummary = (appPost.summary || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
       if (gpSummary && appSummary) {
-        if (gpSummary === appSummary) return true;
+        if (gpSummary === appSummary) return appPost;
         if (gpSummary.length >= 20 && appSummary.length >= 20) {
           if (gpSummary.includes(appSummary.slice(0, 30)) || appSummary.includes(gpSummary.slice(0, 30))) {
-            return true;
+            return appPost;
           }
         }
       }
       // 4. Media match
       if (appPost.imageUrl && gpMediaUrl && appPost.imageUrl === gpMediaUrl) {
-        return true;
+        return appPost;
       }
     }
 
-    return false;
+    return null;
+  }
+
+  function isPostMatchingAppDatabase(googlePost: any, appPosts: any[]): boolean {
+    return Boolean(findMatchingAppPost(googlePost, appPosts));
   }
 
   const handleDownload = async () => {
@@ -571,13 +597,31 @@ export function MonthlyReportModal({
           year: "numeric"
         });
 
-        // Determine Image
-        let imageUrl = "";
-        if (post.media && post.media.length > 0) {
-          imageUrl = proxyUrl(post.media[0].googleUrl);
-        } else if (post.imageUrl) {
-          imageUrl = post.imageUrl;
+        // Determine ordered candidate image URLs (primary + fallbacks)
+        const matchedAppPost = findMatchingAppPost(post, localAppPosts);
+        const rawCandidates: string[] = [];
+        const addCandidate = (candidate?: string | null) => {
+          const resolved = proxyUrl(candidate || undefined);
+          if (resolved && !rawCandidates.includes(resolved)) {
+            rawCandidates.push(resolved);
+          }
+        };
+
+        const mediaItem = post.media && post.media.length > 0 ? post.media[0] : null;
+        if (mediaItem?.googleUrl) addCandidate(mediaItem.googleUrl);
+        if (mediaItem?.sourceUrl) addCandidate(mediaItem.sourceUrl);
+        if (post.imageUrl) addCandidate(post.imageUrl);
+        if (matchedAppPost?.imageUrl) addCandidate(matchedAppPost.imageUrl);
+
+        // If Google returned a public googleusercontent.com URL, add a direct no-referrer
+        // fallback at the end in case /api/proxy/media fails or is rate-limited.
+        const rawGoogleUrl = (mediaItem?.googleUrl || "").replace(/^gbp:/, "").trim();
+        if (rawGoogleUrl.includes("googleusercontent.com") && !rawCandidates.includes(rawGoogleUrl)) {
+          rawCandidates.push(rawGoogleUrl);
         }
+
+        const imageUrl = rawCandidates[0] || "";
+        const fallbackUrls = rawCandidates.slice(1);
 
         // CTA display
         let ctaHtml = "";
@@ -591,9 +635,13 @@ export function MonthlyReportModal({
           `;
         }
 
-        // Handle image placeholder if none
+        // Handle image placeholder if none, with automatic fallback URL retry on load error
+        const fallbackAttr = fallbackUrls.length > 0
+          ? ` data-fallbacks="${escapeHtmlAttr(JSON.stringify(fallbackUrls))}"`
+          : "";
+        const imgOnError = "var fb=this.getAttribute('data-fallbacks');if(fb){try{var arr=JSON.parse(fb);if(arr.length){var nxt=arr.shift();this.setAttribute('data-fallbacks',JSON.stringify(arr));this.src=nxt;return;}}catch(e){}}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';";
         const imageBlock = imageUrl
-          ? `<div class="post-image-container"><img src="${imageUrl}" class="post-image" alt="Post thumbnail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="post-image-placeholder" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-image"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><circle cx="10" cy="13" r="2"/><path d="m20 17-1.11-1.11a2 2 0 0 0-2.83 0L13 19"/></svg></div></div>`
+          ? `<div class="post-image-container"><img src="${escapeHtmlAttr(imageUrl)}" referrerpolicy="no-referrer" class="post-image" alt="Post thumbnail"${fallbackAttr} onerror="${imgOnError}" /><div class="post-image-placeholder" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-image"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><circle cx="10" cy="13" r="2"/><path d="m20 17-1.11-1.11a2 2 0 0 0-2.83 0L13 19"/></svg></div></div>`
           : `<div class="post-image-container"><div class="post-image-placeholder"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg></div></div>`;
 
         return `
