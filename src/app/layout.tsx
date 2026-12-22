@@ -82,6 +82,12 @@ export default function RootLayout({
       name: "RankVed Healthcare Martech Agency",
       url: "https://rankved.com/",
     },
+    founder: {
+      "@type": "Person",
+      name: "Sarthak Jain",
+      url: "https://rankved.com/3-3-framework-sarthak-jain/",
+    },
+    sameAs: ["https://rankved.com/"],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Q-13 Shatabdipuram",

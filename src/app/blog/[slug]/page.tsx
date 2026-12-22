@@ -1,11 +1,73 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock, Calendar, ShieldCheck, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Calendar, RefreshCw, UserRound } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { PlanInquiryForm } from "@/components/marketing/PlanInquiryForm";
+import {
+  AUTHOR,
+  AuthorBox,
+  DataTable,
+  ExpertQuote,
+  KeyTakeaways,
+  SourceList,
+} from "@/components/marketing/EeatBlocks";
+import { SOURCES, type SourceKey } from "@/lib/eeat-sources";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog-data";
+
+/** Matches [visible text](target) where target is src:sourceKey or an internal /path. */
+const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+const linkStyle = { color: "#2563eb", fontWeight: 600, textDecoration: "underline" } as const;
+
+function resolveHref(target: string): string {
+  if (target.startsWith("src:")) {
+    const key = target.slice(4) as SourceKey;
+    return SOURCES[key]?.url ?? "https://rankved.com/";
+  }
+  return target;
+}
+
+function renderInline(text: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = new RegExp(INLINE_LINK.source, "g");
+  let last = 0;
+  let match: RegExpExecArray | null = re.exec(text);
+  while (match !== null) {
+    const [full, label, target] = match;
+    if (match.index > last) out.push(text.slice(last, match.index));
+    const href = resolveHref(target);
+    if (href.startsWith("/")) {
+      out.push(
+        <Link key={`${match.index}-${href}`} href={href} style={linkStyle}>
+          {label}
+        </Link>
+      );
+    } else {
+      out.push(
+        <a
+          key={`${match.index}-${href}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={linkStyle}
+        >
+          {label}
+        </a>
+      );
+    }
+    last = match.index + full.length;
+    match = re.exec(text);
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+function stripInline(text: string): string {
+  return text.replace(new RegExp(INLINE_LINK.source, "g"), "$1");
+}
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -24,6 +86,7 @@ export async function generateMetadata({
     title: `${post.title} | Local Panda GMB Manager Blog`,
     description: post.excerpt,
     keywords: post.keywords,
+    authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
@@ -32,6 +95,9 @@ export async function generateMetadata({
       description: post.excerpt,
       url: `/blog/${post.slug}`,
       type: "article",
+      publishedTime: post.isoDate,
+      modifiedTime: post.isoModified,
+      authors: [AUTHOR.url],
       images: [
         {
           url: post.coverImage,
@@ -60,15 +126,20 @@ export default async function BlogPostPage({
     description: post.excerpt,
     image: `https://gmb.rankved.com${post.coverImage}`,
     datePublished: post.isoDate,
-    dateModified: "2026-12-22T09:00:00+05:30",
+    dateModified: post.isoModified,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://gmb.rankved.com/blog/${post.slug}`,
     },
     author: {
-      "@type": "Organization",
-      name: "RankVed Healthcare Martech Agency",
-      url: "https://rankved.com/",
+      "@type": "Person",
+      name: "Sarthak Jain",
+      url: "https://rankved.com/3-3-framework-sarthak-jain/",
+      worksFor: {
+        "@type": "Organization",
+        name: "RankVed Healthcare Martech Agency",
+        url: "https://rankved.com/",
+      },
     },
     publisher: {
       "@type": "Organization",
@@ -81,6 +152,23 @@ export default async function BlogPostPage({
     },
   };
 
+  const faqs = post.faqs ?? [];
+  const faqSchema =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: stripInline(f.a),
+            },
+          })),
+        }
+      : null;
+
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
@@ -89,22 +177,42 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <PublicNav />
 
       <section className="lp-hero lp-hero-compact">
         <div className="lp-container-sm">
           <div className="lp-breadcrumb">
-            <Link href="/features">Home</Link>
+            <Link href="/">Home</Link>
             <span>/</span>
             <Link href="/blog">Blog</Link>
             <span>/</span>
             <span style={{ color: "#0f172a" }}>{post.category}</span>
           </div>
 
-          <div className="lp-blog-meta" style={{ marginBottom: 14 }}>
+          <div className="lp-blog-meta" style={{ marginBottom: 14, flexWrap: "wrap" }}>
             <span className="lp-blog-tag">{post.category}</span>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-              <Calendar size={13} /> {post.publishedAt}
+              <UserRound size={13} /> By{" "}
+              <a
+                href={AUTHOR.url}
+                target="_blank"
+                rel="noopener author"
+                style={{ color: "#2563eb", fontWeight: 600 }}
+              >
+                {post.author}
+              </a>
+            </span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+              <Calendar size={13} /> Published {post.publishedAt}
+            </span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+              <RefreshCw size={13} /> Updated {post.updatedAt}
             </span>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
               <Clock size={13} /> {post.readTime}
@@ -130,6 +238,8 @@ export default async function BlogPostPage({
           />
         </div>
 
+        {post.takeaways && post.takeaways.length > 0 && <KeyTakeaways points={post.takeaways} />}
+
         {/* Full Article Body */}
         <article className="lp-article-prose">
           {post.sections.map((sec) => (
@@ -137,66 +247,113 @@ export default async function BlogPostPage({
               <h2>{sec.heading}</h2>
               {sec.paragraphs.map((p) => (
                 <p key={p} style={{ marginTop: 12 }}>
-                  {p}
+                  {renderInline(p)}
                 </p>
               ))}
+              {sec.steps && (
+                <ol
+                  style={{
+                    marginTop: 14,
+                    listStyle: "decimal",
+                    paddingLeft: 24,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 8,
+                  }}
+                >
+                  {sec.steps.map((s) => (
+                    <li key={s}>{renderInline(s)}</li>
+                  ))}
+                </ol>
+              )}
               {sec.bullets && (
                 <ul style={{ marginTop: 14 }}>
                   {sec.bullets.map((b) => (
-                    <li key={b}>{b}</li>
+                    <li key={b}>{renderInline(b)}</li>
                   ))}
                 </ul>
               )}
+              {sec.table && (
+                <div style={{ marginTop: 16 }}>
+                  <DataTable
+                    caption={sec.table.caption}
+                    headers={sec.table.headers}
+                    rows={sec.table.rows}
+                    highlightCol={sec.table.highlightCol}
+                  />
+                </div>
+              )}
+              {sec.example && (
+                <div className="lp-example-box" style={{ marginTop: 16 }}>
+                  <div className="lp-example-label">{sec.example.label}</div>
+                  <h3 style={{ marginTop: 6 }}>{sec.example.title}</h3>
+                  {sec.example.body.map((p) => (
+                    <p key={p} style={{ marginTop: 10 }}>
+                      {renderInline(p)}
+                    </p>
+                  ))}
+                </div>
+              )}
+              {sec.quote && (
+                <div style={{ marginTop: 16 }}>
+                  <ExpertQuote quote={sec.quote} />
+                </div>
+              )}
               {sec.callout && (
                 <div className="lp-article-callout" style={{ marginTop: 16 }}>
-                  {sec.callout}
+                  {renderInline(sec.callout)}
                 </div>
               )}
             </section>
           ))}
         </article>
 
-        {/* E-E-A-T Sources & Authoritative References */}
-        <section className="lp-card" style={{ background: "#f8fafc" }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: "#0f172a", marginBottom: 12 }}>
-            External Sources &amp; Official Documentation
-          </h2>
-          <ul style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
-            {post.sources.map((src) => (
-              <li key={src.url} style={{ color: "#334155", lineHeight: 1.55 }}>
-                <a
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline", display: "inline-flex", alignItems: "center", gap: 5 }}
-                >
-                  {src.label} <ExternalLink size={13} />
-                </a>
-                {" "}
-                <span style={{ color: "#64748b" }}>({src.note})</span>
-              </li>
-            ))}
-          </ul>
-
-          <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid #e2e8f0", display: "flex", alignItems: "flex-start", gap: 12 }}>
-            <ShieldCheck size={20} className="lp-icon-blue" />
-            <div style={{ fontSize: 13.5, color: "#475569", lineHeight: 1.6 }}>
-              <strong style={{ color: "#0f172a" }}>Editorial &amp; Engineering Review:</strong> Written and verified by the Local SEO team at{" "}
-              <a
-                href="https://rankved.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
-              >
-                RankVed Healthcare Martech Agency
-              </a>
-              , based on live Google Business Profile operations across 110+ healthcare clinics. Explore our{" "}
-              <Link href="/features" style={{ color: "#2563eb", fontWeight: 600 }}>platform features</Link>,{" "}
-              <Link href="/pricing" style={{ color: "#2563eb", fontWeight: 600 }}>$50 to $99 plans</Link>, or{" "}
-              <Link href="/compare/local-panda-vs-grexa" style={{ color: "#2563eb", fontWeight: 600 }}>tool comparisons</Link>.
+        {/* FAQ */}
+        {faqs.length > 0 && (
+          <section aria-label="Frequently asked questions">
+            <h2 className="lp-h2 lp-mb-md" style={{ fontSize: 24 }}>
+              Frequently Asked Questions
+            </h2>
+            <div className="lp-faq-list">
+              {faqs.map((item) => (
+                <div key={item.q} className="lp-faq-item">
+                  <h3 className="lp-faq-q">{item.q}</h3>
+                  <p className="lp-faq-a">{renderInline(item.a)}</p>
+                </div>
+              ))}
             </div>
-          </div>
-        </section>
+          </section>
+        )}
+
+        {/* Author and editorial review */}
+        <AuthorBox
+          label="Written by"
+          updated={post.updatedAt}
+          reviewNote="Reviewed against Google Business Profile policies and the cited research, December 2026"
+        />
+
+        {/* Sources */}
+        <SourceList sources={post.sources} />
+
+        <p style={{ fontSize: 14, color: "#475569", lineHeight: 1.65 }}>
+          Explore the{" "}
+          <Link href="/features" style={linkStyle}>
+            platform features
+          </Link>
+          , compare{" "}
+          <Link href="/pricing" style={linkStyle}>
+            $50 to $99 plans
+          </Link>
+          , read our{" "}
+          <Link href="/guides" style={linkStyle}>
+            step by step guides
+          </Link>
+          , or see how Local Panda GMB Manager stacks up in our{" "}
+          <Link href="/compare" style={linkStyle}>
+            tool comparisons
+          </Link>
+          .
+        </p>
 
         {/* Inline Plan Request Box */}
         <section className="lp-inquiry-box">

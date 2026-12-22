@@ -62,7 +62,16 @@ export function PublicFooter() {
 
       <div className="lp-footer-bottom">
         <div className="lp-footer-bottom-inner">
-          <p>&copy; {new Date().getFullYear()} Local Panda GMB Manager. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Local Panda GMB Manager, a product of{" "}
+            <a href="https://rankved.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#cbd5e1", textDecoration: "underline" }}>
+              RankVed Healthcare Martech Agency
+            </a>
+            . Content by{" "}
+            <a href="https://rankved.com/3-3-framework-sarthak-jain/" target="_blank" rel="noopener noreferrer" style={{ color: "#cbd5e1", textDecoration: "underline" }}>
+              Sarthak Jain
+            </a>
+            .
+          </p>
           <p>Built with official Google Business Profile API compliance.</p>
         </div>
       </div>

@@ -1,15 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Scale, ShieldCheck, Sparkles, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowRight, BookOpen, Scale, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
 import { PublicNav } from "@/components/marketing/PublicNav";
 import { PublicFooter } from "@/components/marketing/PublicFooter";
 import { GetStartedButton } from "@/components/marketing/PlanInquiryContext";
+import { AuthorBox, ExpertQuote, SourceList, KeyTakeaways, DataTable } from "@/components/marketing/EeatBlocks";
+import { pickSources, SOURCES } from "@/lib/eeat-sources";
 import { BLOG_POSTS } from "@/lib/blog-data";
 
 export const metadata: Metadata = {
   title: "Local Panda GMB Manager | Automated AI Google Business Profile Software",
   description:
-    "Local Panda GMB Manager by RankVed Healthcare Martech Agency helps clinics, local businesses, and agencies automate geo-tagged GBP posts, safe 3/day AI review replies, 5x5 map rank grids, and WhatsApp reporting.",
+    "Local Panda GMB Manager by RankVed Healthcare Martech Agency helps clinics, local businesses, and agencies automate geo-tagged GBP posts, safe 3/day AI review replies, 5x5 map rank grids, and WhatsApp reporting for 2026 to 2027 local search.",
   alternates: {
     canonical: "/",
   },
@@ -32,29 +34,72 @@ export const metadata: Metadata = {
 
 const RESEARCH_BENCHMARKS = [
   {
-    stat: "46%",
-    text: "of all Google searches have local intent, making Google Business Profile optimization essential for clinic and store discovery.",
-    sourceLabel: "Think with Google",
-    sourceUrl: "https://www.thinkwithgoogle.com/",
+    stat: "68%",
+    text: "of tracked local searches showed an AI Overview, compared with 39% that showed a traditional local pack, according to Whitespark data reported by Search Engine Journal.",
+    sourceLabel: "Search Engine Journal",
+    sourceUrl: SOURCES.sejAiOverviewsLocal.url,
   },
   {
-    stat: "88%",
-    text: "of consumers are likely to choose a business that replies to all reviews, versus 47% for businesses that stay silent.",
+    stat: "45%",
+    text: "of consumers now use AI tools such as ChatGPT, Gemini, or Perplexity for local business recommendations, up from 6%.",
+    sourceLabel: "BrightLocal AI Trust Research",
+    sourceUrl: SOURCES.brightlocalAiTrust.url,
+  },
+  {
+    stat: "89%",
+    text: "of consumers expect business owners to respond to reviews, and 74% focus on reviews written in the last 3 months.",
     sourceLabel: "BrightLocal Review Survey",
-    sourceUrl: "https://www.brightlocal.com/research/local-consumer-review-survey/",
+    sourceUrl: SOURCES.brightlocalLcrs.url,
   },
   {
     stat: "110+",
-    text: "healthcare clinics and practices supported by RankVed Healthcare Martech Agency workflows powering Local Panda.",
+    text: "healthcare clinics and practices supported by the RankVed Healthcare Martech Agency workflows that power Local Panda.",
     sourceLabel: "RankVed Martech",
-    sourceUrl: "https://rankved.com/",
+    sourceUrl: SOURCES.rankved.url,
   },
-  {
-    stat: "3/Day",
-    text: "safe review drip throttling per profile with automatic 1-2 star negative feedback holds to protect account trust.",
-    sourceLabel: "GBP Policy Best Practices",
-    sourceUrl: "https://support.google.com/business/answer/3038177",
-  },
+];
+
+const WORKFLOW_ROWS: string[][] = [
+  [
+    "Publishing a weekly post per location",
+    "Log into each Google account, write copy, resize the photo, upload, then repeat for every profile",
+    "Bulk CSV import (post text plus focus keyword) or AI Post Studio, auto compression to about 160 KB JPEG, GPS EXIF geo-tag, one cadence applied across profiles",
+  ],
+  [
+    "Checking posts against Google rules",
+    "Read every post by eye and hope nobody pasted a phone number or link",
+    "GBP Policy Guard flags phone numbers and URLs in post text before anything is scheduled",
+  ],
+  [
+    "Avoiding repeat posts",
+    "Keep a shared spreadsheet of what went to which profile",
+    "48 hour duplicate guard blocks the same post from going out twice",
+  ],
+  [
+    "Replying to new reviews",
+    "Open each profile, write replies one at a time, often in a burst once a month",
+    "Review Centre with 1-click templates and AI Reply, released through a safe drip queue capped at 3 replies per day per profile with randomized delays",
+  ],
+  [
+    "Handling 1 to 2 star reviews",
+    "Rushed public replies written under pressure",
+    "Held for human review so an owner or manager approves the wording first",
+  ],
+  [
+    "Keeping review records",
+    "Screenshots, if someone remembers to take them",
+    "Review Drop Vault backs up every review, detects Google 404s, and prepares copyable appeal evidence",
+  ],
+  [
+    "Checking map rankings",
+    "Search from your own phone at one spot and guess the rest",
+    "5x5 Google Maps rank grid with 25 GPS checkpoints around the location",
+  ],
+  [
+    "Reporting to owners or clients",
+    "Export insights by hand and build slides",
+    "Performance dashboard from the official API, white label monthly PDF, and weekly WhatsApp digests",
+  ],
 ];
 
 export default function HomePage() {
@@ -116,16 +161,16 @@ export default function HomePage() {
           <div className="lp-section-header">
             <h2 className="lp-h2">Backed by Local Search Research and Real Agency Execution</h2>
             <p className="lp-section-sub">
-              Every workflow inside Local Panda GMB Manager aligns with official{" "}
+              Every workflow inside Local Panda GMB Manager runs on the official{" "}
               <a
-                href="https://developers.google.com/my-business"
+                href={SOURCES.gbpApi.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: "#2563eb", fontWeight: 600, textDecoration: "underline" }}
               >
                 Google Business Profile API
               </a>{" "}
-              standards and published local SEO benchmarks.
+              and is planned around published local search research.
             </p>
           </div>
 
@@ -149,6 +194,163 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What it does and who it is for */}
+      <section className="lp-section-sm">
+        <div className="lp-container-md lp-prose-block">
+          <h2>What Local Panda GMB Manager Does and Who It Is For</h2>
+          <p>
+            Local Panda GMB Manager is a Google Business Profile workspace for people who look after more than one profile, or who look after one profile and have no spare hours to do it well. It connects to Google through official OAuth, pulls in every location you manage, and gives you one place to publish posts, answer reviews, watch rankings, and report results.
+          </p>
+          <p>
+            We built it inside{" "}
+            <a href={SOURCES.rankved.url} target="_blank" rel="noopener noreferrer">
+              RankVed Healthcare Martech Agency
+            </a>{" "}
+            to run Google Business Profile work for our own 110+ healthcare clients: doctors, dental studios, physiotherapy clinics, and multi specialty hospitals. Once the agency team relied on it daily, we opened it to other agencies and local businesses.
+          </p>
+          <h3>The five jobs it handles every week</h3>
+          <ul>
+            <li>
+              <strong>Posting:</strong> AI Post Studio drafts, bulk CSV import, geo-tagged and compressed images with keyword filenames, and cadences of daily, alternate days, every 3 days, or weekly. Read the{" "}
+              <Link href="/blog/how-to-automate-google-business-profile-posts-with-geo-tagging">geo-tagged posting guide</Link>.
+            </li>
+            <li>
+              <strong>Reviews:</strong> 1-click templates, AI Reply with per profile brand or doctor names, a 3 per day drip queue, and holds on 1 to 2 star reviews. See the{" "}
+              <Link href="/blog/ai-google-review-replies-safe-drip-throttling-guide">safe review reply guide</Link>.
+            </li>
+            <li>
+              <strong>Review protection:</strong> the Review Drop Vault keeps a permanent copy of every review and builds appeal evidence when one disappears. Walk through the{" "}
+              <Link href="/blog/how-to-recover-deleted-google-reviews-appeal-guide">deleted review appeal process</Link>.
+            </li>
+            <li>
+              <strong>Rank tracking:</strong> a 5x5 grid of 25 GPS checkpoints shows where you appear in the map pack across your service area. Learn to read it in the{" "}
+              <Link href="/blog/google-maps-local-3-pack-rank-grid-guide">rank grid guide</Link>.
+            </li>
+            <li>
+              <strong>Reporting:</strong> calls, direction requests, website clicks, and top search keywords from the Business Profile Performance API, delivered as white label PDFs and{" "}
+              <Link href="/blog/whatsapp-automated-gbp-reporting-for-agencies">WhatsApp digests</Link>{" "}
+              in English, Hindi, or Hinglish.
+            </li>
+          </ul>
+          <h3>Who gets the most out of it</h3>
+          <ul>
+            <li>Clinic owners and practice managers who want their profile active without logging in every day.</li>
+            <li>Multi location healthcare groups and local chains that need the same standards across every branch.</li>
+            <li>Agencies managing 5 to 50 client profiles who need approvals, team roles, and client ready reports.</li>
+          </ul>
+          <p>
+            Plans are flat: Starter at $50 per month for up to 5 profiles, Growth at $70 per month for up to 15 profiles, and Agency Pro at $99 per month for up to 50 profiles. Full details are on the{" "}
+            <Link href="/pricing">pricing page</Link>, and every module is explained on the{" "}
+            <Link href="/features">features page</Link>.
+          </p>
+        </div>
+      </section>
+
+      {/* How local discovery changed in 2026 */}
+      <section className="lp-section-sm">
+        <div className="lp-container-md lp-prose-block">
+          <h2>How Local Discovery Changed in 2026</h2>
+          <p>
+            For years, local SEO meant one thing: get into the Google Maps three pack. That still matters, but it is no longer the only shelf your business sits on. Whitespark data covered by{" "}
+            <a href={SOURCES.sejAiOverviewsLocal.url} target="_blank" rel="noopener noreferrer">
+              Search Engine Journal
+            </a>{" "}
+            found AI Overviews in 68% of the local searches tracked, while traditional local packs appeared in 39%. In plain terms, a patient searching for a clinic is now more likely to read an AI summary than to see the classic map box first.
+          </p>
+          <p>
+            People are also asking AI assistants directly.{" "}
+            <a href={SOURCES.brightlocalAiTrust.url} target="_blank" rel="noopener noreferrer">
+              BrightLocal research
+            </a>{" "}
+            shows 45% of consumers now use tools such as ChatGPT, Gemini, or Perplexity for local recommendations, up from 6%, and Google&apos;s share as a review source fell from 83% to 71%.{" "}
+            <a href={SOURCES.selAiUsage6x.url} target="_blank" rel="noopener noreferrer">
+              Search Engine Land
+            </a>{" "}
+            reported that AI usage for local search grew about 6x, with a common pattern: discover through an AI assistant, then verify on Maps and reviews before calling.
+          </p>
+          <h3>Why star ratings now act like a filter</h3>
+          <p>
+            The{" "}
+            <a href={SOURCES.brightlocalLcrs.url} target="_blank" rel="noopener noreferrer">
+              BrightLocal Local Consumer Review Survey
+            </a>{" "}
+            shows 68% of consumers require at least a 4.0 star rating (up from 55%), and 31% will only use businesses rated 4.5 or higher (up from 17%). AI assistants make this sharper:{" "}
+            <a href={SOURCES.selAiVisibility2026.url} target="_blank" rel="noopener noreferrer">
+              Search Engine Land&apos;s 2026 AI visibility report
+            </a>{" "}
+            notes that assistants recommend far fewer businesses than a map pack shows, and lean toward higher rated, well reviewed locations.
+          </p>
+          <KeyTakeaways
+            title="What this means for your profile"
+            points={[
+              "Your Google Business Profile now feeds AI answers as well as the map pack, so accuracy and freshness matter on both.",
+              "Ratings around 4.0 and 4.5 stars work as cut off lines for many searchers, so steady review flow and replies matter more than a one time push.",
+              "Recent reviews count most: 74% of consumers focus on the last 3 months, which rewards a weekly rhythm over monthly bursts.",
+              "Primary category is still the top local pack factor in the Whitespark Local Search Ranking Factors, so fix the basics before chasing AI tactics.",
+            ]}
+          />
+          <ExpertQuote quote="Most clinics we audit in 2026 are not losing because of one big mistake. They lose because the profile went quiet: no posts for two months, reviews unanswered, photos from 2022. AI assistants and the map pack both read that silence. Local Panda exists so the weekly basics happen even when the front desk is busy." />
+        </div>
+      </section>
+
+      {/* Manual vs Local Panda table */}
+      <section className="lp-section-sm">
+        <div className="lp-container-md lp-prose-block">
+          <h2>Manual GBP Management vs the Local Panda Workflow</h2>
+          <p>
+            The table below compares the typical steps a person takes for each recurring task when managing profiles by hand, against how the same task runs inside Local Panda. It describes workflow steps, not measured time savings, because the hours involved depend on how many profiles you manage and how much content you already have.
+          </p>
+          <DataTable
+            caption="Typical task steps: manual Google Business Profile work compared with Local Panda GMB Manager"
+            headers={["Recurring task", "Manual workflow", "Local Panda workflow"]}
+            rows={WORKFLOW_ROWS}
+            highlightCol={2}
+          />
+          <p>
+            The biggest difference is not speed on a single task. It is that the safety checks run every time. A tired team member can miss a phone number in a post or reply to twenty old reviews in ten minutes. The software does not get tired, and the policy rules it checks come from{" "}
+            <a href={SOURCES.googlePostsPolicy.url} target="_blank" rel="noopener noreferrer">
+              Google&apos;s posts content policy
+            </a>{" "}
+            and the{" "}
+            <a href={SOURCES.googleFakeEngagementPolicy.url} target="_blank" rel="noopener noreferrer">
+              Maps user contributed content policy
+            </a>.
+          </p>
+        </div>
+      </section>
+
+      {/* Use cases */}
+      <section className="lp-section-sm">
+        <div className="lp-container">
+          <div className="lp-section-header">
+            <h2 className="lp-h2">Use Cases: Solo Clinics, Multi Location Practices, and Agencies</h2>
+            <p className="lp-section-sub">
+              Three common setups we see. These are illustrative scenarios, not client case studies.
+            </p>
+          </div>
+          <div className="lp-grid-3">
+            <div className="lp-example-box">
+              <div className="lp-example-label">Use case: solo clinic</div>
+              <p className="lp-card-text">
+                A solo physiotherapist has one profile, a phone full of clinic photos, and no time on weekdays. On Sunday evening they upload 8 photos and a short CSV of post ideas, set an every 3 days cadence, and let the Policy Guard catch any phone numbers. New reviews arrive as WhatsApp alerts, positive ones get a 1-click template, and a 2 star review waits for their own reply. Starter at $50 per month covers this with room for 4 more profiles.
+              </p>
+            </div>
+            <div className="lp-example-box">
+              <div className="lp-example-label">Use case: multi location practice</div>
+              <p className="lp-card-text">
+                A three location dental group wants every branch to post weekly and every review answered within a few days, but each branch manager writes differently. The marketing lead sets a per profile brand name and doctor name, uses AI Reply with the drip queue, and checks the 5x5 rank grid monthly to see which branch is weak on the edges of its service area. Growth at $70 per month fits up to 15 profiles.
+              </p>
+            </div>
+            <div className="lp-example-box">
+              <div className="lp-example-label">Use case: agency</div>
+              <p className="lp-card-text">
+                An agency managing 30 clinic profiles sends each new client the /connect onboarding link, so nobody shares a Gmail password. Writers draft in bulk, an account manager approves through team roles, and each client gets a white label PDF plus a weekly WhatsApp digest. When a genuine review vanishes, the vault already holds the appeal evidence. Agency Pro at $99 per month covers up to 50 profiles.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -225,6 +427,86 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 2026 changes and 2027 planning */}
+      <section className="lp-section-sm">
+        <div className="lp-container-md lp-prose-block">
+          <h2>What Changed in 2026 and What to Plan for in 2027</h2>
+          <p>
+            The short version of 2026: local search split into several places at once. Searchers meet your business in an AI Overview, in a ChatGPT or Gemini answer, in the map pack, and in review sites, often in that order. Search Engine Journal described this shift as moving from ranking a blue link to{" "}
+            <a href={SOURCES.sej2026Era.url} target="_blank" rel="noopener noreferrer">
+              being cited inside AI answers
+            </a>
+            , and the{" "}
+            <a href={SOURCES.whitesparkLsrf.url} target="_blank" rel="noopener noreferrer">
+              Whitespark Local Search Ranking Factors
+            </a>{" "}
+            report added a dedicated AI search visibility section for the first time.
+          </p>
+          <p>
+            Google also got stricter about review quality. Its{" "}
+            <a href={SOURCES.googleMapsEnforcement.url} target="_blank" rel="noopener noreferrer">
+              Maps transparency data
+            </a>{" "}
+            reports about 292 million policy violating reviews blocked or removed in the latest period, and Google now{" "}
+            <a href={SOURCES.googleMapsProtectBlog.url} target="_blank" rel="noopener noreferrer">
+              pauses new reviews and shows a warning banner
+            </a>{" "}
+            when coordinated suspicious activity hits a profile. A slow, honest review rhythm is safer than ever.
+          </p>
+          <h3>A 2027 planning checklist for every location</h3>
+          <ul className="lp-checklist">
+            <li className="lp-checklist-item">
+              <CheckCircle2 size={17} className="lp-icon-green" />
+              <span>
+                <strong>Track AI visibility, not only rank.</strong> Search Engine Journal recommends measuring{" "}
+                <a href={SOURCES.sejLocalKpis2027.url} target="_blank" rel="noopener noreferrer">
+                  mentions, citations, and recommendations per location and per AI platform
+                </a>
+                . Keep a monthly sheet: for each location, ask ChatGPT, Gemini, and Perplexity your top three service questions and record whether you appear.
+              </span>
+            </li>
+            <li className="lp-checklist-item">
+              <CheckCircle2 size={17} className="lp-icon-green" />
+              <span>
+                <strong>Keep the map pack baseline.</strong> Run the 5x5 rank grid monthly so you know whether AI mentions and map rank move together for each branch.
+              </span>
+            </li>
+            <li className="lp-checklist-item">
+              <CheckCircle2 size={17} className="lp-icon-green" />
+              <span>
+                <strong>Protect review recency.</strong> Aim for new reviews every month and replies on every one, because recent, answered reviews are what both people and assistants read first.
+              </span>
+            </li>
+            <li className="lp-checklist-item">
+              <CheckCircle2 size={17} className="lp-icon-green" />
+              <span>
+                <strong>Make your entity data consistent.</strong> The{" "}
+                <a href={SOURCES.sejExperts2027.url} target="_blank" rel="noopener noreferrer">
+                  2027 expert roundup
+                </a>{" "}
+                stresses entity accuracy and structured data. Match your name, categories, and hours to{" "}
+                <a href={SOURCES.googleRepresentBusiness.url} target="_blank" rel="noopener noreferrer">
+                  Google&apos;s representation guidelines
+                </a>{" "}
+                everywhere you are listed.
+              </span>
+            </li>
+            <li className="lp-checklist-item">
+              <CheckCircle2 size={17} className="lp-icon-green" />
+              <span>
+                <strong>Report calls and directions, not vanity numbers.</strong> Owners care about phone calls and direction requests per location. Those come straight from the Performance API in every Local Panda report.
+              </span>
+            </li>
+          </ul>
+          <p>
+            Want help setting this up? Read{" "}
+            <Link href="/about">how we work at RankVed</Link>, browse the{" "}
+            <Link href="/guides">guides</Link>, or{" "}
+            <Link href="/contact">talk to our team</Link>.
+          </p>
+        </div>
+      </section>
+
       {/* Featured Blog Articles Hub (Direct 1-Click Crawl Links to Every Article) */}
       <section className="lp-section">
         <div className="lp-container">
@@ -291,6 +573,28 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Author and sources */}
+      <section className="lp-section-sm">
+        <div className="lp-container-md lp-stack-lg">
+          <AuthorBox
+            label="Written by"
+            reviewNote="Reviewed against Google Business Profile policies, December 2026"
+          />
+          <SourceList
+            sources={pickSources([
+              "sejAiOverviewsLocal",
+              "brightlocalAiTrust",
+              "brightlocalLcrs",
+              "selAiUsage6x",
+              "selAiVisibility2026",
+              "whitesparkLsrf",
+              "sejLocalKpis2027",
+              "googleMapsProtectBlog",
+            ])}
+          />
         </div>
       </section>
 
