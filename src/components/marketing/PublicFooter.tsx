@@ -56,6 +56,7 @@ export function PublicFooter() {
             <li><Link href="/privacy-policy">Privacy Policy</Link></li>
             <li><Link href="/terms-of-service">Terms of Service</Link></li>
             <li><Link href="/connect">Connect Google Profile</Link></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
           </ul>
         </div>
       </div>
